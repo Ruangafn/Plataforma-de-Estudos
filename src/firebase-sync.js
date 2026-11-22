@@ -391,7 +391,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     const fbDataStr = tempSnap.data().dataString;
                     const fbData = fbDataStr ? JSON.parse(fbDataStr) : tempSnap.data().data;
                     const storageKey = `studyPlannerData_${name}`;
-                    localStorage.setItem(storageKey, JSON.stringify(fbData));
+                    let localExisting = null;
+                    try {
+                        const rawLocal = localStorage.getItem(storageKey);
+                        if (rawLocal) localExisting = JSON.parse(rawLocal);
+                    } catch (e) {}
+                    const merged = (typeof window.normalizeAndMergeAppData === 'function')
+                        ? window.normalizeAndMergeAppData(fbData, localExisting)
+                        : fbData;
+                    localStorage.setItem(storageKey, JSON.stringify(merged));
                 }
                 updateSyncStatus('saved');
             } catch (err) {
@@ -444,11 +452,26 @@ function syncFromFirebase() {
             const fbDataStr = docSnap.data().dataString;
             const fbData = fbDataStr ? JSON.parse(fbDataStr) : docSnap.data().data;
             if (fbData) {
-                window.appData = fbData;
+                const cloudLackedGame = !fbData.redacaoGame;
+                const previousLocal = window.appData;
+                const hydrated = (typeof window.normalizeAndMergeAppData === 'function')
+                    ? window.normalizeAndMergeAppData(fbData, previousLocal)
+                    : fbData;
+
+                window.appData = hydrated;
                 const storageKey = `studyPlannerData_${profileKey}`;
-                localStorage.setItem(storageKey, JSON.stringify(fbData));
+                try {
+                    localStorage.setItem(storageKey, JSON.stringify(hydrated));
+                } catch (e) {}
+
                 if (window.renderAll) window.renderAll();
-                updateSyncStatus('saved');
+
+                // Se a nuvem ainda era de versão anterior sem redacaoGame, grava o estado atualizado
+                if (cloudLackedGame && hydrated.redacaoGame) {
+                    pushDataToFirebase(false);
+                } else {
+                    updateSyncStatus('saved');
+                }
             }
         } else {
             // Envia dados locais se a nuvem estiver vazia

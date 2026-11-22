@@ -1058,7 +1058,10 @@
                         Sem limite artificial de correções. Pratique dissertações completas, treinos modulares (introdução, desenvolvimento, conclusão) ou temas livres.
                     </span>
                 </div>
-                <div style="display: flex; gap: 8px;">
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="btn btn-success" style="font-size: 12px; padding: 6px 12px;" onclick="openRedacaoMemorizeView()">
+                        🎮 Memorizar Modelos (Jogo)
+                    </button>
                     <button class="btn btn-outline" style="font-size: 12px; padding: 6px 12px;" onclick="toggleEditalPolicialGuia()" id="btn-toggle-edital-guia">
                         📋 Pontos do Edital (Polícia Civil) ▼
                     </button>
@@ -1730,10 +1733,11 @@
             reader.onload = function(e) {
                 try {
                     const parsed = JSON.parse(e.target.result);
+                    const prevLocal = appData;
                     if (parsed.data && parsed.data.subjects) {
-                        appData = parsed.data;
+                        appData = normalizeAndMergeAppData(parsed.data, prevLocal);
                     } else if (parsed.subjects) {
-                        appData = parsed;
+                        appData = normalizeAndMergeAppData(parsed, prevLocal);
                     } else {
                         throw new Error("Formato inválido");
                     }
@@ -1828,29 +1832,39 @@
                 saveData();
             }
 
-            if (!appData || typeof appData !== 'object') appData = getDefaultAppData();
-            if (!Array.isArray(appData.subjects)) appData.subjects = [];
-            if (!appData.topicHistory || typeof appData.topicHistory !== 'object') appData.topicHistory = {};
-            if (!appData.cycle || typeof appData.cycle !== 'object') {
-                appData.cycle = { active: false, currentCycleDayIndex: 0, dateLabels: [], completedDays: [], days: [], startDate: null };
-            }
-            if (!Array.isArray(appData.cycle.days)) appData.cycle.days = [];
-            if (!Array.isArray(appData.cycle.dateLabels)) appData.cycle.dateLabels = [];
-            if (!Array.isArray(appData.cycle.completedDays)) appData.cycle.completedDays = [];
+            appData = normalizeAndMergeAppData(appData, null);
+            finalizeLoadDataUI();
+        }
 
-            if (!appData.settings || typeof appData.settings !== 'object') {
-                appData.settings = { weeklyHours: 28, revDur: 0.5, queDur: 1.0, teoSlice: 1.5, maxTeoPerDay: 2, maxRevPerDay: 2, maxQuePerDay: 2 };
+        function normalizeAndMergeAppData(incoming, previousLocal) {
+            let data = (incoming && typeof incoming === 'object') ? incoming : getDefaultAppData();
+            if (!Array.isArray(data.subjects)) data.subjects = [];
+            if (!data.topicHistory || typeof data.topicHistory !== 'object') data.topicHistory = {};
+            if (!data.cycle || typeof data.cycle !== 'object') {
+                data.cycle = { active: false, currentCycleDayIndex: 0, dateLabels: [], completedDays: [], days: [], startDate: null };
+            }
+            if (!Array.isArray(data.cycle.days)) data.cycle.days = [];
+            if (!Array.isArray(data.cycle.dateLabels)) data.cycle.dateLabels = [];
+            if (!Array.isArray(data.cycle.completedDays)) data.cycle.completedDays = [];
+
+            if (!data.settings || typeof data.settings !== 'object') {
+                data.settings = { weeklyHours: 28, revDur: 0.5, queDur: 1.0, teoSlice: 1.5, maxTeoPerDay: 2, maxRevPerDay: 2, maxQuePerDay: 2 };
             }
 
-            if (!Array.isArray(appData.cadernoErros)) appData.cadernoErros = [];
-            if (!Array.isArray(appData.simulados)) appData.simulados = [];
-            if (!Array.isArray(appData.redacoes)) appData.redacoes = [];
-            if (window.RedacaoGame && typeof window.RedacaoGame.ensureState === 'function') {
-                window.RedacaoGame.ensureState();
-            }
-            if (!appData.editalMeta) appData.editalMeta = { targetExamScore: 75.0, examDate: '' };
+            if (!Array.isArray(data.cadernoErros)) data.cadernoErros = [];
+            if (!Array.isArray(data.simulados)) data.simulados = [];
+            if (!Array.isArray(data.redacoes)) data.redacoes = [];
+            if (!data.editalMeta) data.editalMeta = { targetExamScore: 75.0, examDate: '' };
 
-            appData.subjects.forEach(s => {
+            // Preserva e mescla modelos/estatísticas do jogo de memorização de redação ao puxar dados antigos da nuvem/backup
+            const prevGame = previousLocal && previousLocal.redacaoGame ? previousLocal.redacaoGame : null;
+            if (window.RedacaoGame && typeof window.RedacaoGame.mergeStates === 'function') {
+                data.redacaoGame = window.RedacaoGame.mergeStates(data.redacaoGame, prevGame);
+            } else if (!data.redacaoGame && prevGame) {
+                data.redacaoGame = prevGame;
+            }
+
+            data.subjects.forEach(s => {
                 if (!Array.isArray(s.topics)) s.topics = [];
                 s.topics.forEach((t, tIdx) => {
                     if (!Array.isArray(t.phases)) t.phases = ['Teoria', 'Revisão', 'Questões'];
@@ -1868,6 +1882,12 @@
                     if (t.link === undefined) t.link = '';
                 });
             });
+
+            return data;
+        }
+        window.normalizeAndMergeAppData = normalizeAndMergeAppData;
+
+        function finalizeLoadDataUI() {
 
             const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
             setVal('hours-per-week', appData.settings.weeklyHours || 28);
@@ -5031,7 +5051,7 @@
         }
 
         // --- 7. LABORATÓRIO DE REDAÇÃO & CORREÇÃO OFICIAL CESGRANRIO (POLÍCIA CIVIL & CARREIRAS) ---
-        let currentRedacaoView = 'editor'; // 'editor' | 'report' | 'history'
+        var currentRedacaoView = 'editor'; // 'editor' | 'report' | 'history' | 'memorize'
         let currentTreinoModo = 'completa'; // 'completa' | 'introducao' | 'desenvolvimento' | 'conclusao' | 'livre'
         let activeRedacaoId = null;
         let redacaoTimerSeconds = 0;
@@ -6342,19 +6362,22 @@
             });
         }
 
-        function renderAll() { 
-            updateDashboardStats(); 
-            renderTodayTasks(); 
-            renderMaintenance(); 
-            renderRaioXDashboard();
-            renderSubjects(); 
-            renderQuestionsTab(); 
-            renderCalendar(); 
-            renderReverAssuntosTab();
-            renderEditalVerticalizadoTab();
-            renderCadernoErrosTab();
-            renderSimuladosTab();
-            renderRedacaoTab();
+        function renderAll() {
+            const safeRun = (fn) => {
+                try { fn(); } catch (e) { console.error("Erro em renderAll:", e); }
+            };
+            safeRun(updateDashboardStats);
+            safeRun(renderTodayTasks);
+            safeRun(renderMaintenance);
+            safeRun(renderRaioXDashboard);
+            safeRun(renderSubjects);
+            safeRun(renderQuestionsTab);
+            safeRun(renderCalendar);
+            safeRun(renderReverAssuntosTab);
+            safeRun(renderEditalVerticalizadoTab);
+            safeRun(renderCadernoErrosTab);
+            safeRun(renderSimuladosTab);
+            safeRun(renderRedacaoTab);
         }
 
         // Execução imediata e garantida no carregamento da página

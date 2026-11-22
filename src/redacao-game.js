@@ -2005,5 +2005,61 @@ window.RedacaoGame = {
         } else {
             doDelete();
         }
+    },
+
+    mergeStates(incomingGame, localGame) {
+        const base = createDefaultGameState();
+        const inc = (incomingGame && typeof incomingGame === 'object') ? incomingGame : null;
+        const loc = (localGame && typeof localGame === 'object') ? localGame : null;
+
+        if (!inc && !loc) return base;
+        if (!inc) return JSON.parse(JSON.stringify(loc));
+        if (!loc) return JSON.parse(JSON.stringify(inc));
+
+        // Mescla modelos por id (preservando modelos personalizados de ambos e maior maestria)
+        const byId = new Map();
+        const addOrMerge = (m) => {
+            if (!m || !m.id) return;
+            const existing = byId.get(m.id);
+            if (!existing) {
+                byId.set(m.id, JSON.parse(JSON.stringify(m)));
+            } else {
+                const mergedMastery = { ...(existing.mastery || {}) };
+                ['introducao', 'desenvolvimento1', 'desenvolvimento2', 'conclusao'].forEach(k => {
+                    mergedMastery[k] = Math.max(Number(existing.mastery?.[k]) || 0, Number(m.mastery?.[k]) || 0);
+                });
+                byId.set(m.id, { ...existing, ...m, mastery: mergedMastery });
+            }
+        };
+
+        (Array.isArray(loc.models) ? loc.models : []).forEach(addOrMerge);
+        (Array.isArray(inc.models) ? inc.models : []).forEach(addOrMerge);
+
+        const incStats = inc.stats || {};
+        const locStats = loc.stats || {};
+
+        return {
+            presetsSeeded: Boolean(inc.presetsSeeded || loc.presetsSeeded),
+            models: Array.from(byId.values()),
+            stats: {
+                totalXp: Math.max(Number(incStats.totalXp) || 0, Number(locStats.totalXp) || 0),
+                bestCombo: Math.max(Number(incStats.bestCombo) || 0, Number(locStats.bestCombo) || 0),
+                roundsCompleted: Math.max(Number(incStats.roundsCompleted) || 0, Number(locStats.roundsCompleted) || 0),
+                totalWordsMatched: Math.max(Number(incStats.totalWordsMatched) || 0, Number(locStats.totalWordsMatched) || 0),
+                streakDays: Math.max(Number(incStats.streakDays) || 0, Number(locStats.streakDays) || 0),
+                lastPlayedDate: incStats.lastPlayedDate || locStats.lastPlayedDate || null
+            },
+            prefs: {
+                ...base.prefs,
+                ...(loc.prefs || {}),
+                ...(inc.prefs || {})
+            }
+        };
     }
 };
+
+// Se a aba de memorização já estiver selecionada quando o módulo carregar, renderiza imediatamente
+if (typeof window !== 'undefined' && window.currentRedacaoView === 'memorize') {
+    ensureRedacaoGameState();
+    renderMemorizeArena();
+}
