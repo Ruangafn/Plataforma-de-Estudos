@@ -7,7 +7,7 @@
       "properties": {
         "dataString": {
           "type": "string",
-          "description": "Payload serializado em JSON com todas as matérias, tópicos, ciclo e progresso"
+          "description": "Payload serializado em JSON com todas as matérias, tópicos, ciclo, redações, modelos de memorização gamificada e progresso"
         }
       },
       "required": ["dataString"]
