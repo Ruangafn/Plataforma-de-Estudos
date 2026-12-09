@@ -21,7 +21,7 @@
 
         header { display: flex; justify-content: space-between; align-items: center; padding: 16px 36px; border-bottom: 1px solid var(--border-color); background-color: var(--bg-panel); flex-wrap: wrap; gap: 16px; position: sticky; top: 0; z-index: 100;}
         .logo { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; min-width: max-content; }
-        .nav-tabs { display: flex; gap: 8px; min-width: max-content; }
+        .nav-tabs { display: flex; gap: 8px; min-width: 0; max-width: 100%; overflow-x: auto; }
         .nav-tab { color: var(--text-secondary); cursor: pointer; padding: 8px 14px; border-radius: 6px; transition: all 0.2s; font-weight: 500; font-size: 14px; user-select: none; }
         .nav-tab:hover { color: var(--text-primary); background-color: rgba(255, 255, 255, 0.03); }
         .nav-tab.active { color: var(--text-primary); background-color: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); }
@@ -604,6 +604,7 @@
     </style>
   
 <script type="module" src="./src/firebase-sync.js"></script>
+<script type="module" src="./src/ai-client.js"></script>
 <script type="module" src="./src/redacao-game.js"></script></head>
 <body>
 
@@ -612,7 +613,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary)"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             StudyPlanner PRO
         </div>
-        <div class="nav-tabs" style="overflow-x: auto; max-width: calc(100vw - 420px); scrollbar-width: none;">
+        <div class="nav-tabs" style="scrollbar-width: none;">
             <div class="nav-tab active" onclick="switchTab('dashboard')">📊 Dashboard & Raio-X</div>
             <div class="nav-tab" onclick="switchTab('calendario')">📅 Ciclo & Calendário</div>
             <div class="nav-tab" onclick="switchTab('edital')">📑 Edital Verticalizado</div>
@@ -5257,16 +5258,9 @@
                 }
 
                 try {
-                    const resp = await fetch('/api/gerar-tema-redacao', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ area: 'Polícia Civil' })
-                    });
+                    const data = await window.studyAI.gerarTema({ area: 'Polícia Civil' });
 
-                    if (!resp.ok) throw new Error("Falha na geração");
-                    const data = await resp.json();
-
-                    if (!data.success || !data.tema) {
+                    if (!data || !data.success || !data.tema) {
                         throw new Error("Formato inválido de tema retornado.");
                     }
 
@@ -5880,29 +5874,19 @@
 
             try {
                 const tempoMinutos = Math.ceil(redacaoTimerSeconds / 60) || 1;
-                const response = await fetch('/api/corrigir-redacao', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        tema: temaFinal,
-                        titulo: tituloFinal,
-                        texto: texto,
-                        banca: 'Cesgranrio',
-                        concurso: 'Polícia Civil',
-                        modo: currentTreinoModo,
-                        tempoGastoMinutos: tempoMinutos
-                    })
+                const data = await window.studyAI.corrigirRedacao({
+                    tema: temaFinal,
+                    titulo: tituloFinal,
+                    texto: texto,
+                    banca: 'Cesgranrio',
+                    concurso: 'Polícia Civil',
+                    modo: currentTreinoModo,
+                    tempoGastoMinutos: tempoMinutos
                 });
 
                 clearInterval(stepInterval);
 
-                if (!response.ok) {
-                    const errJson = await response.json().catch(() => ({}));
-                    throw new Error(errJson.error || `Erro HTTP ${response.status}`);
-                }
-
-                const data = await response.json();
-                if (!data.success || !data.resultado) {
+                if (!data || !data.success || !data.resultado) {
                     throw new Error("Resposta da avaliação em formato inválido.");
                 }
 
@@ -6808,6 +6792,417 @@
             </div>
         </div>
     </div>
+
+
+<!-- =====================================================================
+     PLATAFORMA PLUS (Claude) — menu lateral, Metas do Dia com pomodoro,
+     horas líquidas por matéria, cadernos, nível/conquistas e "Como funciona".
+     Tudo fica em appData.plus e sincroniza junto com o resto (Firebase).
+     ===================================================================== -->
+<style id="pp-style">
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+:root{
+  --bg-main:#070707; --bg-panel:#111113; --bg-card:#18181b; --bg-table-row:#141416;
+  --border-color:rgba(255,255,255,.09); --text-secondary:#a1a1aa;
+  --color-primary:#22c55e; --pp-brand-soft:rgba(34,197,94,.14); --pp-side:260px;
+  --pp-teo:#3b82f6; --pp-rev:#a855f7; --pp-que:#22c55e;
+}
+*{font-family:Poppins,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{overflow-x:hidden}
+.btn-primary{color:#04130a}
+
+/* ---------- menu lateral ---------- */
+#pp-sidebar{position:fixed;inset:0 auto 0 0;width:var(--pp-side);background:var(--bg-panel);border-right:1px solid var(--border-color);
+  overflow-y:auto;padding:18px 12px 40px;z-index:300;transition:transform .25s}
+#pp-sidebar .pp-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:4px 8px 16px}
+#pp-sidebar .pp-logo i{width:34px;height:34px;border-radius:10px;background:var(--color-primary);color:#04130a;display:grid;place-items:center;font-style:normal}
+.pp-level{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:12px;margin:0 4px 14px;cursor:pointer}
+.pp-level .top{display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary)}
+.pp-level b{font-size:18px;color:var(--text-primary)}
+.pp-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:8px}
+.pp-bar span{display:block;height:100%;background:var(--color-primary);border-radius:99px;transition:width .5s}
+.pp-group{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);padding:14px 10px 6px}
+.pp-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--text-secondary);cursor:pointer;font-size:14px;user-select:none}
+.pp-item:hover{background:rgba(255,255,255,.04);color:var(--text-primary)}
+.pp-item.active{background:var(--pp-brand-soft);color:var(--color-primary);font-weight:600}
+.pp-item .ic{width:20px;text-align:center}
+.pp-item .new{margin-left:auto;font-size:10px;background:var(--color-primary);color:#04130a;border-radius:6px;padding:1px 6px;font-weight:700}
+#pp-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:290}
+#pp-burger{display:none;background:none;border:1px solid var(--border-color);color:var(--text-primary);border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer}
+#pp-more{display:none}
+
+/* esconde a barra de abas antiga (o menu lateral a substitui) */
+header .nav-tabs, header .logo{display:none !important}
+body{padding-left:var(--pp-side)}
+header{padding:12px 24px}
+main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
+#pp-sidebar *,#pp-modal *,.view-section[id^="view-pp-"] *{box-sizing:border-box}
+
+/* ---------- componentes das telas novas ---------- */
+.pp-head h2{font-size:24px;display:flex;gap:10px;align-items:center}
+.pp-head p{color:var(--text-secondary);margin:4px 0 20px;font-size:14px}
+.pp-grid{display:grid;gap:16px}
+.pp-g4{grid-template-columns:repeat(4,minmax(0,1fr))} .pp-g2{grid-template-columns:repeat(2,minmax(0,1fr))} .pp-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp-card{background:var(--bg-panel);border:1px solid var(--border-color);border-radius:16px;padding:20px}
+.pp-card h3{font-size:16px;margin-bottom:4px}
+.pp-muted{color:var(--text-secondary);font-size:13px}
+.pp-tile{background:var(--bg-panel);border:1px solid var(--border-color);border-radius:16px;padding:16px;text-align:center}
+.pp-tile .i{font-size:24px} .pp-tile b{display:block;font-size:20px;margin-top:4px}
+.pp-meta{background:var(--bg-panel);border:1px solid var(--border-color);border-left:4px solid var(--pp-teo);border-radius:16px;padding:18px;margin-bottom:14px}
+.pp-meta.rev{border-left-color:var(--pp-rev)} .pp-meta.que{border-left-color:var(--pp-que)} .pp-meta.done{opacity:.55}
+.pp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pp-chip{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.06)}
+.pp-chip.ok{background:var(--pp-brand-soft);color:var(--color-primary)}
+.pp-meta h4{font-size:17px;margin-bottom:2px}
+.pp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pp-btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border-color);background:transparent;color:var(--text-primary)}
+.pp-btn:hover{background:rgba(255,255,255,.05)}
+.pp-btn.main{background:var(--color-primary);border-color:var(--color-primary);color:#04130a}
+.pp-hbar{margin-bottom:12px}.pp-hbar .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.pp-empty{text-align:center;padding:36px 16px;color:var(--text-secondary)} .pp-empty .big{font-size:40px;margin-bottom:8px}
+.pp-badge{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--bg-card);margin-bottom:10px}
+.pp-badge.off{opacity:.38} .pp-badge .e{font-size:26px}
+.pp-note-list .row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--bg-card);margin-bottom:10px}
+.pp-note-list .row .g{flex:1;min-width:0}
+#pp-note-area{width:100%;min-height:50vh;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-color);border-radius:12px;padding:14px;font-size:14px;line-height:1.6;resize:vertical}
+.pp-article h3{margin:18px 0 6px} .pp-article p,.pp-article li{color:var(--text-secondary);font-size:14px;line-height:1.7} .pp-article ul{padding-left:20px}
+.pp-formula{background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:14px;font-size:14px;margin:10px 0}
+
+/* modal do cronômetro */
+#pp-modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:500;padding:14px}
+#pp-modal.open{display:flex}
+#pp-modal .box{background:var(--bg-panel);border:1px solid var(--border-color);border-radius:16px;padding:22px;width:100%;max-width:440px;max-height:92vh;overflow:auto}
+.pp-clock{font-size:54px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:12px 0}
+#pp-modal select,#pp-modal input{width:100%;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-color);border-radius:10px;padding:10px;margin-top:6px}
+
+/* ---------- tablet e celular ---------- */
+@media (max-width:1024px){
+  body{padding-left:0}
+  #pp-sidebar{transform:translateX(-100%)}
+  body.pp-nav-open #pp-sidebar{transform:none}
+  body.pp-nav-open #pp-overlay{display:block}
+  #pp-burger{display:inline-block}
+  header{padding:10px 14px;gap:10px;justify-content:flex-start}
+  .pp-g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pp-g3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  main{padding:14px !important}
+  .pp-g2,.pp-g3{grid-template-columns:1fr}
+  #pp-more{display:inline-block}
+  header .header-actions{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:8px}
+  header .header-actions > .btn, header .header-actions > .profile-select-wrap{display:none}
+  body.pp-more-open header .header-actions > .btn, body.pp-more-open header .header-actions > .profile-select-wrap{display:inline-flex}
+  /* grades com colunas fixas viram uma coluna */
+  .view-section [style*="grid-template-columns"]{grid-template-columns:1fr !important}
+  .view-section table{display:block;overflow-x:auto;max-width:100%}
+  .modal-content,.modal-box,[class*="modal"] > div{max-width:96vw}
+  .pp-clock{font-size:44px}
+  .stats-header{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .dashboard-grid{grid-template-columns:1fr !important}
+  .calendar-grid{grid-template-columns:repeat(7,minmax(150px,1fr)) !important;overflow-x:auto;padding-bottom:8px}
+  .view-section div[style*="display: flex"],.view-section div[style*="display:flex"]{flex-wrap:wrap}
+}
+@media (max-width:1024px){ .dashboard-grid{grid-template-columns:1fr !important} }
+</style>
+
+<script id="pp-script">
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var today = function(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  var fmtMin = function(m){ m=Math.round(m||0); var h=Math.floor(m/60); return h ? h+'h'+String(m%60).padStart(2,'0') : m+'min'; };
+  var pct = function(a,b){ return b>0 ? a/b*100 : 0; };
+
+  /* ---------- dados do Plus (dentro de appData → vai para a nuvem também) ---------- */
+  function P(){
+    if (!window.appData) return {time:[],notes:{},qlog:{},metaQ:300};
+    var p = appData.plus = appData.plus || {};
+    if (!Array.isArray(p.time)) p.time = [];
+    if (!p.notes || typeof p.notes !== 'object') p.notes = {};
+    if (!p.qlog || typeof p.qlog !== 'object') p.qlog = {};
+    if (!p.metaQ) p.metaQ = 300;
+    return p;
+  }
+  function totalQ(){ var t=0,c=0; (appData.subjects||[]).forEach(function(s){ (s.topics||[]).forEach(function(x){ t+=x.qTotal||0; c+=x.qCorrect||0; }); }); return {t:t,c:c}; }
+  function subj(id){ return (appData.subjects||[]).find(function(s){ return s.id===id; }) || {name:'Livre',color:'#71717a',topics:[]}; }
+  function save(){ if (typeof saveData === 'function') saveData(); }
+
+  /* ---------- XP, nível e conquistas ---------- */
+  function stats(){
+    var p=P(), q=totalQ(), min=p.time.reduce(function(a,x){return a+(x.min||0);},0);
+    var topics=0, done=0; (appData.subjects||[]).forEach(function(s){ if(s.hidden) return; (s.topics||[]).forEach(function(t){ topics++; if(t.status==='completed'||t.rounds>0) done++; }); });
+    var corrigidas=(appData.redacoes||[]).length, sims=(appData.simulados||[]).length;
+    var xp = (appData.completedTasksCount||0)*20 + q.t + q.c + Math.floor(min/3) + sims*30 + corrigidas*40 + done*25;
+    var lvl = 1 + Math.floor(xp/250);
+    var name = lvl>=30 ? 'Diamante' : lvl>=15 ? 'Ouro' : lvl>=5 ? 'Prata' : 'Bronze';
+    var semana=0, d=new Date(); for(var i=0;i<7;i++){ var k=new Date(d); k.setDate(d.getDate()-i); var key=k.getFullYear()+'-'+String(k.getMonth()+1).padStart(2,'0')+'-'+String(k.getDate()).padStart(2,'0'); semana+=p.qlog[key]||0; }
+    return {xp:xp,lvl:lvl,name:name,into:xp%250,q:q,min:min,topics:topics,done:done,corrigidas:corrigidas,sims:sims,semana:semana,streak:appData.streak||0,tasks:appData.completedTasksCount||0};
+  }
+  function badges(s){
+    return [
+      ['🎯','Primeira meta concluída', s.tasks>=1],
+      ['📚','50 metas concluídas', s.tasks>=50],
+      ['✏️','100 questões resolvidas', s.q.t>=100],
+      ['🏋️','1.000 questões resolvidas', s.q.t>=1000],
+      ['🎖️','80% de acerto (com 100+ questões)', s.q.t>=100 && pct(s.q.c,s.q.t)>=80],
+      ['🔥','Sequência de 7 dias', s.streak>=7],
+      ['⏱️','10h líquidas cronometradas', s.min>=600],
+      ['📝','Primeiro simulado registrado', s.sims>=1],
+      ['✍️','5 redações corrigidas', s.corrigidas>=5],
+      ['🏆','Metade do edital fechada', s.topics>0 && s.done/s.topics>=.5]
+    ];
+  }
+
+  /* ---------- menu lateral ---------- */
+  var MENU = [
+    ['Início', [['dashboard','📊','Painel & Raio-X'],['pp-metas','🎯','Metas do Dia',1],['calendario','📅','Ciclo & Calendário']]],
+    ['Questões', [['questoes','✏️','Desempenho por Assunto'],['caderno-erros','❌','Caderno de Erros'],['simulados','📝','Simulados']]],
+    ['Meu Plano', [['disciplinas','📚','Disciplinas & Pesos'],['edital','📑','Edital Verticalizado'],['rever','🔄','Rever & Pular Assuntos']]],
+    ['Redação', [['redacao','✍️','Redação Cesgranrio']]],
+    ['Estudo', [['pp-cadernos','📓','Cadernos de Anotações',1],['pp-conquistas','🏆','Nível & Conquistas',1],['pp-ajuda','📖','Como funciona',1]]]
+  ];
+  var current = 'dashboard';
+
+  function buildShell(){
+    if ($('#pp-sidebar')) return;
+    var aside = document.createElement('aside'); aside.id='pp-sidebar';
+    document.body.prepend(aside);
+    var ov = document.createElement('div'); ov.id='pp-overlay'; ov.onclick=function(){ document.body.classList.remove('pp-nav-open'); };
+    document.body.prepend(ov);
+
+    var header = document.querySelector('header');
+    if (header){
+      var b = document.createElement('button'); b.id='pp-burger'; b.title='Menu'; b.textContent='☰';
+      b.onclick=function(){ document.body.classList.toggle('pp-nav-open'); };
+      header.prepend(b);
+      var acts = header.querySelector('.header-actions');
+      if (acts){
+        var m = document.createElement('button'); m.id='pp-more'; m.className='btn btn-outline btn-icon'; m.textContent='⋯ Perfil e backup';
+        m.onclick=function(){ document.body.classList.toggle('pp-more-open'); };
+        acts.appendChild(m);
+      }
+    }
+
+    var main = document.querySelector('main');
+    ['pp-metas','pp-cadernos','pp-conquistas','pp-ajuda'].forEach(function(id){
+      if (document.getElementById('view-'+id)) return;
+      var s = document.createElement('section'); s.className='view-section'; s.id='view-'+id;
+      main.appendChild(s);
+    });
+
+    var modal = document.createElement('div'); modal.id='pp-modal'; modal.innerHTML='<div class="box" id="pp-modal-box"></div>';
+    modal.addEventListener('click', function(e){ if(e.target===modal) closeModal(true); });
+    document.body.appendChild(modal);
+  }
+
+  function renderSidebar(){
+    var s = stats(), el = $('#pp-sidebar'); if (!el) return;
+    el.innerHTML = '<div class="pp-logo"><i>S</i>StudyPlanner PRO</div>' +
+      '<div class="pp-level" onclick="switchTab(\'pp-conquistas\')"><div class="top"><span>NÍVEL <b>'+s.lvl+'</b> · '+s.name+'</span><span>🔥 '+s.streak+'d</span></div>' +
+      '<div class="pp-bar"><span style="width:'+pct(s.into,250)+'%"></span></div><div class="pp-muted" style="margin-top:6px;font-size:11px">'+s.xp+' XP · faltam '+(250-s.into)+' para o próximo nível</div></div>' +
+      MENU.map(function(g){ return '<div class="pp-group">'+g[0]+'</div>' + g[1].map(function(it){
+        return '<div class="pp-item'+(it[0]===current?' active':'')+'" onclick="switchTab(\''+it[0]+'\')"><span class="ic">'+it[1]+'</span>'+it[2]+(it[3]?'<span class="new">novo</span>':'')+'</div>';
+      }).join(''); }).join('');
+  }
+
+  /* ---------- tela: Metas do Dia ---------- */
+  function phaseClass(ph){ ph=String(ph||''); return /revis/i.test(ph)?'rev':/quest/i.test(ph)?'que':''; }
+  function renderMetas(){
+    var el = document.getElementById('view-pp-metas'); if (!el) return;
+    var c = appData.cycle, p = P();
+    var head = '<div class="pp-head"><h2>🎯 Metas do Dia</h2><p>Estude cada meta com o cronômetro. O tempo vira horas líquidas da matéria.</p></div>';
+    if (!c || !c.active){ el.innerHTML = head + '<div class="pp-card pp-empty"><div class="big">🗓️</div><h3>Nenhum ciclo ativo</h3><p class="pp-muted">Gere o ciclo para receber suas metas diárias.</p><div class="pp-actions" style="justify-content:center"><button class="pp-btn main" onclick="switchTab(\'calendario\')">Ir para Ciclo & Calendário</button></div></div>'; return; }
+    var idx = c.currentCycleDayIndex||0;
+    if (idx >= c.days.length){ el.innerHTML = head + '<div class="pp-card pp-empty"><div class="big">🏆</div><h3>Ciclo concluído!</h3><p class="pp-muted">Gere um novo ciclo para continuar.</p><div class="pp-actions" style="justify-content:center"><button class="pp-btn main" onclick="switchTab(\'calendario\')">Gerar novo ciclo</button></div></div>'; return; }
+    var tasks = c.days[idx]||[], label = c.dateLabels[idx] || ('Dia '+(idx+1));
+    var totalH = tasks.reduce(function(a,t){return a+(t.durationNum||0);},0), doneH = tasks.filter(function(t){return t.done;}).reduce(function(a,t){return a+(t.durationNum||0);},0);
+    var hojeMin = p.time.filter(function(x){return x.d===today();}).reduce(function(a,x){return a+x.min;},0);
+    var all = tasks.length>0 && tasks.every(function(t){return t.done;});
+    var html = head +
+      '<div class="pp-grid pp-g4">' +
+        '<div class="pp-tile"><div class="i">🗓️</div><span class="pp-muted">dia do ciclo</span><b>'+esc(label)+'</b></div>' +
+        '<div class="pp-tile"><div class="i">📚</div><span class="pp-muted">metas</span><b>'+tasks.filter(function(t){return t.done;}).length+' / '+tasks.length+'</b></div>' +
+        '<div class="pp-tile"><div class="i">⏳</div><span class="pp-muted">horas planejadas</span><b>'+fmtMin(totalH*60)+'</b></div>' +
+        '<div class="pp-tile"><div class="i">⏱️</div><span class="pp-muted">cronometrado hoje</span><b>'+fmtMin(hojeMin)+'</b></div>' +
+      '</div>' +
+      '<div class="pp-card" style="margin:16px 0"><div style="display:flex;justify-content:space-between"><h3>Progresso diário</h3><b>'+Math.round(pct(doneH,totalH))+'%</b></div><div class="pp-bar" style="height:12px"><span style="width:'+pct(doneH,totalH)+'%"></span></div></div>';
+    if (!tasks.length) html += '<div class="pp-card pp-empty"><div class="big">🌴</div><h3>Dia livre</h3><p class="pp-muted">Nenhuma meta planejada para hoje.</p></div>';
+    tasks.forEach(function(t){
+      var s = subj(t.subId), top = (s.topics||[]).find(function(x){return x.id===t.topicId;}) || {};
+      var cron = p.time.filter(function(x){return x.task===t.id;}).reduce(function(a,x){return a+x.min;},0);
+      html += '<div class="pp-meta '+phaseClass(t.phase)+(t.done?' done':'')+'">' +
+        '<div class="pp-chips"><span class="pp-chip" style="color:'+esc(t.color||s.color)+'">● '+esc(t.subjectName)+'</span><span class="pp-chip">'+esc(t.phase)+'</span><span class="pp-chip">⏳ '+esc(t.durationStr||fmtMin((t.durationNum||0)*60))+'</span>' +
+        (cron?'<span class="pp-chip ok">⏱️ '+fmtMin(cron)+' cronometrados</span>':'') + (t.done?'<span class="pp-chip ok">✓ concluída</span>':'') + '<span class="pp-chip">Peso '+esc(s.weight||3)+'</span></div>' +
+        '<h4>'+esc(t.topic)+'</h4>' +
+        (top.qTotal?'<div class="pp-muted">Desempenho no assunto: '+top.qCorrect+'/'+top.qTotal+' ('+Math.round(pct(top.qCorrect,top.qTotal))+'%)</div>':'') +
+        '<div class="pp-actions">' +
+          (t.done ? '<button class="pp-btn" onclick="toggleTaskDone('+idx+',\''+t.id+'\')">↺ Desfazer</button>'
+                  : '<button class="pp-btn main" onclick="ppTimer(\''+t.id+'\')">⏱️ Estudar com cronômetro</button><button class="pp-btn" onclick="toggleTaskDone('+idx+',\''+t.id+'\')">✓ Concluir meta</button>') +
+          '<button class="pp-btn" onclick="ppOpenNote(\''+t.subId+'\')">📓 Caderno</button>' +
+          (top.link?'<button class="pp-btn" onclick="window.open(\''+esc(top.link).replace(/'/g,'%27')+'\',\'_blank\')">🔗 Material</button>':'') +
+        '</div></div>';
+    });
+    if (all) html += '<div class="pp-card" style="text-align:center"><h3>🎉 Metas do dia concluídas!</h3><div class="pp-actions" style="justify-content:center"><button class="pp-btn main" onclick="commitTodayProgress()">✓ Finalizar o dia e avançar</button></div></div>';
+    else if (tasks.length) html += '<div class="pp-actions"><button class="pp-btn" onclick="openReplanModal()">🔄 Replanejar metas</button><button class="pp-btn" onclick="openExtraTaskModal()">+ Tarefa extra</button></div>';
+
+    // horas líquidas por matéria nos últimos 7 dias
+    var lim = new Date(); lim.setDate(lim.getDate()-6); var limKey = lim.getFullYear()+'-'+String(lim.getMonth()+1).padStart(2,'0')+'-'+String(lim.getDate()).padStart(2,'0');
+    var por = {}; p.time.filter(function(x){return x.d>=limKey;}).forEach(function(x){ por[x.sub]=(por[x.sub]||0)+x.min; });
+    var max = Math.max.apply(null,[1].concat(Object.keys(por).map(function(k){return por[k];})));
+    html += '<div class="pp-card" style="margin-top:16px"><h3>⏱️ Horas líquidas — últimos 7 dias</h3><p class="pp-muted" style="margin-bottom:12px">Tempo cronometrado por matéria (pomodoro, cronômetro ou lançamento manual)</p>' +
+      (Object.keys(por).length ? Object.keys(por).sort(function(a,b){return por[b]-por[a];}).map(function(k){ var s=subj(k); return '<div class="pp-hbar"><div class="t"><span>'+esc(s.name)+'</span><span class="pp-muted">'+fmtMin(por[k])+'</span></div><div class="pp-bar"><span style="width:'+pct(por[k],max)+'%;background:'+esc(s.color)+'"></span></div></div>'; }).join('')
+        : '<p class="pp-muted">Nada cronometrado ainda. Use “Estudar com cronômetro” em uma meta.</p>') +
+      '<div class="pp-actions"><button class="pp-btn" onclick="ppTimer(null)">+ Lançar tempo avulso</button></div></div>';
+    el.innerHTML = html;
+  }
+
+  /* ---------- cronômetro / pomodoro ---------- */
+  var tm = {int:null, sec:0, alvo:0, task:null, sub:null, top:null, ph:''};
+  function findTask(id){ var c=appData.cycle; if(!c||!c.days) return null; for(var i=0;i<c.days.length;i++){ var t=(c.days[i]||[]).find(function(x){return x.id===id;}); if(t) return t; } return null; }
+  window.ppTimer = function(taskId){
+    var t = taskId ? findTask(taskId) : null;
+    tm = {int:null, sec:0, alvo:0, task:taskId, sub:t?t.subId:null, top:t?t.topicId:null, ph:t?t.phase:''};
+    var subs = (appData.subjects||[]).filter(function(s){return !s.hidden;});
+    $('#pp-modal-box').innerHTML = '<h3>⏱️ '+(t?esc(t.subjectName):'Lançar tempo de estudo')+'</h3>' +
+      (t?'<p class="pp-muted">'+esc(t.topic)+' · '+esc(t.phase)+'</p>':'<label class="pp-muted">Matéria<select id="pp-sub">'+subs.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>';}).join('')+'</select></label>') +
+      '<div class="pp-actions"><button class="pp-btn" onclick="ppStart(25)">🍅 Pomodoro 25</button><button class="pp-btn" onclick="ppStart(50)">🍅 Pomodoro 50</button><button class="pp-btn" onclick="ppStart(0)">⏱️ Livre</button><button class="pp-btn" onclick="ppManual()">✍️ Manual</button></div>' +
+      '<div id="pp-tarea"></div><div class="pp-actions" style="justify-content:flex-end"><button class="pp-btn" onclick="ppCloseModal(true)">Fechar</button></div>';
+    $('#pp-modal').classList.add('open');
+  };
+  function tick(){ tm.sec++; var s = tm.alvo ? Math.max(0,tm.alvo-tm.sec) : tm.sec; var c=$('#pp-clock'); if(c) c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    if (tm.alvo && tm.sec>=tm.alvo){ beep(); ppFinish(); if (typeof customAlert==='function') customAlert('🍅 Pomodoro concluído! Faça uma pausa de 5 minutos.'); } }
+  function beep(){ try{ var a=new (window.AudioContext||window.webkitAudioContext)(), o=a.createOscillator(), g=a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value=880; g.gain.value=.15; o.start(); o.stop(a.currentTime+.6); }catch(e){} }
+  window.ppStart = function(alvoMin){
+    if (!tm.task){ var sel=$('#pp-sub'); tm.sub = sel ? sel.value : null; }
+    clearInterval(tm.int); tm.sec=0; tm.alvo=alvoMin*60;
+    $('#pp-tarea').innerHTML = '<div class="pp-clock" id="pp-clock">'+(alvoMin?String(alvoMin).padStart(2,'0')+':00':'00:00')+'</div><div class="pp-actions" style="justify-content:center"><button class="pp-btn" id="pp-pause" onclick="ppPause()">⏸ Pausar</button><button class="pp-btn main" onclick="ppFinish()">💾 Encerrar e salvar</button></div>';
+    tm.int = setInterval(tick,1000);
+  };
+  window.ppPause = function(){ var b=$('#pp-pause'); if(tm.int){ clearInterval(tm.int); tm.int=null; b.textContent='▶ Continuar'; } else { tm.int=setInterval(tick,1000); b.textContent='⏸ Pausar'; } };
+  window.ppManual = function(){ if (!tm.task){ var sel=$('#pp-sub'); tm.sub = sel ? sel.value : null; }
+    $('#pp-tarea').innerHTML = '<label class="pp-muted">Minutos estudados<input type="number" id="pp-min" min="1" max="600" value="30"></label><div class="pp-actions"><button class="pp-btn main" onclick="ppSaveManual()">Salvar</button></div>'; };
+  window.ppSaveManual = function(){ var v=parseInt(($('#pp-min')||{}).value,10); if(v>0&&v<=600){ logTime(v); } ppCloseModal(false); };
+  window.ppFinish = function(){ clearInterval(tm.int); tm.int=null; if (tm.sec>=60) logTime(tm.sec/60); tm.sec=0; ppCloseModal(false); };
+  function logTime(min){ if(!tm.sub) return; P().time.push({d:today(), sub:tm.sub, top:tm.top, task:tm.task, ph:tm.ph, min:Math.round(min*10)/10}); save(); refresh(); }
+  window.ppCloseModal = function(saveRunning){ if (saveRunning && tm.sec>=60){ clearInterval(tm.int); tm.int=null; logTime(tm.sec/60); } clearInterval(tm.int); tm.int=null; tm.sec=0; $('#pp-modal').classList.remove('open'); };
+  function closeModal(s){ window.ppCloseModal(s); }
+
+  /* ---------- tela: Cadernos ---------- */
+  var noteSub = null, noteTimer = null;
+  window.ppOpenNote = function(subId){ noteSub = subId; switchTab('pp-cadernos'); };
+  function renderCadernos(){
+    var el = document.getElementById('view-pp-cadernos'); if (!el) return; var p=P();
+    var head = '<div class="pp-head"><h2>📓 Cadernos de Anotações</h2><p>Um caderno por matéria. Salva sozinho e vai para a nuvem junto com seu perfil.</p></div>';
+    if (noteSub){
+      var s = subj(noteSub);
+      el.innerHTML = head + '<div class="pp-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h3 style="color:'+esc(s.color)+'">'+esc(s.name)+'</h3><span class="pp-muted" id="pp-note-status">salvo</span></div>' +
+        '<textarea id="pp-note-area" placeholder="Escreva aqui seus resumos, mnemônicos e lembretes...">'+esc(p.notes[noteSub]||'')+'</textarea>' +
+        '<div class="pp-actions"><button class="pp-btn" onclick="ppBackNotes()">← Todos os cadernos</button><button class="pp-btn" onclick="ppDownloadNote(\''+esc(noteSub)+'\')">⬇️ Baixar .txt</button></div></div>';
+      $('#pp-note-area').addEventListener('input', function(e){ var v=e.target.value; $('#pp-note-status').textContent='salvando…'; clearTimeout(noteTimer); noteTimer=setTimeout(function(){ P().notes[noteSub]=v; save(); var st=$('#pp-note-status'); if(st) st.textContent='salvo'; renderSidebar(); }, 700); });
+      return;
+    }
+    var subs = (appData.subjects||[]).filter(function(s){return !s.hidden;});
+    el.innerHTML = head + '<div class="pp-card pp-note-list">' + (subs.length ? subs.map(function(s){ var n=(p.notes[s.id]||'').length;
+      return '<div class="row"><span style="font-size:22px">📓</span><div class="g"><b>'+esc(s.name)+'</b><div class="pp-muted">'+n+' caractere(s)</div></div><button class="pp-btn main" onclick="ppOpenNote(\''+esc(s.id)+'\')">Abrir</button><button class="pp-btn" onclick="ppDownloadNote(\''+esc(s.id)+'\')">⬇️</button></div>'; }).join('')
+      : '<div class="pp-empty">Cadastre disciplinas para criar cadernos.</div>') + '</div>';
+  }
+  window.ppBackNotes = function(){ noteSub=null; renderCadernos(); };
+  window.ppDownloadNote = function(id){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([P().notes[id]||''],{type:'text/plain;charset=utf-8'})); a.download='Caderno - '+subj(id).name+'.txt'; a.click(); };
+
+  /* ---------- tela: Nível & Conquistas ---------- */
+  function renderConquistas(){
+    var el = document.getElementById('view-pp-conquistas'); if (!el) return; var s=stats(), p=P(), b=badges(s);
+    el.innerHTML = '<div class="pp-head"><h2>🏆 Nível & Conquistas</h2><p>Seu XP cresce com metas, questões, tempo líquido, simulados e redações.</p></div>' +
+      '<div class="pp-grid pp-g4"><div class="pp-tile"><div class="i">🏅</div><span class="pp-muted">nível</span><b>'+s.lvl+' · '+s.name+'</b></div><div class="pp-tile"><div class="i">⚡</div><span class="pp-muted">XP total</span><b>'+s.xp+'</b></div><div class="pp-tile"><div class="i">🔥</div><span class="pp-muted">sequência</span><b>'+s.streak+' dias</b></div><div class="pp-tile"><div class="i">⏱️</div><span class="pp-muted">horas líquidas</span><b>'+fmtMin(s.min)+'</b></div></div>' +
+      '<div class="pp-grid pp-g2" style="margin-top:16px"><div class="pp-card"><h3>Próximo nível</h3><div class="pp-bar" style="height:12px"><span style="width:'+pct(s.into,250)+'%"></span></div><p class="pp-muted" style="margin-top:8px">'+s.into+' / 250 XP</p>' +
+      '<h3 style="margin-top:18px">Meta semanal de questões</h3><p class="pp-muted">Últimos 7 dias: <b style="color:var(--text-primary)">'+s.semana+'</b> de '+p.metaQ+'</p><div class="pp-bar" style="height:12px"><span style="width:'+Math.min(100,pct(s.semana,p.metaQ))+'%;background:var(--pp-rev)"></span></div>' +
+      '<div class="pp-actions"><label class="pp-muted">Alvo semanal <input type="number" min="10" step="10" value="'+p.metaQ+'" style="width:110px;margin-left:6px;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-color);border-radius:8px;padding:6px" onchange="ppSetMeta(this.value)"></label></div>' +
+      '<h3 style="margin-top:18px">Como ganhar XP</h3><p class="pp-muted">Meta concluída +20 · questão feita +1 · acerto +1 · 3 min líquidos +1 · simulado +30 · redação corrigida +40 · assunto fechado +25</p></div>' +
+      '<div class="pp-card"><h3>Conquistas ('+b.filter(function(x){return x[2];}).length+'/'+b.length+')</h3><div style="margin-top:10px">'+b.map(function(x){ return '<div class="pp-badge'+(x[2]?'':' off')+'"><span class="e">'+x[0]+'</span><span style="flex:1">'+x[1]+'</span>'+(x[2]?'<span class="pp-chip ok">✓</span>':'<span class="pp-chip">bloqueada</span>')+'</div>'; }).join('')+'</div></div></div>';
+  }
+  window.ppSetMeta = function(v){ v=parseInt(v,10); if(v>0){ P().metaQ=v; save(); refresh(); } };
+
+  /* ---------- tela: Como funciona ---------- */
+  function renderAjuda(){
+    var el = document.getElementById('view-pp-ajuda'); if (!el || el.dataset.ok) return; el.dataset.ok='1';
+    el.innerHTML = '<div class="pp-head"><h2>📖 Como funciona</h2><p>O método por trás do seu ciclo de estudos.</p></div><div class="pp-card pp-article">' +
+      '<h3>1. Cada assunto passa por fases</h3><p>Todo assunto do edital segue <b>Teoria → Revisão → Questões</b>. Cada fase tem horas próprias (você ajusta em Disciplinas › Personalizar). Assuntos já estudados podem pular a Teoria em “Rever & Pular Assuntos”.</p>' +
+      '<h3>2. Pontos de prioridade (quem entra primeiro no ciclo)</h3><p>Ao gerar o ciclo, cada assunto pendente recebe uma pontuação. Quanto maior, mais cedo ele aparece nas metas:</p>' +
+      '<div class="pp-formula"><b>Prioridade = Peso da matéria + Tempo parado + Desempenho + Rever</b></div><ul>' +
+      '<li><b>Peso da matéria (1 a 5):</b> a importância no concurso, definida em Disciplinas.</li>' +
+      '<li><b>Tempo parado:</b> +0,4 por dia sem ver o assunto (máximo +7). Assunto nunca visto ganha +1,5.</li>' +
+      '<li><b>Desempenho nas questões:</b> abaixo de 40% de acerto +7 · abaixo de 60% +4,5 · abaixo de 80% +2 · acima de 90% −1,5 (cede espaço).</li>' +
+      '<li><b>Marcado para rever:</b> urgente +10 · alta +7 · normal +4.</li></ul>' +
+      '<h3>3. Manutenção inteligente</h3><p>No painel, cada assunto já estudado recebe uma nota de 0 a 100 que combina dias sem contato e % de acerto. Quem acerta mais pode ficar mais tempo sem revisar; quem acerta pouco volta logo (prioridade Baixa, Média, Alta ou Máxima).</p>' +
+      '<h3>4. Assuntos críticos (Raio-X)</h3><p><b>Gravidade = taxa de erro × peso da matéria</b> (+2 se marcado para rever). Os 3 piores aparecem no Raio-X.</p>' +
+      '<h3>5. Metas do Dia e horas líquidas</h3><p>Estude cada meta com o pomodoro (25 ou 50 min), cronômetro livre ou lançamento manual. O tempo fica registrado por matéria. Ao concluir uma meta você informa as questões feitas e acertos, que alimentam o desempenho do assunto.</p>' +
+      '<h3>6. Atrasos</h3><p>Metas não cumpridas não se perdem: use Replanejar para redistribuí-las nos próximos dias, ou Realinhar com hoje.</p>' +
+      '<h3>7. Nível e conquistas</h3><p>Seu XP soma metas, questões, acertos, tempo líquido, simulados, redações e assuntos fechados. A cada 250 XP você sobe de nível.</p>' +
+      '<h3>8. Seus dados</h3><p>Tudo fica salvo no navegador e, com login, sincroniza na nuvem (Firebase) entre PC, tablet e celular. Use Backup para guardar uma cópia em arquivo.</p></div>';
+  }
+
+  /* ---------- ganchos nas funções existentes ---------- */
+  function renderView(id){ if(id==='pp-metas') renderMetas(); else if(id==='pp-cadernos') renderCadernos(); else if(id==='pp-conquistas') renderConquistas(); else if(id==='pp-ajuda') renderAjuda(); }
+  function refresh(){ try{ renderSidebar(); renderView(current); }catch(e){ console.error('[Plus] erro ao renderizar', e); } }
+
+  function hook(){
+    var origSwitch = window.switchTab;
+    window.switchTab = function(id){ current = id; if (id !== 'pp-cadernos') noteSub = null; origSwitch(id); document.body.classList.remove('pp-nav-open','pp-more-open'); renderSidebar(); renderView(id); window.scrollTo(0,0); };
+
+    var origRenderAll = window.renderAll;
+    window.renderAll = function(){ origRenderAll.apply(this, arguments); refresh(); };
+
+    // registra questões por dia (para a meta semanal) sem mexer no fluxo original
+    var origSave = window.saveData;
+    window.saveData = function(){
+      try { var p=P(), q=totalQ().t; if (typeof p.lastQ !== 'number') p.lastQ = q;
+        else if (q !== p.lastQ){ var d=q-p.lastQ, k=today(); p.qlog[k]=Math.max(0,(p.qlog[k]||0)+d); p.lastQ=q; } } catch(e){}
+      var r = origSave.apply(this, arguments); setTimeout(refresh, 0); return r;
+    };
+
+    // ao juntar dados da nuvem com os locais, não perde tempo cronometrado, cadernos nem log de questões
+    var origMerge = window.normalizeAndMergeAppData;
+    if (typeof origMerge === 'function'){
+      window.normalizeAndMergeAppData = function(incoming, previousLocal){
+        var out = origMerge.apply(this, arguments);
+        try {
+          var a = (previousLocal && previousLocal.plus) || null, b = (out && out.plus) || null;
+          if (a && out){
+            if (!b){ out.plus = JSON.parse(JSON.stringify(a)); }
+            else {
+              var seen = {}, key = function(x){ return [x.d,x.sub,x.task,x.min,x.ph].join('|'); };
+              (b.time||[]).forEach(function(x){ seen[key(x)] = 1; });
+              b.time = (b.time||[]).concat((a.time||[]).filter(function(x){ return !seen[key(x)]; }));
+              b.notes = b.notes || {}; Object.keys(a.notes||{}).forEach(function(k){ if ((a.notes[k]||'').length > (b.notes[k]||'').length) b.notes[k] = a.notes[k]; });
+              b.qlog = b.qlog || {}; Object.keys(a.qlog||{}).forEach(function(k){ b.qlog[k] = Math.max(b.qlog[k]||0, a.qlog[k]||0); });
+              if (!b.metaQ) b.metaQ = a.metaQ;
+            }
+          }
+        } catch(e){ console.warn('[Plus] merge', e); }
+        return out;
+      };
+    }
+
+    // cronômetro do topo: ao zerar, oferece salvar o tempo como horas líquidas
+    var origReset = window.resetTimer;
+    window.resetTimer = function(){
+      var secs = (typeof timerSeconds === 'number') ? timerSeconds : 0;
+      origReset.apply(this, arguments);
+      if (secs >= 60){ window.ppTimer(null); window.ppManual(); var inp=$('#pp-min'); if(inp) inp.value = Math.round(secs/60); }
+    };
+  }
+
+  function init(){
+    if (!window.appData || typeof window.switchTab !== 'function'){ return setTimeout(init, 150); }
+    buildShell(); hook(); P(); renderSidebar();
+    var active = document.querySelector('.view-section.active'); if (active) current = active.id.replace('view-','');
+    renderSidebar();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 
 </body>
 </html>

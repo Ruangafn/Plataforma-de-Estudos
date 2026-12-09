@@ -2,15 +2,35 @@
   "entities": {
     "UserProfileData": {
       "title": "UserProfileData",
-      "description": "Dados completos do perfil de estudos do usuário",
+      "description": "Dados principais do perfil de estudos do usuário (sem o histórico de redações)",
       "type": "object",
       "properties": {
         "dataString": {
           "type": "string",
-          "description": "Payload serializado em JSON com todas as matérias, tópicos, ciclo, redações, modelos de memorização gamificada e progresso"
+          "description": "Payload serializado em JSON com matérias, tópicos, ciclo, simulados, modelos de memorização gamificada e progresso"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp ISO da última atualização sincronizada"
         }
       },
       "required": ["dataString"]
+    },
+    "UserProfileEssays": {
+      "title": "UserProfileEssays",
+      "description": "Histórico de redações do perfil armazenado separadamente para respeitar o limite de 1 MB do Firestore",
+      "type": "object",
+      "properties": {
+        "redacoesString": {
+          "type": "string",
+          "description": "Array de redações serializado em JSON (appData.redacoes)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp ISO da última atualização sincronizada"
+        }
+      },
+      "required": ["redacoesString"]
     },
     "UserMeta": {
       "title": "UserMeta",
@@ -28,7 +48,11 @@
   "firestore": {
     "/users/{userId}/profiles/{profileKey}": {
       "schema": "UserProfileData",
-      "description": "Armazena o estado e progresso de estudos de cada perfil do usuário"
+      "description": "Armazena o estado e progresso principal de estudos de cada perfil do usuário"
+    },
+    "/users/{userId}/profiles/{profileKey}__redacoes": {
+      "schema": "UserProfileEssays",
+      "description": "Armazena o histórico de redações de cada perfil do usuário em documento separado"
     },
     "/users/{userId}/meta/info": {
       "schema": "UserMeta",
