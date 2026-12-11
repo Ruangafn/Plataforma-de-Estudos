@@ -1,6 +1,6 @@
 /**
  * Arena Gamificada de Memorização de Redação (Estilo Duolingo & Flashcard)
- * Integrada à aba Redação Cesgranrio com persistência via appData + Firebase Sync.
+ * Integrada à aba Redação com persistência via appData + Firebase Sync.
  */
 
 // ============================================================================
