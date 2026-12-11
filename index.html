@@ -605,7 +605,8 @@
   
 <script type="module" src="./src/firebase-sync.js"></script>
 <script type="module" src="./src/ai-client.js"></script>
-<script type="module" src="./src/redacao-game.js"></script></head>
+<script type="module" src="./src/redacao-game.js"></script>
+<script type="module" src="./src/biblioteca.js"></script></head>
 <body>
 
     <header>
@@ -4465,7 +4466,7 @@
                                                 <td>${statusBadge}</td>
                                                 <td>${qBadge}</td>
                                                 <td>
-                                                    ${t.link ? `<a href="${t.link}" target="_blank" style="color: var(--color-primary); font-size: 12px; text-decoration: underline;">🔗 Abrir Material</a>` : `<span style="color: var(--text-secondary); font-size: 11px;">Sem anexo</span>`}
+                                                    ${(window.bibLinksDoAssunto && window.bibLinksDoAssunto(t, 'bib-link')) || (t.link ? `<a href="${t.link}" target="_blank" style="color: var(--color-primary); font-size: 12px; text-decoration: underline;">🔗 Abrir Material</a>` : `<span style="color: var(--text-secondary); font-size: 11px;">Sem anexo</span>`)}
                                                 </td>
                                                 <td style="text-align: right;">
                                                     <button class="btn btn-outline btn-icon" onclick="openEditEditalModal('${s.id}', '${t.id}')" title="Configurar horas e links">⚙️</button>
@@ -6888,6 +6889,29 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
 .pp-clock{font-size:54px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:12px 0}
 #pp-modal select,#pp-modal input{width:100%;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-color);border-radius:10px;padding:10px;margin-top:6px}
 
+/* Biblioteca de Materiais */
+.bib-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:14px 16px}
+.bib-bar input[type=search]{flex:1 1 240px;min-width:0;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;font-size:14px}
+.bib-bar-acoes{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#bib-add-btn:disabled{opacity:.5;cursor:default}
+.bib-resumo{margin:0 0 12px}
+.bib-grupo{padding:0;margin-bottom:10px;overflow:hidden}
+.bib-grupo summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none}
+.bib-grupo summary::-webkit-details-marker{display:none}
+.bib-grupo summary::after{content:'▾';color:var(--text-secondary)}
+.bib-grupo[open] summary::after{content:'▴'}
+.bib-grupo summary b{flex:1}
+.bib-todos{display:flex;gap:8px;align-items:center;padding:0 16px 10px;font-size:12px;color:var(--text-secondary);cursor:pointer}
+.bib-item{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--border-color)}
+.bib-check{display:flex;gap:10px;align-items:flex-start;flex:1 1 260px;font-size:14px;cursor:pointer;line-height:1.4}
+.bib-check input,.bib-todos input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--color-primary);margin-top:1px}
+.bib-links{display:flex;flex-wrap:wrap;gap:6px}
+.bib-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--pp-btn-bg);border:1px solid var(--pp-btn-border);color:var(--text-primary);text-decoration:none;white-space:nowrap}
+.bib-link:hover{border-color:var(--color-primary)}
+a.pp-btn{text-decoration:none}
+.bib-rodape{margin-top:16px}
+@media (max-width:768px){ .bib-bar-acoes{width:100%;justify-content:space-between} .bib-item{padding:12px} }
+
 /* ---------- tablet e celular ---------- */
 @media (max-width:1024px){
   body{padding-left:0}
@@ -6975,7 +6999,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
   var MENU = [
     ['Início', [['dashboard','📊','Painel & Raio-X'],['pp-metas','🎯','Metas do Dia',1],['calendario','📅','Ciclo & Calendário']]],
     ['Questões', [['questoes','✏️','Desempenho por Assunto'],['caderno-erros','❌','Caderno de Erros'],['simulados','📝','Simulados']]],
-    ['Meu Plano', [['disciplinas','📚','Disciplinas & Pesos'],['edital','📑','Edital Verticalizado'],['rever','🔄','Rever & Pular Assuntos']]],
+    ['Meu Plano', [['pp-biblioteca','📦','Biblioteca de Materiais',1],['disciplinas','📚','Disciplinas & Pesos'],['edital','📑','Edital Verticalizado'],['rever','🔄','Rever & Pular Assuntos']]],
     ['Redação', [['redacao','✍️','Redação']]],
     ['Estudo', [['pp-cadernos','📓','Cadernos de Anotações',1],['pp-conquistas','🏆','Nível & Conquistas',1],['pp-ajuda','📖','Como funciona',1]]]
   ];
@@ -7004,7 +7028,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
     }
 
     var main = document.querySelector('main');
-    ['pp-metas','pp-cadernos','pp-conquistas','pp-ajuda'].forEach(function(id){
+    ['pp-metas','pp-biblioteca','pp-cadernos','pp-conquistas','pp-ajuda'].forEach(function(id){
       if (document.getElementById('view-'+id)) return;
       var s = document.createElement('section'); s.className='view-section'; s.id='view-'+id;
       main.appendChild(s);
@@ -7060,7 +7084,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
           (t.done ? '<button class="pp-btn" onclick="toggleTaskDone('+idx+',\''+t.id+'\')">↺ Desfazer</button>'
                   : '<button class="pp-btn main" onclick="ppTimer(\''+t.id+'\')">⏱️ Estudar com cronômetro</button><button class="pp-btn" onclick="toggleTaskDone('+idx+',\''+t.id+'\')">✓ Concluir meta</button>') +
           '<button class="pp-btn" onclick="ppOpenNote(\''+t.subId+'\')">📓 Caderno</button>' +
-          (top.link?'<button class="pp-btn" onclick="window.open(\''+esc(top.link).replace(/'/g,'%27')+'\',\'_blank\')">🔗 Material</button>':'') +
+          ((window.bibLinksDoAssunto && window.bibLinksDoAssunto(top,'pp-btn')) || (top.link?'<button class="pp-btn" onclick="window.open(\''+esc(top.link).replace(/'/g,'%27')+'\',\'_blank\')">🔗 Material</button>':'')) +
         '</div></div>';
     });
     if (all) html += '<div class="pp-card" style="text-align:center"><h3>🎉 Metas do dia concluídas!</h3><div class="pp-actions" style="justify-content:center"><button class="pp-btn main" onclick="commitTodayProgress()">✓ Finalizar o dia e avançar</button></div></div>';
@@ -7163,7 +7187,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
   }
 
   /* ---------- ganchos nas funções existentes ---------- */
-  function renderView(id){ if(id==='pp-metas') renderMetas(); else if(id==='pp-cadernos') renderCadernos(); else if(id==='pp-conquistas') renderConquistas(); else if(id==='pp-ajuda') renderAjuda(); }
+  function renderView(id){ if(id==='pp-metas') renderMetas(); else if(id==='pp-cadernos') renderCadernos(); else if(id==='pp-conquistas') renderConquistas(); else if(id==='pp-ajuda') renderAjuda(); else if(id==='pp-biblioteca' && window.renderBiblioteca) window.renderBiblioteca(); }
   function refresh(){ try{ renderSidebar(); renderView(current); }catch(e){ console.error('[Plus] erro ao renderizar', e); } }
 
   function hook(){
