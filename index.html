@@ -1039,32 +1039,25 @@
             <div class="controls-header">
                 <div>
                     <h2>✍️ Redação</h2>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Correção técnica com Inteligência Artificial rigorosamente calibrada no padrão da banca Fundação Cesgranrio para a <strong>Polícia Civil</strong> e concursos públicos. Folha oficial de 30 linhas, treino modular de Introdução, Desenvolvimento e Conclusão, laudo pericial e nota real de 0 a 100.</p>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Escreva redações completas ou treine por partes (introdução, desenvolvimento e conclusão). A IA corrige e dá nota de 0 a 100.</p>
                 </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                     <button id="btn-redacao-memorize" class="btn btn-outline" style="border-color: rgba(16, 185, 129, 0.55); color: #34d399;" onclick="openRedacaoMemorizeView()">🎮 Memorizar Modelos</button>
                     <button id="btn-redacao-history" class="btn btn-outline" onclick="openRedacaoHistoryView()">📜 Histórico (<span id="redacao-header-count">0</span>)</button>
-                    <button class="btn btn-outline" onclick="openCesgranrioRubricModal()">📖 Grade da Banca</button>
+                    <button class="btn btn-outline" onclick="openCesgranrioRubricModal()">📖 Critérios gerais</button>
                     <button id="btn-redacao-new" class="btn btn-primary" onclick="startNewRedacao()">+ Nova Redação</button>
                 </div>
             </div>
 
-            <!-- BANNER DE INFORMAÇÃO & EDITAL FIXADO DA POLÍCIA CIVIL -->
+            <!-- BANNER DE INFORMAÇÃO -->
             <div style="background: linear-gradient(90deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.08)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                    <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; border: 1px solid rgba(16, 185, 129, 0.4);">
-                        ⚡ Redações e Treinos Ilimitados
-                    </span>
-                    <span style="font-size: 13px; color: #e5e7eb;">
-                        Sem limite artificial de correções. Pratique dissertações completas, treinos modulares (introdução, desenvolvimento, conclusão) ou temas livres.
-                    </span>
+                    
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <button class="btn btn-success" style="font-size: 12px; padding: 6px 12px;" onclick="openRedacaoMemorizeView()">
-                        🎮 Memorizar Modelos (Jogo)
-                    </button>
+                    
                     <button class="btn btn-outline" style="font-size: 12px; padding: 6px 12px;" onclick="toggleEditalPolicialGuia()" id="btn-toggle-edital-guia">
-                        📋 Pontos do Edital (Polícia Civil) ▼
+                        📋 Critérios gerais ▼
                     </button>
                     <button class="btn btn-outline" style="font-size: 12px; padding: 6px 12px; color: #60a5fa; border-color: rgba(59, 130, 246, 0.4);" onclick="gerarTemaPolicialAutomatico()">
                         ✨ Gerar Novo Tema (IA)
@@ -1072,57 +1065,14 @@
                 </div>
             </div>
 
-            <!-- GUIA FIXADO DO EDITAL DA POLÍCIA CIVIL & CESGRANRIO -->
-            <div id="box-edital-policia-civil" style="display: block; background: var(--bg-panel); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 12px; padding: 18px 20px; margin-bottom: 20px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <span style="font-size: 22px;">👮‍♂️</span>
-                        <div>
-                            <h3 style="margin-bottom: 2px; font-size: 16px; color: #60a5fa;">Diretrizes do Edital Oficial - Redação Polícia Civil (Banca Cesgranrio)</h3>
-                            <span style="font-size: 12px; color: var(--text-secondary);">Estrutura eliminatória e classificatória • Texto Dissertativo-Argumentativo em Prosa (20 a 30 linhas) • Mínimo 70 pts</span>
-                        </div>
-                    </div>
-                    <button class="btn btn-outline btn-icon" style="font-size: 12px; padding: 4px 8px;" onclick="toggleEditalPolicialGuia()">✕ Ocultar</button>
+            <!-- CRITERIOS GERAIS DE REDACAO (padrao geral) -->
+            <div id="box-edital-policia-civil" style="display: none; background: var(--bg-panel); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px;">
+                    <div><h3 style="margin-bottom: 2px; font-size: 16px; color: #60a5fa;">📋 Critérios gerais de uma redação</h3><span style="font-size: 12px; color: var(--text-secondary);">Padrão geral, usado pela maioria das bancas. A pontuação, o número de linhas e as regras de eliminação mudam de banca para banca: confira sempre o edital do seu concurso.</span></div>
+                    <button class="btn btn-outline btn-icon" style="font-size: 12px; padding: 4px 8px;" onclick="toggleEditalPolicialGuia()">✕</button>
                 </div>
-
-                <!-- Resumo dos 5 Critérios Oficiais da Cesgranrio -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px;">
-                    <div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #3b82f6;">
-                        <div style="font-size: 11px; font-weight: 700; color: #60a5fa; text-transform: uppercase;">Critério I (0 a 20 pts)</div>
-                        <div style="font-size: 12px; font-weight: 600; margin-top: 2px;">Adequação ao Tema</div>
-                        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Atendimento integral sem tangenciamento ou fuga.</div>
-                    </div>
-                    <div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #10b981;">
-                        <div style="font-size: 11px; font-weight: 700; color: #34d399; text-transform: uppercase;">Critério II (0 a 20 pts)</div>
-                        <div style="font-size: 12px; font-weight: 600; margin-top: 2px;">Tipo Textual Dissertativo</div>
-                        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Introdução com tese, desenvolvimento articulado e conclusão.</div>
-                    </div>
-                    <div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #f59e0b;">
-                        <div style="font-size: 11px; font-weight: 700; color: #fbbf24; text-transform: uppercase;">Critério III (0 a 20 pts)</div>
-                        <div style="font-size: 12px; font-weight: 600; margin-top: 2px;">Mecanismos de Coesão</div>
-                        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Conectivos inter e intraparágrafos sem repetições.</div>
-                    </div>
-                    <div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #8b5cf6;">
-                        <div style="font-size: 11px; font-weight: 700; color: #a78bfa; text-transform: uppercase;">Critério IV (0 a 20 pts)</div>
-                        <div style="font-size: 12px; font-weight: 600; margin-top: 2px;">Argumentação e Repertório</div>
-                        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">CF/88, Pacote Anticrime, dados e pensadores.</div>
-                    </div>
-                    <div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #ef4444;">
-                        <div style="font-size: 11px; font-weight: 700; color: #f87171; text-transform: uppercase;">Critério V (0 a 20 pts)</div>
-                        <div style="font-size: 12px; font-weight: 600; margin-top: 2px;">Norma-Padrão Culta</div>
-                        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Crase, concordância, regência e pontuação.</div>
-                    </div>
-                </div>
-
-                <!-- Assuntos do Edital da Polícia Civil Cobrados em Prova -->
-                <div>
-                    <span style="font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 8px;">
-                        🎯 Assuntos Policiais Cobrados em Prova (Clique para carregar o tema e textos motivadores no editor):
-                    </span>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px;" id="edital-policia-temas-chips">
-                        <!-- Gerado via JavaScript: chips com temas policiais -->
-                    </div>
-                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;"><div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #3b82f6;"><div style="font-size: 12px; font-weight: 700; color: #60a5fa;">1. Tema</div><div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Responder exatamente ao que a proposta pede, sem fugir nem tangenciar.</div></div><div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #10b981;"><div style="font-size: 12px; font-weight: 700; color: #34d399;">2. Estrutura</div><div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Texto dissertativo-argumentativo: introdução com tese, desenvolvimento e conclusão.</div></div><div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #f59e0b;"><div style="font-size: 12px; font-weight: 700; color: #fbbf24;">3. Coesão</div><div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Ligar ideias e parágrafos com conectivos variados, sem repetições.</div></div><div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #8b5cf6;"><div style="font-size: 12px; font-weight: 700; color: #a78bfa;">4. Argumentação</div><div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Argumentos consistentes, com repertório (dados, leis, autores, fatos).</div></div><div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #ef4444;"><div style="font-size: 12px; font-weight: 700; color: #f87171;">5. Norma-padrão</div><div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Gramática: concordância, regência, crase, pontuação e ortografia.</div></div></div>
+                <div id="edital-policia-temas-chips" style="display:none"></div>
             </div>
 
             <!-- KPIs Redação -->
@@ -1136,8 +1086,8 @@
                     <span class="kpi-mini-val" id="red-kpi-best" style="color: #34d399;">-- / 100</span>
                 </div>
                 <div class="kpi-mini-card" style="border-left: 3px solid #f59e0b;">
-                    <span class="kpi-mini-title">🎯 Nota de Corte Cesgranrio</span>
-                    <span class="kpi-mini-val" style="color: #fbbf24;">70,0 pts</span>
+                    <span class="kpi-mini-title">🎯 Meta sugerida</span>
+                    <span class="kpi-mini-val" style="color: #fbbf24;">70 / 100</span>
                 </div>
                 <div class="kpi-mini-card">
                     <span class="kpi-mini-title">📝 Redações Avaliadas</span>
@@ -1337,6 +1287,12 @@
                     <label>Fatiamento Máx Teoria (h)</label>
                     <input type="number" id="cfg-hr-teo-slice" value="1.5" step="0.5" max="2.0" title="Blocos maiores que 1.5h são fatiados em dias diferentes para evitar fadiga">
                 </div>
+            </div>
+
+            <h4 style="font-size: 13px; text-transform: uppercase; color: var(--color-primary); letter-spacing: 0.5px;">Horas por dia da semana (opcional)</h4>
+            <p style="font-size: 12px; color: var(--text-secondary); margin: -4px 0 6px;">Deixe em branco para dividir as horas semanais igualmente. Use 0 para folga ou dia de simulado.</p>
+            <div id="cfg-h-dow-grid" style="display:grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap:6px; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
+                <label style="font-size:11px;text-align:center;color:var(--text-secondary)">Dom<input type="number" id="cfg-h-dow-0" min="0" max="16" step="0.5" placeholder="–" style="width:100%;padding:6px 2px;text-align:center;margin-top:3px"></label><label style="font-size:11px;text-align:center;color:var(--text-secondary)">Seg<input type="number" id="cfg-h-dow-1" min="0" max="16" step="0.5" placeholder="–" style="width:100%;padding:6px 2px;text-align:center;margin-top:3px"></label><label style="font-size:11px;text-align:center;color:var(--text-secondary)">Ter<input type="number" id="cfg-h-dow-2" min="0" max="16" step="0.5" placeholder="–" style="width:100%;padding:6px 2px;text-align:center;margin-top:3px"></label><label style="font-size:11px;text-align:center;color:var(--text-secondary)">Qua<input type="number" id="cfg-h-dow-3" min="0" max="16" step="0.5" placeholder="–" style="width:100%;padding:6px 2px;text-align:center;margin-top:3px"></label><label style="font-size:11px;text-align:center;color:var(--text-secondary)">Qui<input type="number" id="cfg-h-dow-4" min="0" max="16" step="0.5" placeholder="–" style="width:100%;padding:6px 2px;text-align:center;margin-top:3px"></label><label style="font-size:11px;text-align:center;color:var(--text-secondary)">Sex<input type="number" id="cfg-h-dow-5" min="0" max="16" step="0.5" placeholder="–" style="width:100%;padding:6px 2px;text-align:center;margin-top:3px"></label><label style="font-size:11px;text-align:center;color:var(--text-secondary)">Sáb<input type="number" id="cfg-h-dow-6" min="0" max="16" step="0.5" placeholder="–" style="width:100%;padding:6px 2px;text-align:center;margin-top:3px"></label>
             </div>
 
             <h4 style="font-size: 13px; text-transform: uppercase; color: var(--color-purple); letter-spacing: 0.5px;">2. Limite Máximo de Tarefas por Fase por Dia</h4>
@@ -1734,17 +1690,26 @@
             reader.onload = function(e) {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    const prevLocal = appData;
-                    if (parsed.data && parsed.data.subjects) {
-                        appData = normalizeAndMergeAppData(parsed.data, prevLocal);
-                    } else if (parsed.subjects) {
-                        appData = normalizeAndMergeAppData(parsed, prevLocal);
-                    } else {
-                        throw new Error("Formato inválido");
-                    }
-                    saveData();
-                    renderAll();
-                    customAlert("Backup restaurado com sucesso para o perfil atual!");
+                    const dados = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+                    const erro = (function(d){
+                        if (!d || typeof d !== 'object' || Array.isArray(d)) return 'o arquivo não contém dados do planner';
+                        if (!Array.isArray(d.subjects)) return 'a lista de disciplinas está ausente ou corrompida';
+                        for (const s of d.subjects) {
+                            if (!s || typeof s !== 'object' || typeof s.name !== 'string' || (s.topics !== undefined && !Array.isArray(s.topics))) return 'há disciplinas com formato inválido';
+                        }
+                        if (d.plus !== undefined && (d.plus === null || typeof d.plus !== 'object' || Array.isArray(d.plus))) return 'a seção extra (plus) está corrompida';
+                        if (d.cycle !== undefined && (d.cycle === null || typeof d.cycle !== 'object')) return 'o ciclo está corrompido';
+                        return '';
+                    })(dados);
+                    if (erro) throw new Error('Backup inválido: ' + erro + '. Nada foi alterado.');
+                    const n = dados.subjects.length;
+                    customConfirm(`Restaurar este backup (${n} disciplina${n===1?'':'s'})?\n\nOs dados atuais do perfil "${currentProfileKey}" serão SUBSTITUÍDOS. Uma cópia de segurança dos dados atuais será guardada neste aparelho.`, function(){
+                        try { localStorage.setItem(`studyPlannerData_${currentProfileKey}__antes_restaurar`, JSON.stringify(appData)); } catch(_) {}
+                        appData = normalizeAndMergeAppData(JSON.parse(JSON.stringify(dados)), null);
+                        saveData();
+                        renderAll();
+                        customAlert("Backup restaurado com sucesso para o perfil atual! (Cópia dos dados anteriores guardada neste aparelho.)");
+                    });
                 } catch(err) {
                     customAlert("Erro ao ler o arquivo JSON de backup: " + err.message);
                 }
@@ -1761,8 +1726,9 @@
                 const btn = document.getElementById('timer-btn-toggle');
                 if (btn) btn.innerText = '▶';
             } else {
+                const base = timerSeconds, t0 = Date.now();
                 timerInterval = setInterval(() => {
-                    timerSeconds++;
+                    timerSeconds = base + Math.floor((Date.now() - t0) / 1000);
                     updateTimerUI();
                 }, 1000);
                 isTimerRunning = true;
@@ -1914,6 +1880,7 @@
                 localStorage.setItem(storageKey, JSON.stringify(appData));
             } catch(e) {
                 console.warn("Erro ao gravar dados no localStorage", e);
+                if (!window.__ppQuotaAvisado) { window.__ppQuotaAvisado = true; try { customAlert("⚠️ Não foi possível salvar neste aparelho (armazenamento cheio). Faça um backup agora em ⋯ Conta e backup e apague perfis antigos."); } catch(_) {} }
             }
             if (typeof window.triggerFirebaseSync === 'function') {
                 window.triggerFirebaseSync();
@@ -1993,6 +1960,7 @@
             expectedDate.setDate(start.getDate() + activeIdx);
 
             const isCalendarLate = today.getTime() > expectedDate.getTime();
+            const isAhead = today.getTime() < expectedDate.getTime();
             
             // Verifica se há tarefas pendentes em dias anteriores
             let hasPastIncomplete = false;
@@ -2019,6 +1987,11 @@
                         subtextEl.innerText = `O cronograma está desfasado da data de hoje. Clique em Replanejar para realinhar a partir de hoje.`;
                     }
                 }
+            } else if (isAhead) {
+                banner.style.display = 'flex';
+                const subtextEl = banner.querySelector('.late-banner-info div div');
+                const lbl = (appData.cycle.dateLabels || [])[activeIdx] || '';
+                if (subtextEl) subtextEl.innerText = `Você está adiantado: as metas exibidas são de ${lbl}. Se preferir, realinhe o ciclo para hoje.`;
             } else {
                 banner.style.display = 'none';
             }
@@ -2286,7 +2259,9 @@
             const rows = document.querySelectorAll('.cust-topic-row');
             
             const weightEl = document.getElementById('cust-sub-weight');
-            sub.weight = parseInt(weightEl ? weightEl.value : 3) || 3;
+            const pesoN = parseInt(weightEl ? weightEl.value : 3) || 3;
+            if (pesoN < 1 || pesoN > 5) return customAlert("O peso deve ser de 1 a 5.");
+            sub.weight = pesoN;
             
             rows.forEach(row => {
                 const tId = row.getAttribute('data-id');
@@ -2336,6 +2311,7 @@
             if (!name) return customAlert("Digite o nome da disciplina.");
             const weightEl = document.getElementById('new-subj-weight');
             const weight = parseInt(weightEl ? weightEl.value : 3) || 3;
+            if (weight < 1 || weight > 5) return customAlert("O peso deve ser de 1 a 5.");
             const colorEl = document.getElementById('new-subj-color');
             const color = colorEl ? colorEl.value : '#3b82f6';
 
@@ -2464,6 +2440,11 @@
                                     <button class="btn btn-outline btn-icon" onclick="openCadernoLink('${t.id}')" title="Abrir Link">🔗</button>
                                 </div>
                             </div>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr auto; gap:8px; align-items:end; background: rgba(0,0,0,0.15); padding:8px; border-radius:8px;">
+                                <div><label style="font-size:11px; color:var(--text-secondary);">+ Feitas agora</label><input type="number" id="qadd_tot_${t.id}" min="0" placeholder="Ex: 20"></div>
+                                <div><label style="font-size:11px; color:var(--text-secondary);">+ Certas</label><input type="number" id="qadd_cor_${t.id}" min="0" placeholder="Ex: 14"></div>
+                                <button class="btn btn-primary" style="padding:8px 12px;" onclick="ppSomarQuestoes('${sub.id}','${t.id}')">➕ Somar</button>
+                            </div>
                             <button class="btn btn-outline" style="width:100%; padding:8px; margin-top:4px;" onclick="saveQStats('${sub.id}','${t.id}')">Salvar Alterações</button>
                         </div>
                     </details>
@@ -2497,14 +2478,13 @@
             const corEl = document.getElementById(`qcor_${topicId}`);
             const lnkEl = document.getElementById(`qlnk_${topicId}`);
 
-            topic.qTotal = parseInt(totEl ? totEl.value : 0) || 0;
-            topic.qCorrect = parseInt(corEl ? corEl.value : 0) || 0;
+            const novoTot = parseInt(totEl ? totEl.value : 0) || 0;
+            const novoCor = parseInt(corEl ? corEl.value : 0) || 0;
+            if (novoTot < 0 || novoCor < 0) return customAlert("Atenção: use apenas números positivos.");
+            if (novoCor > novoTot) return customAlert("Atenção: Os acertos não podem ultrapassar o total de questões.");
+            topic.qTotal = novoTot;
+            topic.qCorrect = novoCor;
             topic.link = lnkEl ? lnkEl.value.trim() : '';
-            
-            if (topic.qCorrect > topic.qTotal) {
-                customAlert("Atenção: Os acertos não podem ultrapassar o total de questões.");
-                return;
-            }
 
             saveData(); 
             renderAll(); 
@@ -2577,6 +2557,8 @@
             const qCor = parseInt(qCorEl ? qCorEl.value : 0) || 0;
 
             if(!subId || !topicId) return customAlert("Selecione a disciplina e o assunto.");
+            if(!(time > 0)) return customAlert("Informe um tempo maior que zero.");
+            if(qTot < 0 || qCor < 0) return customAlert("Use apenas números positivos.");
             if(time > 1.5) return customAlert("Tarefas extras não devem exceder 1,5h (90 min) de acordo com o padrão do ciclo.");
             if(qCor > qTot) return customAlert("Acertos não podem ser maiores que o total de questões.");
 
@@ -2602,7 +2584,8 @@
                 durationStr: formatHours(time),
                 prefilledQTotal: qTot, 
                 prefilledQCorrect: qCor,
-                isLastPart: true
+                isLastPart: (function(){ const ph = topic.phases || ['Teoria','Revisão','Questões']; const ef = (topic.skipTheory && !topic.currentPhaseIdx && ph[0] === 'Teoria') ? 1 : (topic.currentPhaseIdx || 0); return phase === ph[ef]; })(),
+                isExtra: true
             };
 
             appData.cycle.days[activeIdx].push(newTask);
@@ -2706,6 +2689,7 @@
             const corEl = document.getElementById('q-input-correct');
             const total = parseInt(totEl ? totEl.value : 0) || 0;
             const correct = parseInt(corEl ? corEl.value : 0) || 0;
+            if (total < 0 || correct < 0) return customAlert("Use apenas números positivos.");
             if (correct > total) return customAlert("Acertos não podem ser maiores que o total!");
             finalizeTaskData(total, correct);
             const modal = document.getElementById('modal-questions');
@@ -2748,7 +2732,7 @@
             const activeIdx = appData.cycle.currentCycleDayIndex || 0;
             if (!appData.cycle.completedDays) appData.cycle.completedDays = [];
             appData.cycle.completedDays[activeIdx] = true;
-            appData.streak++; 
+            if (window.ppStreakBump) window.ppStreakBump(); else appData.streak++;
             appData.cycle.currentCycleDayIndex = activeIdx + 1;
             saveData(); 
             checkOverdueStatus();
@@ -2770,6 +2754,13 @@
 
             const totalWeeklyHours = parseFloat(weeklyHoursEl ? weeklyHoursEl.value : 28) || 28;
             const dailyTargetHours = totalWeeklyHours / 7;
+            // [HORAS POR DIA] 7 valores Dom..Sáb (0 = folga/simulado); vazio = semanal/7
+            const hbdIn = [0,1,2,3,4,5,6].map(i => { const el = document.getElementById('cfg-h-dow-' + i); return el && el.value !== '' ? parseFloat(el.value) : NaN; });
+            let hoursByDay = hbdIn.every(v => isNaN(v)) ? null : hbdIn.map(v => (isNaN(v) || v < 0) ? dailyTargetHours : Math.min(v, 16));
+            if (hoursByDay && hoursByDay.every(v => v === 0)) hoursByDay = null;
+            appData.settings.hoursByDay = hoursByDay;
+            const startDow = new Date().getDay();
+            const targetFor = (i) => hoursByDay ? hoursByDay[(startDow + i) % 7] : dailyTargetHours;
             
             const durRevisao = parseFloat(revDurEl ? revDurEl.value : 0.5) || 0.5;
             const durQuestoes = parseFloat(queDurEl ? queDurEl.value : 1.0) || 1.0;
@@ -2860,6 +2851,11 @@
 
             if(simTopics.length === 0) return customAlert("Não há assuntos marcados como Pendentes em disciplinas ativas para gerar o ciclo! Verifique na aba 'Disciplinas & Fases'.");
 
+            // [ROTACAO] horas já distribuídas por matéria e participação-alvo pelo peso
+            const subHrs = {}; let totHrs = 0; const subW = {};
+            simTopics.forEach(t => { subW[t.subId] = parseFloat(t.weight) || 3; });
+            const sumW = Object.values(subW).reduce((a, b) => a + b, 0) || 1;
+            const MAX_SUB_DAY = 2;
             let allDays = [[]];
             let currentDayIndex = 0;
             let currentDayHours = 0;
@@ -2868,6 +2864,7 @@
             while(simTopics.some(t => t.simIdx < t.phases.length) && loopSafety < 5000) {
                 loopSafety++;
                 
+                if (targetFor(currentDayIndex) <= 0) { currentDayIndex++; allDays.push([]); currentDayHours = 0; continue; } // folga / simulado
                 const currentDayTasks = allDays[currentDayIndex];
                 
                 let countTeo = currentDayTasks.filter(task => task.phase.startsWith('Teoria')).length;
@@ -2914,6 +2911,7 @@
                         if (nextPhase !== 'Questões') return false; // Se for reestudo, só permite acumular se a próxima for Questões
                     }
 
+                    if (currentDayTasks.filter(x => x.subId === t.subId).length >= MAX_SUB_DAY) return false; // [ROTACAO]
                     if (nextPhase === 'Teoria' && countTeo >= maxTeoDay) return false;
                     if (nextPhase === 'Revisão' && countRev >= maxRevDay) return false;
                     if (nextPhase === 'Questões' && countQue >= maxQueDay) return false;
@@ -2933,7 +2931,8 @@
                     if (t.phases[t.simIdx] === 'Teoria') phaseBonus = 2;
                     else if (t.phases[t.simIdx] === 'Revisão') phaseBonus = 1;
                     // Agora o t.bonus já contém (baseWeight + stalenessBonus + perfBonus) calculados de forma muito mais agressiva
-                    t.score = t.bonus + phaseBonus + (Math.random() * 0.2);  
+                    const deficit = (subW[t.subId] / sumW) * totHrs - (subHrs[t.subId] || 0); // [ROTACAO] horas que faltam p/ a cota do peso
+                    t.score = Math.min(t.bonus, 12) * 0.5 + phaseBonus + 2 * deficit + (Math.random() * 0.2);  
                 });
 
                 validTopics.sort((a, b) => b.score - a.score);
@@ -2967,6 +2966,7 @@
                 });
 
                 currentDayHours += durNum;
+                subHrs[picked.subId] = (subHrs[picked.subId] || 0) + durNum; totHrs += durNum; // [ROTACAO]
 
                 if (isLastPart) {
                     picked.simIdx++;
@@ -2977,7 +2977,7 @@
                     picked.currentPart++;
                 }
 
-                if (currentDayHours >= dailyTargetHours) {
+                if (currentDayHours >= targetFor(currentDayIndex)) {
                     currentDayIndex++; 
                     allDays.push([]); 
                     currentDayHours = 0;
@@ -3259,6 +3259,7 @@
                         const p = calculateMaintenancePriority(days, t.qTotal || 0, t.qCorrect || 0);
                         if (p) {
                             list.push({
+                                subId: s.id, topId: t.id,
                                 subName: s.name,
                                 subColor: s.color,
                                 topicName: t.name,
@@ -3309,6 +3310,7 @@
                                 ${p.reason}
                             </span>
                         </div>
+                        <button class="btn btn-outline" style="padding:5px 10px; font-size:12px; align-self:flex-start;" onclick="ppRevisarHoje('${item.subId}','${item.topId}')">➕ Revisar hoje</button>
                     </div>
                 `;
             }).join('');
@@ -3341,6 +3343,8 @@
                 setVal('cfg-max-teo-day', appData.settings.maxTeoPerDay || 2);
                 setVal('cfg-max-rev-day', appData.settings.maxRevPerDay || 2);
                 setVal('cfg-max-que-day', appData.settings.maxQuePerDay || 2);
+                const hbd = Array.isArray(appData.settings.hoursByDay) ? appData.settings.hoursByDay : null;
+                for (let i = 0; i < 7; i++) setVal('cfg-h-dow-' + i, hbd ? hbd[i] : '');
             }
             const modal = document.getElementById('modal-cycle-settings');
             if (modal) modal.style.display = 'flex';
@@ -3368,9 +3372,12 @@
             const maxRevPerDay = parseInt(maxRevEl ? maxRevEl.value : 2) || 2;
             const maxQuePerDay = parseInt(maxQueEl ? maxQueEl.value : 2) || 2;
 
+            const hbdIn = [0,1,2,3,4,5,6].map(i => { const el = document.getElementById('cfg-h-dow-' + i); return el && el.value !== '' ? parseFloat(el.value) : NaN; });
+            let hoursByDay = hbdIn.every(v => isNaN(v)) ? null : hbdIn.map(v => (isNaN(v) || v < 0) ? weeklyHours / 7 : Math.min(v, 16));
+            if (hoursByDay && hoursByDay.every(v => v === 0)) hoursByDay = null;
             appData.settings = {
                 weeklyHours, revDur, queDur, teoSlice,
-                maxTeoPerDay, maxRevPerDay, maxQuePerDay
+                maxTeoPerDay, maxRevPerDay, maxQuePerDay, hoursByDay
             };
 
             saveData();
@@ -3674,6 +3681,7 @@
                 }
             }
 
+            if (window.__replanFromFinish) { if (includeTodayBox) includeTodayBox.style.display = 'none'; if (includeTodayChk) includeTodayChk.checked = false; }
             selectReplanStrategy(currentReplanStrategy || 'gradual');
             const modal = document.getElementById('modal-replanejar');
             if (modal) modal.style.display = 'flex';
@@ -3682,6 +3690,7 @@
         function closeReplanModal() {
             const modal = document.getElementById('modal-replanejar');
             if (modal) modal.style.display = 'none';
+            window.__replanFromFinish = false;
         }
 
         function selectReplanStrategy(strat) {
@@ -3751,7 +3760,7 @@
             today.setHours(0, 0, 0, 0);
 
             const newStart = new Date(today);
-            newStart.setDate(today.getDate() - targetActiveIdx);
+            newStart.setDate(today.getDate() - targetActiveIdx + (window.__replanFromFinish ? 1 : 0));
             appData.cycle.startDate = newStart.toISOString();
 
             if (currentReplanStrategy === 'gradual') {
@@ -3830,10 +3839,11 @@
             customConfirm(`Você possui ${pendingTasks.length} meta(s) não concluída(s) hoje. Deseja encerrar o dia e abrir o Replanejamento para redistribuí-las nos próximos dias?`, () => {
                 if (!appData.cycle.completedDays) appData.cycle.completedDays = [];
                 appData.cycle.completedDays[activeIdx] = true;
-                appData.streak = (appData.streak || 0) + 1;
+                if (window.ppStreakBump) window.ppStreakBump(); else appData.streak = (appData.streak || 0) + 1;
                 appData.cycle.currentCycleDayIndex = activeIdx + 1;
                 saveData();
                 renderAll();
+                window.__replanFromFinish = true;
                 setTimeout(() => {
                     openReplanModal();
                 }, 150);
@@ -4019,7 +4029,13 @@
             targetDate.setDate(targetDate.getDate() + daysToFinish);
             const targetDateStr = `${targetDate.getDate().toString().padStart(2, '0')}/${(targetDate.getMonth()+1).toString().padStart(2, '0')}/${targetDate.getFullYear()}`;
 
-            container.innerHTML = `
+            const semContato = (window.ppSemContato ? window.ppSemContato() : []);
+            const semContatoHtml = semContato.length ? `<div style="grid-column:1/-1; background: rgba(239,68,68,0.08); border:1px solid var(--color-danger); border-radius:10px; padding:14px 16px;">
+                    <strong>🚫 Matérias sem contato (0 questões e nunca estudadas):</strong> ${semContato.map(s => s.name).join(', ')}
+                    <div style="font-size:12px; color: var(--text-secondary); margin-top:6px;">Elas valem pontos na prova. Gere um novo ciclo (o gerador agora faz rodízio por peso) ou adicione uma tarefa extra hoje.</div>
+                    <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;"><button class="btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="switchTab('calendario')">🔄 Gerar ciclo com rodízio</button><button class="btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="openExtraTaskModal()">+ Tarefa extra</button></div>
+                </div>` : '';
+            container.innerHTML = semContatoHtml + `
                 <!-- Coluna 1: Distribuição de Fases & Projeção -->
                 <div style="display: flex; flex-direction: column; gap: 16px;">
                     <div style="background: var(--bg-card); padding: 18px; border-radius: 10px; border: 1px solid var(--border-color);">
@@ -4512,9 +4528,13 @@
             if (!top) return;
 
             top.editalCode = document.getElementById('modal-edital-code').value.trim();
-            top.teoHours = parseFloat(document.getElementById('modal-edital-teo-hr').value) || 2.0;
-            top.revHours = parseFloat(document.getElementById('modal-edital-rev-hr').value) || 0.5;
-            top.queHours = parseFloat(document.getElementById('modal-edital-que-hr').value) || 1.0;
+            const hTeo = parseFloat(document.getElementById('modal-edital-teo-hr').value);
+            const hRev = parseFloat(document.getElementById('modal-edital-rev-hr').value);
+            const hQue = parseFloat(document.getElementById('modal-edital-que-hr').value);
+            for (const h of [hTeo, hRev, hQue]) { if (!isNaN(h) && (h <= 0 || h > 20)) return customAlert("As horas devem ficar entre 0,1 e 20."); }
+            top.teoHours = hTeo || 2.0;
+            top.revHours = hRev || 0.5;
+            top.queHours = hQue || 1.0;
             top.link = document.getElementById('modal-edital-link').value.trim();
 
             document.getElementById('modal-edital-item').style.display = 'none';
@@ -5148,6 +5168,7 @@
                 linhasMax: 30
             }
         ];
+        TEMAS_CESGRANRIO.splice(0, TEMAS_CESGRANRIO.length, ...TEMAS_CESGRANRIO.filter(t => !/^pc_/.test(t.id)));
 
         const ASSUNTOS_EDITAL_POLICIA_CIVIL = [
             { titulo: "🛡️ Seg. Pública & Direitos Humanos (Art. 144 CF)", temaId: "pc_crim_cibernetico" },
@@ -5166,10 +5187,10 @@
             if (!box) return;
             if (box.style.display === 'none') {
                 box.style.display = 'block';
-                if (btn) btn.innerText = '📋 Ocultar Edital (Polícia Civil) ▲';
+                if (btn) btn.innerText = '📋 Ocultar critérios ▲';
             } else {
                 box.style.display = 'none';
-                if (btn) btn.innerText = '📋 Pontos do Edital (Polícia Civil) ▼';
+                if (btn) btn.innerText = '📋 Critérios gerais ▼';
             }
         }
 
@@ -5660,8 +5681,9 @@
             } else {
                 redacaoTimerRunning = true;
                 if (btn) btn.innerText = '⏸';
+                const rBase = redacaoTimerSeconds, rT0 = Date.now();
                 redacaoTimerInterval = setInterval(() => {
-                    redacaoTimerSeconds++;
+                    redacaoTimerSeconds = rBase + Math.floor((Date.now() - rT0) / 1000);
                     updateRedacaoTimerDisplay();
                 }, 1000);
             }
@@ -5921,6 +5943,7 @@
                 if (!appData.redacoes) appData.redacoes = [];
                 appData.redacoes.unshift(novaRedacao);
                 saveData();
+                if (window.ppLimparRascunho) window.ppLimparRascunho();
 
                 // Pausa cronômetro se estiver ativo
                 if (redacaoTimerRunning) {
@@ -5935,7 +5958,11 @@
             } catch (err) {
                 clearInterval(stepInterval);
                 console.error("Erro ao corrigir redação:", err);
-                customAlert(`Não foi possível concluir a correção: ${err.message || 'Falha de comunicação com o servidor'}. Tente novamente.`);
+                try { const ta0 = document.getElementById('red-texto-textarea'); if (ta0) ta0.dispatchEvent(new Event('input', {bubbles:true})); } catch(_) {}
+                const semIA = !navigator.onLine || /undefined|fetch|network|Failed/i.test(String(err && err.message));
+                customAlert(semIA
+                    ? 'Sem conexão com a correção por IA no momento. Seu texto NÃO foi perdido: ele está guardado como rascunho neste aparelho. Tente enviar novamente quando estiver online.'
+                    : `Não foi possível concluir a correção: ${err.message || 'Falha de comunicação com o servidor'}. Seu texto continua guardado como rascunho. Tente novamente.`);
                 if (btnEnviar) {
                     btnEnviar.disabled = false;
                     btnEnviar.style.opacity = '1';
@@ -6730,40 +6757,40 @@
         <div class="modal-content" style="width: 720px; max-width: 95vw; max-height: 85vh; overflow-y: auto;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                 <div>
-                    <h3 style="margin-bottom: 2px;">📖 Grade Oficial de Correção - Cesgranrio</h3>
-                    <p style="font-size: 13px; color: var(--text-secondary);">Critérios de avaliação de redação (Dissertação em Prosa) - Valor Total: 100 Pontos</p>
+                    <h3 style="margin-bottom: 2px;">📖 Critérios Gerais de Correção (padrão geral)</h3>
+                    <p style="font-size: 13px; color: var(--text-secondary);">Base usada pela maioria das bancas. Os pesos e regras exatos estão no edital do seu concurso.</p>
                 </div>
                 <button class="btn btn-outline btn-icon" onclick="document.getElementById('modal-cesgranrio-rubric').style.display='none'">✕</button>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 14px;">
                 <div class="panel" style="padding: 14px; background: rgba(59, 130, 246, 0.08); border-color: rgba(59, 130, 246, 0.3);">
-                    <div style="font-weight: 700; color: #60a5fa; margin-bottom: 4px;">1. Adequação ao Tema Proposto (Até 20 pontos)</div>
+                    <div style="font-weight: 700; color: #60a5fa; margin-bottom: 4px;">1. Adequação ao Tema Proposto </div>
                     <div style="font-size: 13px; color: var(--text-secondary);">Verifica a plena compreensão e atendimento da proposta temática. Tangenciamentos ou divagações reduzem drasticamente a pontuação. A fuga total ao tema acarreta nota zero.</div>
                 </div>
 
                 <div class="panel" style="padding: 14px; background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3);">
-                    <div style="font-weight: 700; color: #34d399; margin-bottom: 4px;">2. Adequação ao Tipo Textual Solicitado (Até 20 pontos)</div>
+                    <div style="font-weight: 700; color: #34d399; margin-bottom: 4px;">2. Adequação ao Tipo Textual Solicitado </div>
                     <div style="font-size: 13px; color: var(--text-secondary);">Exige estrutura dissertativo-argumentativa em prosa: introdução com tese explícita e posicionamento claro, dois parágrafos de desenvolvimento encadeados e conclusão reflexiva ou propositiva sem contradição.</div>
                 </div>
 
                 <div class="panel" style="padding: 14px; background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.3);">
-                    <div style="font-weight: 700; color: #fbbf24; margin-bottom: 4px;">3. Emprego Apropriado de Mecanismos de Coesão (Até 20 pontos)</div>
+                    <div style="font-weight: 700; color: #fbbf24; margin-bottom: 4px;">3. Emprego Apropriado de Mecanismos de Coesão </div>
                     <div style="font-size: 13px; color: var(--text-secondary);">Avalia a coesão interparágrafos (conectivos na abertura de parágrafos) e intraparágrafos (articuladores entre frases). Exige repertório diversificado de conectivos, anáforas e ausência de repetições empobrecedoras.</div>
                 </div>
 
                 <div class="panel" style="padding: 14px; background: rgba(139, 92, 246, 0.08); border-color: rgba(139, 92, 246, 0.3);">
-                    <div style="font-weight: 700; color: #a78bfa; margin-bottom: 4px;">4. Capacidade de Selecionar, Organizar e Interpretar Argumentos (Até 20 pontos)</div>
-                    <div style="font-size: 13px; color: var(--text-secondary);">Consistência argumentativa e repertório sociocultural legitimado (filosofia, sociologia, dados estatísticos, legislação como a CF/88 ou história). A Cesgranrio valoriza criticidade autêntica em vez de clichês superficiais.</div>
+                    <div style="font-weight: 700; color: #a78bfa; margin-bottom: 4px;">4. Capacidade de Selecionar, Organizar e Interpretar Argumentos </div>
+                    <div style="font-size: 13px; color: var(--text-secondary);">Consistência argumentativa e repertório sociocultural legitimado (filosofia, sociologia, dados estatísticos, legislação como a CF/88 ou história). Bancas valorizam análise crítica em vez de clichês.</div>
                 </div>
 
                 <div class="panel" style="padding: 14px; background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3);">
-                    <div style="font-weight: 700; color: #f87171; margin-bottom: 4px;">5. Domínio da Norma-Padrão da Língua Portuguesa (Até 20 pontos)</div>
+                    <div style="font-weight: 700; color: #f87171; margin-bottom: 4px;">5. Domínio da Norma-Padrão da Língua Portuguesa </div>
                     <div style="font-size: 13px; color: var(--text-secondary);">Avaliação estrita de concordância verbal e nominal, regência, acento grave indicador de crase, pontuação (especialmente vírgulas), ortografia, acentuação e precisão terminológica.</div>
                 </div>
 
                 <div style="background: rgba(255,255,255,0.03); border-radius: 8px; padding: 12px; font-size: 12px; color: var(--text-secondary);">
-                    ⚠️ <strong>Regras Eliminatórias Cesgranrio:</strong> Redações com menos de 15 linhas são sumariamente zeradas. Textos com menos de 20 linhas sofrem forte dedução. A nota de corte padrão para habilitação costuma ser de <strong>70,0 pontos</strong> (ou 50% a depender do edital).
+                    ⚠️ <strong>Atenção:</strong> número mínimo de linhas, nota mínima e motivos de nota zero (fuga ao tema, texto em versos, identificação etc.) variam conforme a banca. Leia o edital.
                 </div>
             </div>
 
@@ -6934,7 +6961,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
   /* ---------- dados do Plus (dentro de appData → vai para a nuvem também) ---------- */
   function P(){
     if (!window.appData) return {time:[],notes:{},qlog:{},metaQ:300};
-    var p = appData.plus = appData.plus || {};
+    if (!appData.plus || typeof appData.plus !== 'object' || Array.isArray(appData.plus)) appData.plus = {}; var p = appData.plus;
     if (!Array.isArray(p.time)) p.time = [];
     if (!p.notes || typeof p.notes !== 'object') p.notes = {};
     if (!p.qlog || typeof p.qlog !== 'object') p.qlog = {};
@@ -7011,7 +7038,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
     });
 
     var modal = document.createElement('div'); modal.id='pp-modal'; modal.innerHTML='<div class="box" id="pp-modal-box"></div>';
-    modal.addEventListener('click', function(e){ if(e.target===modal) closeModal(true); });
+    modal.addEventListener('click', function(e){ if(e.target!==modal) return; if (tm && (tm.int || tm.sec>0)) { var c=document.getElementById('pp-clock'); if(c){ c.style.transition='transform .15s'; c.style.transform='scale(1.08)'; setTimeout(function(){ c.style.transform=''; },160); } return; } closeModal(true); });
     document.body.appendChild(modal);
   }
 
@@ -7041,13 +7068,15 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
     var all = tasks.length>0 && tasks.every(function(t){return t.done;});
     var html = head +
       '<div class="pp-grid pp-g4">' +
-        '<div class="pp-tile"><div class="i">🗓️</div><span class="pp-muted">dia do ciclo</span><b>'+esc(label)+'</b></div>' +
+        '<div class="pp-tile"><div class="i">🗓️</div><span class="pp-muted">dia do ciclo</span><b>'+esc(label)+'</b>'+(window.ppHojeLabel && window.ppHojeLabel()!==label ? '<span class="pp-chip" style="margin-top:6px;display:inline-block">⚠️ hoje é '+esc(window.ppHojeLabel())+'</span> <button class="pp-btn" style="margin-top:6px;padding:4px 10px;font-size:12px" onclick="realignCycleToToday()">📅 Realinhar</button>' : '')+'</div>' +
         '<div class="pp-tile"><div class="i">📚</div><span class="pp-muted">metas</span><b>'+tasks.filter(function(t){return t.done;}).length+' / '+tasks.length+'</b></div>' +
         '<div class="pp-tile"><div class="i">⏳</div><span class="pp-muted">horas planejadas</span><b>'+fmtMin(totalH*60)+'</b></div>' +
         '<div class="pp-tile"><div class="i">⏱️</div><span class="pp-muted">cronometrado hoje</span><b>'+fmtMin(hojeMin)+'</b></div>' +
       '</div>' +
       '<div class="pp-card" style="margin:16px 0"><div style="display:flex;justify-content:space-between"><h3>Progresso diário</h3><b>'+Math.round(pct(doneH,totalH))+'%</b></div><div class="pp-bar" style="height:12px"><span style="width:'+pct(doneH,totalH)+'%"></span></div></div>';
-    if (!tasks.length) html += '<div class="pp-card pp-empty"><div class="big">🌴</div><h3>Dia livre</h3><p class="pp-muted">Nenhuma meta planejada para hoje.</p></div>';
+    var semC = window.ppSemContato ? window.ppSemContato() : [];
+    if (semC.length) html += '<div class="pp-card" style="margin-bottom:12px;border-color:var(--color-danger,#ef4444)"><b>🚫 Sem contato:</b> '+esc(semC.map(function(x){return x.name;}).join(', '))+' <span class="pp-muted">— nenhuma questão nem estudo ainda.</span> <button class="pp-btn" style="padding:4px 10px;font-size:12px" onclick="switchTab(\'dashboard\')">Ver no Raio-X</button></div>';
+    if (!tasks.length) html += '<div class="pp-card pp-empty"><div class="big">🌴</div><h3>Dia livre</h3><p class="pp-muted">Nenhuma meta planejada para hoje (folga, simulado ou dia de descanso).</p><div class="pp-actions" style="justify-content:center"><button class="pp-btn main" onclick="commitTodayProgress()">✓ Finalizar o dia e avançar</button><button class="pp-btn" onclick="ppAdiantar()">⏩ Adiantar próxima meta</button><button class="pp-btn" onclick="openExtraTaskModal()">+ Tarefa extra</button></div></div>';
     tasks.forEach(function(t){
       var s = subj(t.subId), top = (s.topics||[]).find(function(x){return x.id===t.topicId;}) || {};
       var cron = p.time.filter(function(x){return x.task===t.id;}).reduce(function(a,x){return a+x.min;},0);
@@ -7060,11 +7089,13 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
           (t.done ? '<button class="pp-btn" onclick="toggleTaskDone('+idx+',\''+t.id+'\')">↺ Desfazer</button>'
                   : '<button class="pp-btn main" onclick="ppTimer(\''+t.id+'\')">⏱️ Estudar com cronômetro</button><button class="pp-btn" onclick="toggleTaskDone('+idx+',\''+t.id+'\')">✓ Concluir meta</button>') +
           '<button class="pp-btn" onclick="ppOpenNote(\''+t.subId+'\')">📓 Caderno</button>' +
+          '<button class="pp-btn" onclick="ppQuestoesDe(\''+t.id+'\')">✏️ + Questões</button>' +
+          (t.done ? '' : '<button class="pp-btn" onclick="ppMoverMeta('+idx+',\''+t.id+'\','+(idx+1)+')">⏭ Amanhã</button>') +
           (top.link?'<button class="pp-btn" onclick="window.open(\''+esc(top.link).replace(/'/g,'%27')+'\',\'_blank\')">🔗 Material</button>':'') +
         '</div></div>';
     });
-    if (all) html += '<div class="pp-card" style="text-align:center"><h3>🎉 Metas do dia concluídas!</h3><div class="pp-actions" style="justify-content:center"><button class="pp-btn main" onclick="commitTodayProgress()">✓ Finalizar o dia e avançar</button></div></div>';
-    else if (tasks.length) html += '<div class="pp-actions"><button class="pp-btn" onclick="openReplanModal()">🔄 Replanejar metas</button><button class="pp-btn" onclick="openExtraTaskModal()">+ Tarefa extra</button></div>';
+    if (all) html += '<div class="pp-card" style="text-align:center"><h3>🎉 Metas do dia concluídas!</h3><p class="pp-muted">Ainda tem tempo? Adiante a próxima meta do ciclo (o dia não muda) ou faça uma tarefa extra.</p><div class="pp-actions" style="justify-content:center"><button class="pp-btn main" onclick="commitTodayProgress()">✓ Finalizar o dia e avançar</button><button class="pp-btn" onclick="ppAdiantar()">⏩ Adiantar próxima meta</button><button class="pp-btn" onclick="openExtraTaskModal()">+ Tarefa extra</button></div></div>';
+    else if (tasks.length) html += '<div class="pp-actions"><button class="pp-btn" onclick="openReplanModal()">🔄 Replanejar metas</button><button class="pp-btn" onclick="openExtraTaskModal()">+ Tarefa extra</button><button class="pp-btn" onclick="finishDayWithPending()">⏩ Encerrar dia</button></div>';
 
     // horas líquidas por matéria nos últimos 7 dias
     var lim = new Date(); lim.setDate(lim.getDate()-6); var limKey = lim.getFullYear()+'-'+String(lim.getMonth()+1).padStart(2,'0')+'-'+String(lim.getDate()).padStart(2,'0');
@@ -7078,7 +7109,8 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
   }
 
   /* ---------- cronômetro / pomodoro ---------- */
-  var tm = {int:null, sec:0, alvo:0, task:null, sub:null, top:null, ph:''};
+  var tm = {int:null, sec:0, alvo:0, task:null, sub:null, top:null, ph:'', t0:0, acc:0};
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && tm.int) tick(); });
   function findTask(id){ var c=appData.cycle; if(!c||!c.days) return null; for(var i=0;i<c.days.length;i++){ var t=(c.days[i]||[]).find(function(x){return x.id===id;}); if(t) return t; } return null; }
   window.ppTimer = function(taskId){
     var t = taskId ? findTask(taskId) : null;
@@ -7090,26 +7122,37 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
       '<div id="pp-tarea"></div><div class="pp-actions" style="justify-content:flex-end"><button class="pp-btn" onclick="ppCloseModal(true)">Fechar</button></div>';
     $('#pp-modal').classList.add('open');
   };
-  function tick(){ tm.sec++; var s = tm.alvo ? Math.max(0,tm.alvo-tm.sec) : tm.sec; var c=$('#pp-clock'); if(c) c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-    if (tm.alvo && tm.sec>=tm.alvo){ beep(); ppFinish(); if (typeof customAlert==='function') customAlert('🍅 Pomodoro concluído! Faça uma pausa de 5 minutos.'); } }
+  function tmUpd(){ if (tm.int) { tm.sec = Math.floor(tm.acc + (Date.now()-tm.t0)/1000); if (tm.alvo && tm.sec > tm.alvo) tm.sec = tm.alvo; } }
+  var brk = null;
+  function progMeta(){ var el=$('#pp-meta-prog'); if(!el||!tm.task) return; var t=findTask(tm.task); if(!t) return;
+    var feito = P().time.filter(function(x){return x.task===tm.task;}).reduce(function(a,x){return a+x.min;},0) + tm.sec/60;
+    var alvo = Math.round((t.durationNum||0)*60), n = P().time.filter(function(x){return x.task===tm.task && x.min>=24;}).length;
+    el.innerHTML = 'Meta: <b>'+Math.floor(feito)+' de '+alvo+' min</b>'+(alvo?' ('+Math.min(100,Math.round(feito/alvo*100))+'%)':'')+(n?' · 🍅×'+n:''); }
+  function pomoFim(){ var alvoMin = Math.round(tm.alvo/60); tmUpd(); clearInterval(tm.int); tm.int=null; if (tm.sec>=60) logTime(tm.sec/60); tm.sec=0; tm.acc=0; beep();
+    var restam = 300; clearInterval(brk);
+    $('#pp-tarea').innerHTML = '<div class="pp-muted" style="text-align:center;margin-top:8px">🍅 Pomodoro concluído e salvo! Faça uma pausa.</div><div class="pp-clock" id="pp-brk">☕ 05:00</div><div id="pp-meta-prog" class="pp-muted" style="text-align:center"></div><div class="pp-actions" style="justify-content:center"><button class="pp-btn main" onclick="ppStart('+alvoMin+')">▶ Próximo pomodoro</button><button class="pp-btn" onclick="ppCloseModal(false)">Fechar</button></div>';
+    progMeta();
+    brk = setInterval(function(){ restam--; var b=$('#pp-brk'); if(!b){ clearInterval(brk); return; } if(restam<=0){ clearInterval(brk); b.textContent='☕ Pausa encerrada'; beep(); return; } b.textContent='☕ '+String(Math.floor(restam/60)).padStart(2,'0')+':'+String(restam%60).padStart(2,'0'); }, 1000); }
+  function tick(){ if (!tm.int) return; tmUpd(); progMeta(); var s = tm.alvo ? Math.max(0,tm.alvo-tm.sec) : tm.sec; var c=$('#pp-clock'); if(c) c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    if (tm.alvo && tm.sec>=tm.alvo){ pomoFim(); } }
   function beep(){ try{ var a=new (window.AudioContext||window.webkitAudioContext)(), o=a.createOscillator(), g=a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value=880; g.gain.value=.15; o.start(); o.stop(a.currentTime+.6); }catch(e){} }
-  window.ppStart = function(alvoMin){
+  window.ppStart = function(alvoMin){ tmUpd(); clearInterval(tm.int); tm.int=null; if (tm.sec>=60) logTime(tm.sec/60); tm.sec=0; tm.acc=0;
     if (!tm.task){ var sel=$('#pp-sub'); tm.sub = sel ? sel.value : null; }
-    clearInterval(tm.int); tm.sec=0; tm.alvo=alvoMin*60;
-    $('#pp-tarea').innerHTML = '<div class="pp-clock" id="pp-clock">'+(alvoMin?String(alvoMin).padStart(2,'0')+':00':'00:00')+'</div><div class="pp-actions" style="justify-content:center"><button class="pp-btn" id="pp-pause" onclick="ppPause()">⏸ Pausar</button><button class="pp-btn main" onclick="ppFinish()">💾 Encerrar e salvar</button></div>';
-    tm.int = setInterval(tick,1000);
+    clearInterval(tm.int); tm.sec=0; tm.acc=0; tm.t0=Date.now(); tm.alvo=alvoMin*60;
+    $('#pp-tarea').innerHTML = '<div class="pp-clock" id="pp-clock">'+(alvoMin?String(alvoMin).padStart(2,'0')+':00':'00:00')+'</div><div id="pp-meta-prog" class="pp-muted" style="text-align:center"></div><div class="pp-actions" style="justify-content:center"><button class="pp-btn" id="pp-pause" onclick="ppPause()">⏸ Pausar</button><button class="pp-btn main" onclick="ppFinish()">💾 Encerrar e salvar</button></div>';
+    clearInterval(brk); tm.int = setInterval(tick,1000); progMeta();
   };
-  window.ppPause = function(){ var b=$('#pp-pause'); if(tm.int){ clearInterval(tm.int); tm.int=null; b.textContent='▶ Continuar'; } else { tm.int=setInterval(tick,1000); b.textContent='⏸ Pausar'; } };
-  window.ppManual = function(){ if (!tm.task){ var sel=$('#pp-sub'); tm.sub = sel ? sel.value : null; }
+  window.ppPause = function(){ var b=$('#pp-pause'); if(tm.int){ tmUpd(); clearInterval(tm.int); tm.int=null; tm.acc=tm.sec; b.textContent='▶ Continuar'; } else { tm.t0=Date.now(); tm.int=setInterval(tick,1000); b.textContent='⏸ Pausar'; } };
+  window.ppManual = function(){ tmUpd(); clearInterval(tm.int); tm.int=null; if (tm.sec>=60) logTime(tm.sec/60); tm.sec=0; tm.acc=0; if (!tm.task){ var sel=$('#pp-sub'); tm.sub = sel ? sel.value : null; }
     $('#pp-tarea').innerHTML = '<label class="pp-muted">Minutos estudados<input type="number" id="pp-min" min="1" max="600" value="30"></label><div class="pp-actions"><button class="pp-btn main" onclick="ppSaveManual()">Salvar</button></div>'; };
   window.ppSaveManual = function(){ var v=parseInt(($('#pp-min')||{}).value,10); if(v>0&&v<=600){ logTime(v); } ppCloseModal(false); };
-  window.ppFinish = function(){ clearInterval(tm.int); tm.int=null; if (tm.sec>=60) logTime(tm.sec/60); tm.sec=0; ppCloseModal(false); };
+  window.ppFinish = function(){ tmUpd(); clearInterval(tm.int); tm.int=null; if (tm.sec>=60) logTime(tm.sec/60); tm.sec=0; ppCloseModal(false); };
   function logTime(min){ if(!tm.sub) return; P().time.push({d:today(), sub:tm.sub, top:tm.top, task:tm.task, ph:tm.ph, min:Math.round(min*10)/10}); save(); refresh(); }
-  window.ppCloseModal = function(saveRunning){ if (saveRunning && tm.sec>=60){ clearInterval(tm.int); tm.int=null; logTime(tm.sec/60); } clearInterval(tm.int); tm.int=null; tm.sec=0; $('#pp-modal').classList.remove('open'); };
+  window.ppCloseModal = function(saveRunning){ clearInterval(brk); tmUpd(); if (saveRunning && tm.sec>=60){ clearInterval(tm.int); tm.int=null; logTime(tm.sec/60); } clearInterval(tm.int); tm.int=null; tm.sec=0; $('#pp-modal').classList.remove('open'); };
   function closeModal(s){ window.ppCloseModal(s); }
 
   /* ---------- tela: Cadernos ---------- */
-  var noteSub = null, noteTimer = null;
+  var noteSub = null, noteTimer = null, noteFlush = null; function flushNote(){ clearTimeout(noteTimer); if (noteFlush) noteFlush(); } window.addEventListener('beforeunload', flushNote); document.addEventListener('visibilitychange', function(){ if (document.hidden) flushNote(); });
   window.ppOpenNote = function(subId){ noteSub = subId; switchTab('pp-cadernos'); };
   function renderCadernos(){
     var el = document.getElementById('view-pp-cadernos'); if (!el) return; var p=P();
@@ -7119,7 +7162,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
       el.innerHTML = head + '<div class="pp-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h3 style="color:'+esc(s.color)+'">'+esc(s.name)+'</h3><span class="pp-muted" id="pp-note-status">salvo</span></div>' +
         '<textarea id="pp-note-area" placeholder="Escreva aqui seus resumos, mnemônicos e lembretes...">'+esc(p.notes[noteSub]||'')+'</textarea>' +
         '<div class="pp-actions"><button class="pp-btn" onclick="ppBackNotes()">← Todos os cadernos</button><button class="pp-btn" onclick="ppDownloadNote(\''+esc(noteSub)+'\')">⬇️ Baixar .txt</button></div></div>';
-      $('#pp-note-area').addEventListener('input', function(e){ var v=e.target.value; $('#pp-note-status').textContent='salvando…'; clearTimeout(noteTimer); noteTimer=setTimeout(function(){ P().notes[noteSub]=v; save(); var st=$('#pp-note-status'); if(st) st.textContent='salvo'; renderSidebar(); }, 700); });
+      $('#pp-note-area').addEventListener('input', function(e){ var v=e.target.value; $('#pp-note-status').textContent='salvando…'; clearTimeout(noteTimer); var alvo=noteSub; noteFlush=function(){ if(alvo){ P().notes[alvo]=v; save(); } noteFlush=null; }; noteTimer=setTimeout(function(){ if(noteFlush) noteFlush(); var st=$('#pp-note-status'); if(st) st.textContent='salvo'; renderSidebar(); }, 700); });
       return;
     }
     var subs = (appData.subjects||[]).filter(function(s){return !s.hidden;});
@@ -7127,7 +7170,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
       return '<div class="row"><span style="font-size:22px">📓</span><div class="g"><b>'+esc(s.name)+'</b><div class="pp-muted">'+n+' caractere(s)</div></div><button class="pp-btn main" onclick="ppOpenNote(\''+esc(s.id)+'\')">Abrir</button><button class="pp-btn" onclick="ppDownloadNote(\''+esc(s.id)+'\')">⬇️</button></div>'; }).join('')
       : '<div class="pp-empty">Cadastre disciplinas para criar cadernos.</div>') + '</div>';
   }
-  window.ppBackNotes = function(){ noteSub=null; renderCadernos(); };
+  window.ppBackNotes = function(){ flushNote(); noteSub=null; renderCadernos(); };
   window.ppDownloadNote = function(id){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([P().notes[id]||''],{type:'text/plain;charset=utf-8'})); a.download='Caderno - '+subj(id).name+'.txt'; a.click(); };
 
   /* ---------- tela: Nível & Conquistas ---------- */
@@ -7168,7 +7211,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
 
   function hook(){
     var origSwitch = window.switchTab;
-    window.switchTab = function(id){ current = id; if (id !== 'pp-cadernos') noteSub = null; origSwitch(id); document.body.classList.remove('pp-nav-open','pp-more-open'); renderSidebar(); renderView(id); window.scrollTo(0,0); };
+    window.switchTab = function(id){ flushNote(); current = id; if (id !== 'pp-cadernos') noteSub = null; origSwitch(id); document.body.classList.remove('pp-nav-open','pp-more-open'); renderSidebar(); renderView(id); window.scrollTo(0,0); };
 
     var origRenderAll = window.renderAll;
     window.renderAll = function(){ origRenderAll.apply(this, arguments); refresh(); };
@@ -7223,5 +7266,621 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
 })();
 </script>
 
+
+<!-- MATERIAIS, FLASHCARDS E IA (Claude) -->
+<style id="pp-mat-style">
+.pp-btn.pp-sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.pp-chip.pp-click{cursor:pointer;user-select:none}
+.pp-mat-group{margin-bottom:14px}
+.pp-mat-group h3{margin:0 0 6px}
+.pp-mat-row{padding:12px 0;border-top:1px solid var(--pp-btn-border)}
+.pp-mat-row:first-of-type{border-top:0}
+.pp-mat-row .pp-actions{margin-top:8px;gap:6px}
+.pp-mat-row.done .pp-mat-t b{opacity:.55;text-decoration:line-through}
+.pp-mat-t label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.pp-mat-t input{margin-top:3px;width:18px;height:18px;min-width:18px;padding:0;accent-color:var(--color-primary)}
+.pp-mat-btns{border-top:1px dashed var(--pp-btn-border);padding-top:10px}
+.pp-fc{background:var(--bg-card,#18181b);border:1px solid var(--pp-btn-border);border-radius:14px;padding:22px;margin:12px 0;min-height:120px;font-size:16px;line-height:1.5}
+.pp-fc .a{color:var(--color-primary)}
+.pp-fc hr{border:0;border-top:1px dashed var(--pp-btn-border);margin:14px 0}
+#pp-modal-box label.pp-muted{display:block;margin-top:10px}
+#pp-modal-box select,#pp-modal-box textarea{background:var(--bg-card,#18181b);color:var(--text-primary,#fff);border:1px solid var(--pp-btn-border);border-radius:8px;padding:8px;box-sizing:border-box;margin-top:4px}
+</style>
+<script id="pp-mat-script">
+(function(){
+  'use strict';
+  /* Catálogo: [matéria, assunto, aulaTucuju, questões, [[nomeArquivo, idDrive], ...]] */
+  var CAT = [["Língua Portuguesa","Introdução","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/f221e013-e521-4694-b404-5c989340e089",null,[]],["Língua Portuguesa","Interpretação de texto - I","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/fe372f5d-85cd-4444-8103-69ad85b5c393","https://www.tecconcursos.com.br/s/Q6ecdh",[["Tipologia, Gênero e Funções da Linguagem","1nnoCAcmweBeM7vcjrrnSKoxBIij2Ckl9"]]],["Língua Portuguesa","Interpretação de texto","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/292eeb02-4712-435f-a8b3-3526d51b4c43","https://www.tecconcursos.com.br/s/Q6ecdh",[]],["Língua Portuguesa","Interpretação de texto - II","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/59695a30-603f-4028-93d2-e12a2a9e06a7","https://www.tecconcursos.com.br/s/Q6eoPU",[["Interpretação de Texto","14Pq_vjWfIWyiL-NZwtxVLeFDz1hwGuU3"]]],["Língua Portuguesa","Extra: Revisão Interpretação de texto","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/4890d1c7-46bb-41ce-976c-91cbd438e443","https://www.tecconcursos.com.br/s/Q6ecdh",[["Interpretação de Textos","14hC4GhMANL5_96jO-fHYG3-fKKD9Vmxp"]]],["Língua Portuguesa","Semântica","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/19fb5b9c-f3cd-4485-993c-0111c4296e1f",null,[["Semântica","11ml4bwSAA2aEcPDYHpXOvV-usrjcuyrx"]]],["Língua Portuguesa","Semântica e Tradução de Sentido","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/656736f7-d857-44c4-ab9b-bfb3dbee5c82",null,[]],["Língua Portuguesa","Figuras de Linguagem","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/c53b980c-5900-4bbd-86ba-20282e7ef0bd",null,[["Figuras de Linguagem","1BbDIurpyb8MSJhFiVz6co2nTszqN7kRh"]]],["Língua Portuguesa","Morfologia - Artigo e Adjetivo","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/63c43e73-ac18-49eb-a4f9-89ac53ecda0c",null,[["Artigo e Adjetivo","1_7emanUyu0uh8-MSc8vcyzT0PNrEobjk"]]],["Língua Portuguesa","Morfologia - Advérbio e Conjunção","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/8a3ea8ee-29dc-43ba-afde-7cf12162e661",null,[["Advérbio e Conjunção","1p89ZmCPqtmrdLPwDvhaMH8eNNLP7VnxC"]]],["Língua Portuguesa","Morfologia - Interjeição, Numeral, Preposição e Pronomes","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/519ed10a-61b8-46e3-8f00-8ea44b0422ca",null,[["Interjeição, Numeral, Preposição e Pronome","15WpdAuvW-vc5R3tCAbpTYKYXnC1MEu9z"]]],["Língua Portuguesa","Morfologia - Substantivos","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/a68688d6-478a-4c0f-a591-8591816ebf4d",null,[["Substantivo","1JN0kc-wfMYfl9hmHYWCJEBS2hF066JyP"],["Substantivo (resumo)","1PENwTYde8IsioyklwNa1E9yYlpoaH1Zb"]]],["Língua Portuguesa","Morfologia - Verbos","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/1b0a615d-fe5e-4bb9-8f70-4000484018ae",null,[["Verbos","1jDkfWeiE60LPDZjxHmccNTV17z1di2sL"]]],["Língua Portuguesa","Sintaxe (Período Simples)","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/605fbfda-afe1-4c62-a93b-06805993b767",null,[["Sintaxe - Período Simples","1WVlrumOk2Vl0-Pgp2IibkX3HCbXMxE9j"]]],["Língua Portuguesa","Sintaxe (Período Composto)","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/0a7e42a1-f863-4982-9ecd-05a7fae0f415",null,[["Período Composto","1HD4WMqNGjq63pSAoNx3Z1wlDTFXE_bZz"]]],["Língua Portuguesa","Concordância Verbal e Nominal","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/ad475748-0be3-45be-83f1-7669381dbac3","https://www.tecconcursos.com.br/s/Q6eqVe",[["Concordância Verbal e Nominal","1DhL-UX-t4WihX9XRKroSFhPg7I-yv0lZ"]]],["Língua Portuguesa","Concordância Verbal","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/e4126216-376c-4c41-8d6b-80c5279d82e5","https://www.tecconcursos.com.br/s/Q6eqVe",[]],["Língua Portuguesa","Concordância Nominal","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/6f3e1c0f-57aa-43eb-bb67-877168769ba2","https://www.tecconcursos.com.br/s/Q6eqVe",[]],["Língua Portuguesa","Regência Verbal e Nominal","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/aaccd7bf-2fce-49ef-9731-0a4f9ef4e7ad","https://www.tecconcursos.com.br/s/Q6eqdm",[["Regência Verbal e Nominal","1yI9VMKV-fqeH5Q19TUnhWFkTXdCxvdyO"]]],["Língua Portuguesa","Crase","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/8d283292-fbcc-48ef-9bbc-dcffcaa8fc78",null,[["Crase","1yruu-PNfr7evsEkFSLWNwZzezDwDPif-"],["Crase (apostila)","1AZupS35MfmRZmk2O-P5LyFZMjRMemhUv"]]],["Língua Portuguesa","Colocação Pronominal","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/ede496c6-2c21-4c40-bca9-802aa304675a",null,[["Colocação Pronominal","1Y1AjZWS9-pJMb-Y4h80mWgkConP-s7w_"]]],["Língua Portuguesa","Acentuação","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/e0f51f3b-660b-4db8-b43a-9b803b72c173",null,[["Acentuação","1ne_rzS2MeD1ciCv3sKrBpTw7H0SpWsPH"]]],["Língua Portuguesa","Acentuação Gráfica","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/c22fa18e-73b4-4861-97e3-3b60be3e5e25",null,[]],["Língua Portuguesa","Pontuação","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/3f703c1a-8537-43f8-8f68-e9c381b0ec6d",null,[["Pontuação","1qlRTmn49ApMyBaCFEYreWDScmXk-sy74"]]],["Língua Portuguesa","Projeto 10 CESGRANRIO - Prova Fechada","398c6101-34f5-4d3c-be89-aabe3c5479f9/aulas/22c654cb-3de0-443b-bf50-4625f99bab60",null,[["Provas de Português Cesgranrio","1aiPxMTHGAwX4CUzszVdfqBPkCCXkYOlc"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Substantivo","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/7db5848d-a99f-4945-a60f-78eb1accb142",null,[["Aula 1.1 - Introdução à Gramática Normativa","1m9S_j-daoRxK0fcTAQWfxW3b1rfdzRyv"],["Substantivo e Adjetivo (resumo)","1r0RuvmlB-IbGN8aQP3pzz0J4UEuSfTSm"],["Aula 1.2 - Substantivo - Classificação","1tfkpw7btKBR3EmoQyB3URvf6rSlrJ7fJ"],["Aula 1.3 - Substantivo","1xuW5Am7hk2y01WWasggkPxHKGQkeOj99"],["Aula 1.4 - Substantivo","1wxDiH0smAkB7Brjt3eaSv8_IznmAt_IT"],["Aula 2.1 - Adjetivo - Definição","18drfmwXbldFWLhYU4GQEMt-lwOCDKTLQ"],["Morfologia - Visão Geral","1KEmGfwyxFxpBK8A00xFpW4-TEm__TJAs"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Substantivo - 7 e Adjetivo","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/f4732e0b-a5ce-465d-a50a-0ffcbde8b1a7",null,[["Aula 2.2 - Adjetivo","1pOn_FxBlXFF_fmW7VY-kShgrf9GtNgWl"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Adjetivo","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/f9250189-a1c3-4815-aa4c-a8920e1b3132",null,[["Aula 2.3 - Adjetivo","12NC7EZsTVOlJIKCv0Sr9L3yny90wZeuy"],["Aula 2.4 - Adjetivo - Flexão de Grau","1wx7UQPdYqMCdGImd1OQkNb1wv8edmq0_"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Artigo","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/6d14f967-262a-46e5-aa24-3a39608e739d",null,[["Aula 3.2 - Artigo","1Mrvo1zdVbUS0zy6P7HWUaR055Hq65S7N"],["Artigo, Numeral e Pronomes (resumo)","1712Y-Yc52dXKAolg90fhG3Gu3DH36hhY"],["Aula 3.3 - Artigo","1byfvv_g-guDpOKtRAk-32uA5qAb76unG"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Numeral","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/5e51e3cc-1c28-46e5-a64f-6f6d11db1438",null,[["Aula 3.4 - Numeral","1Hzs6yWtXyDS-zVXJTGUoZ6YuhGu7Ak8G"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Pronomes","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/82b5f769-2019-457c-9273-47a3ff5ba88e",null,[["Aula 4.1 - Pronomes Pessoais","1PZEPU4W8JN_H9B5qZXbH7Y3rm-V5h6mV"],["Aula 4.2 - Pronomes Pessoais","1z7YB-H_u1L_i4JgW_ojgIno_gpppXFko"],["Aula 4.3 - Pronomes Relativos","1MuzUSdW07hIUqFyU3og89yM9jIxd3Xny"],["Aula 4.4 - Pronomes Relativos","1kU9yMd_lvGj55TwkfWENRoD4oEyaF-BF"],["Aula 5.1 - Pronomes de Tratamento, Demonstrativos e Indefinidos","1wvsoeQyQZ5PSE2mR4KujD2N20aZIYgib"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Verbo","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/7c706f72-7afa-41fe-b95b-204ba74a22c6",null,[["Aula 6.1 - Modos Verbais","1qZ2Pd_pb-C2LUM8hY-S414rgri9rKleH"],["Verbo (resumo)","1_r7aUhX8qC7prlVpBOwNdkMAcod6HTV-"],["Aula 6.2 - Tempos e Modos Verbais","1p1KFf0teif9teW0kp2Ov3k0PfZk4mxmL"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Advérbio","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/a0f87ed3-0bd6-4f4f-92fb-ad016bb90d92",null,[["Advérbio (resumo)","16LUhHgW0WQpzmulCGAMpKG2kuTCVDs0t"],["Advérbio, Preposição e Conjunção","1E_JHaTc5EPZj0CsIzcwYVdtp690_hJpC"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Sintaxe (Período Simples)","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/b2c15275-8084-451e-8c09-9b8aa3ebcb88",null,[["Sintaxe do Período Simples (resumo)","1zvJWf0iLpaWRxOkdjvvDnQEWAiYK760k"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Sintaxe (Período Composto)","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/6893216e-faed-4e2e-8220-df63ede63031",null,[["Sintaxe - Período Composto","1R5f98oDwuRO5Sna11oncqhbS0TXPV1_b"]]],["Língua Portuguesa (Prof. Jhon Araújo)","Concordância verbal","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/2e1990b8-a04f-441e-ab06-1544d7fae93e","https://www.tecconcursos.com.br/s/Q6eqVe",[]],["Língua Portuguesa (Prof. Jhon Araújo)","Concordância Nominal","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/57e08d81-323c-4fce-a805-b16af0ca1ce6","https://www.tecconcursos.com.br/s/Q6eqVe",[]],["Língua Portuguesa (Prof. Jhon Araújo)","Regência","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/cf0145ef-0e3e-4ca0-a370-d43945133af2",null,[]],["Língua Portuguesa (Prof. Jhon Araújo)","Crase","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/4c2c1f37-fd92-4f2f-b27f-4a93d84b6aa6",null,[]],["Língua Portuguesa (Prof. Jhon Araújo)","Colocação Pronominal","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/79c4c06c-dd4b-4b0d-a55a-3515dc48fa96",null,[]],["Língua Portuguesa (Prof. Jhon Araújo)","Pontuação","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/e12a7926-61f1-47b1-aa25-80d7213a150d",null,[]],["Língua Portuguesa (Prof. Jhon Araújo)","Acentuação","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/4cabf577-91ef-47b0-a5d7-791d44e149be",null,[]],["Língua Portuguesa (Prof. Jhon Araújo)","Aspectos textuais","4bfd11db-5da2-49ca-87d2-622c42851640/aulas/9c36d829-6b5f-42ad-ba6d-d23cb785949c",null,[["Tipologia, Coesão e Interpretação de Texto","17zRXGZTZoeXdsokXFbaX-TpGfgLVzG-_"]]],["Raciocínio Lógico e Matemática","Logica Proposicional","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/501ce83c-d40c-41c3-93cd-17b65a9a213f",null,[["Lógica Proposicional","1nJ4ekrgzYDiQeu9mzAABo3uuvRyS3c1s"]]],["Raciocínio Lógico e Matemática","LOGICA DE ARGUMENTAÇÃO","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/c471e43e-9002-4934-9818-560389924fee",null,[["Lógica de Argumentação","1e4tUGdJ_boJsUc1yzGisYTXTT5bLAj5q"]]],["Raciocínio Lógico e Matemática","Diagramas Lógicos","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/f78bba63-15a4-406b-83cd-e5c0d085c93d",null,[["Diagramas Lógicos","1-_388OSz4BSuoEOYMGnXUNtPGuK670pT"]]],["Raciocínio Lógico e Matemática","Lógicas de Argumentação","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/48238e45-ee63-4b09-9651-7e6ea25a5c29",null,[["Lógica de Argumentação","1e4tUGdJ_boJsUc1yzGisYTXTT5bLAj5q"]]],["Raciocínio Lógico e Matemática","RAZÃO E PROPORÇÃO","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/c733051e-0375-49cb-83fc-0c2526f4dd92",null,[["Razão e Proporção","1JoTp01AGDpCLoUWt_LTj7m3nyTrkCZXV"]]],["Raciocínio Lógico e Matemática","Razão e Proporção e Regra de Três","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/8aec5a57-4ed7-4d5f-b2d4-adeabbf3e00d","https://www.tecconcursos.com.br/s/Q79chC",[["Razão, Proporção e Regra de Três (slides)","1hr04ZJPnGNNih_UqNLRCBGe0NYQ7E5gu"]]],["Raciocínio Lógico e Matemática","Razão e proporção, regra de","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/37d04f2f-0d37-4a7e-bb88-62d684f0c847",null,[]],["Raciocínio Lógico e Matemática","PORCENTAGEM","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/a6da0a54-1760-45a5-96c7-f38e808d6c3c",null,[["Porcentagem (apostila)","1v5-8fhUA1Nr0-m6DR9ikiyiKzdLzI7X_"],["Porcentagem","1jUU_zia5rcVu86kjrRR6gcI_hIz2z1Qr"]]],["Raciocínio Lógico e Matemática","PERMUTAÇÕES E COMBINAÇÕES","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/7610d8a6-43eb-4c73-a9da-1698e02d1041",null,[["Permutações e Combinações","1V4We2BdnOeFjU_9sOVrR-Tue7zBHtVsd"]]],["Raciocínio Lógico e Matemática","Princípio de Contagem","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/e02687d6-3a51-44be-bea3-633cbabd1065",null,[]],["Raciocínio Lógico e Matemática","PROBABILIDADE","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/29dbee6a-45cb-4207-a5a4-5e7ee4e55959",null,[["Probabilidade","11wnQ8ntgmctr6-d415penMQNdFlJxBLD"]]],["Raciocínio Lógico e Matemática","Resoluçaõ de Problemas (RAZÃO, PROPORÇÃO; REGRA DE TRÊS SIMPLES E COMPOSTA)","ed9a569c-8654-4da3-a3da-b54d09a8cbda/aulas/b1296572-45af-441a-adff-5b2ea0b1fa1f","https://www.tecconcursos.com.br/s/Q79chC",[["Razão, Proporção e Regra de Três (exercícios)","1DMbc15uBVBRAvNapf72W0DQSvl39wNlJ"]]],["Raciocínio Lógico e Matemática","1 Números Naturais e Inteiros","52488707-a3cc-4480-8f31-a4da5a5f1825/aulas/b7a24240-c317-4b81-bd7f-c0ac437f402b",null,[["Matemática Básica - Aulas 1 e 2","1k2hccGBpsM91ih6k-WDZv5zgVBKEhWyR"]]],["Raciocínio Lógico e Matemática","2 Operações Aritiméticas","52488707-a3cc-4480-8f31-a4da5a5f1825/aulas/9f1fcbbc-2ddb-4ade-bb45-219a95d4580b",null,[]],["Raciocínio Lógico e Matemática","3 Números Racionais e Operações com Frações","52488707-a3cc-4480-8f31-a4da5a5f1825/aulas/dfbbad04-a4c0-4788-9ac8-508cde5524db",null,[["Matemática Básica - Aulas 3 e 4","18dOfW1-VcAgWWMe3KaedJAIDTr6bTu65"]]],["Raciocínio Lógico e Matemática","4 Números Irracionais","52488707-a3cc-4480-8f31-a4da5a5f1825/aulas/34cf3133-2fc8-44db-9cb2-0197e8f657da",null,[]],["Raciocínio Lógico e Matemática","5 Equação e Sistema de Equação","52488707-a3cc-4480-8f31-a4da5a5f1825/aulas/04edf71a-a9b8-440d-b64c-1996a6283638",null,[]],["Estatística","NOÇÕES DE ESTATÍSTICA","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/c8bbe334-cea5-48bc-aca2-72327bafbfec",null,[["Noções de Estatística","1LOHc-WF0vC0LjGBE_Raj5nd0Y1fAkhL-"]]],["Estatística","1 - População, amostra, censo e amostragem;","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/29fab359-b912-48a9-b524-3af4dbf9584d",null,[]],["Estatística","2 - Organização e apresentação de dados e Distribuição de frequências","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/bb180f86-8cef-4fbe-bc18-d682d5e859f6",null,[["Aula 2 - Organização de Dados e Tabelas de Frequência","1tSQhWMpRSAIdRBbVbeg-nEhBlPe3nwUa"],["Slide - Estatística 02","1bDSmie5bQ-YsScO_GohJjJhG2CP1WTTW"]]],["Estatística","3 - Medidas de posição","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/6198f094-aa2e-4113-8229-9a66db6e71ff",null,[]],["Estatística","4- Medidas de posição para dados agrupados","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/70194fad-9075-47b2-9819-422299ddf893",null,[["Aula 4 - Média, Mediana e Moda para Dados Agrupados","1WgCAsitj_umavyJjAlbOZALEa51NCzuU"]]],["Estatística","5 - Quartis, decis e percentis","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/c0390607-bedd-49c3-b1d7-984f4b216454",null,[]],["Estatística","6 - Medidas de dispersão: amplitude, variância, desvio-padrão","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/335e95f4-18e8-452d-be0b-033f82ec3558","https://www.tecconcursos.com.br/s/Q70fmn",[["Aula 6 - Desvio Padrão e Variância","1XQjuNE9hmH04ENEdKMIItWXKGOpCMPBt"]]],["Estatística","7 - EXERCÍCIOS","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/93ac2c78-6fda-4278-9d70-cec402eb336f",null,[]],["Estatística","8 - Coeficiente de variação; Comparação da dispersão","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/d4845e41-483f-433a-88e9-020dd8ed642c",null,[["Comparação da Dispersão entre Dois Conjuntos","1FVsvcewyolYIgi8xSa1Q3jmiAmGJnRJi"]]],["Estatística","9 - Probabilidade básica","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/c7be9f5a-c121-4630-bf49-415def70404b",null,[]],["Estatística","10 - Probabilidade da união e da interseção de eventos.","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/6f33e7e2-42b0-4519-b87b-83fcac27568d",null,[["Probabilidade de Eventos Independentes","1Q5h0NoTCihDbNsAB6MNRabJK9B6_Pyqt"]]],["Estatística","11 - Probabilidade condicional; Princípio multiplicativo.","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/7bd56aa9-df43-4317-aad7-7b9e14c8d25b",null,[["Probabilidade da União e Condicional","1DayM18LpQ4O-ar6taNy3_CR1_TrRPjTb"]]],["Estatística","Probabilidades de Bayes","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/0581eae7-34f9-4563-bd7a-d4c878cf70e9",null,[]],["Estatística","Distribuição e Comportamento de dados - Identificação de Valores Atípicos","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/f554356f-8e70-4f9a-bfbd-e52232c8e539",null,[["Distribuição dos Dados e Outliers","1UwRRTKv3n5nV0ML2G8qqVSBXI1dLb0zK"]]],["Estatística","Distribuição e comportamento dos dados. Identificação de valores atípicos (outliers)","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/ce716e51-3c71-4d31-b0f7-3b7795093866",null,[]],["Estatística","Correlação Linear","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/bc1ecf9f-5b68-46ca-851a-404aa4f90b4d",null,[["Correlação Linear e Causalidade","1QVFcvrgDAQaeiWsto-IZlhiWZzXaTUDK"]]],["Estatística","Regressão Linear","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/1f810b0a-6212-4f73-903f-39da7756ce9a",null,[]],["Estatística","ANÁLISE E INTERPRETAÇÃO DE GRÁFICOS E TABELAS","f3f372b7-b89a-4d88-90d0-fbce709d095f/aulas/73144227-0922-48f9-b322-9f8fdd52b89e",null,[["Análise de Tabelas, Gráficos e Dados","1rAlygeqGkXvay6S0IylCCBy_C7oc3v4k"]]],["Informática","Sistema Operacional","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/627b8d68-243a-404e-8f1a-51c6ecb11214",null,[["Windows 10 e 11","1n-_sRPIp8rDH0oWo4gF4PyEdB95sHxGy"],["Sistemas Operacionais - Windows (aula 1)","1YMLCLLGx7Q2mx19zufyd2Rq1SgWTqBhR"],["Sistemas Operacionais - Windows (aula 2)","1tnqhdkMXpzf4ynhPQesLCjcXXKODyA2n"],["Gerenciamento de Arquivos","1ADyjfzjIdFK7U7BJt-HG2dqZ4bcA6aGZ"],["Atalhos do Windows","13Ny9ht4c9LG9gYNtU0g9ckMk7pZRNuye"]]],["Informática","Windows","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/ab0667f7-ac21-4a1e-a08b-cb607ac67c4b",null,[["Windows 11 - Questões","1beDwbqCxlIdv-ZPLjo6ShvWjXpMc6dS_"]]],["Informática","Internet e Intranet","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/caa6372c-49ca-43b8-8e33-c10b34fe134a","https://www.tecconcursos.com.br/s/Q6i2o1",[["Internet e Intranet (apostila)","1OF6xool-H_HhsuMwJZUX2ogYCoJsyY6i"]]],["Informática","Internet e Extranet","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/7f161c99-2896-4da3-a869-050deeba480f","https://www.tecconcursos.com.br/s/Q6i2o1",[["Internet e Intranet","1zJhd2HVTmazi14IFNWSUfbDNAPj72xpW"]]],["Informática","Interne e Extranet","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/07508a41-1288-47ab-9494-45dc973ee2e5",null,[]],["Informática","Internet","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/72b4e24b-5cd3-4c03-88ef-c653705c45dd",null,[]],["Informática","Navegadores","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/d8d55e11-ca26-45b8-854b-12c2a29df442",null,[["Navegadores - Parte 1","15NXSU0WcE31ZX5ax_ruyAJZ_oKtWz3lb"],["Navegadores - Parte 2","1CiRh3PcggbZV5oXtBRREfG_5ln6dvm8N"]]],["Informática","Ferramenta de Busca","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/7b4f2556-8f48-49b3-9645-6a6037eba96f",null,[["Ferramentas de Busca e Pesquisa","1hPGQVSteIP_-E-SjUk3sFsCyigPXWChF"]]],["Informática","Correio Eletrônico","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/7bc1ea44-fd0d-4353-9273-7901491b082b",null,[["Correio Eletrônico","1NP9sd9N4ZLcQKaiX5c4l6qnYlFqAUZ_N"]]],["Informática","Seguranca da Informacão","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/446630a8-fa5f-4be7-a106-7851bac3340a","https://www.tecconcursos.com.br/s/Q6i4se",[["Segurança da Informação - Procedimentos e Mecanismos","1TumlwOHl315o8hE34KUh-jqvQ5n2dT9t"],["Segurança da Informação - Aula 01 (slides)","1KoSjDufOz4qNVBIRt9DAwI4m3menegaz"],["Segurança da Informação - Parte 1","1atmdI9X7I301XVOzh8ENIbcKPqmu9Cvk"],["Segurança da Informação - Parte 2","1t8a6RD5kRYl80TSUtpDEicHFtozknyUw"],["Segurança da Informação - Parte 3","1OO2bPZMAI-WH6Jzc084GLJWbkYFcLpuT"]]],["Informática","Codigos Maliciosos","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/bb655585-088c-463a-8b6e-d9c4d5d0c843","https://www.tecconcursos.com.br/s/Q6i50B",[["Códigos Maliciosos (apostila)","1RxDCeSUkfDKFWqh0H_Xi6N6sitgWytwz"],["Códigos Maliciosos - Parte 1","1JMCqeCIQKwSRPalojGRhWbteCjGH2Vgl"],["Códigos Maliciosos - Parte 2","10RwA5AnX49HEmxxYwLhPgLsWxum8E46y"],["Códigos Maliciosos - Parte 3","1TO0XEYMRfYsEsR-GO4rhQXtM7EdvknyV"],["Phishing","1rGk4gNfESUGiVaowxuXE9ficJEzK0Zqp"]]],["Informática","Aplicativos para segurança","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/9141a2a8-bc6b-418c-b440-689a8ff591eb","https://www.tecconcursos.com.br/s/Q5zdRG",[]],["Informática","Editor de Texto","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/06514c50-188e-4eff-b825-7874826b1fc8",null,[["Editores de Texto - Word e Writer (slides)","1mV9xXZ0R-g7vLpobO1qyviK649k0Q5ah"]]],["Informática","Planilhas ( Excel)","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/a78875b3-68fb-4574-b90b-ac428cf55e88",null,[["Excel 365","1C6OMRyMyzqxsuAOtXffogYjjAkOqPkqv"]]],["Informática","Planilhas","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/b1a6fda4-0b08-4e49-b093-03d891881a87",null,[["Planilhas Eletrônicas","1GDMtMOC77eEiuGFrjvWCIU7r1B7Mc7yS"]]],["Informática","Editores de Apresentações","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/bafa1732-8bbe-4f08-9420-ffbfdb5b94df",null,[]],["Informática","Ferramentas de Produtividade - Parte","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/fa00aa3a-e5af-4f70-8723-5cb39bf82150",null,[["Ferramentas de Produtividade - Teams, Meet e Drive","1DoQ1OI_pEWOVb38McRm412PUxj7yZFX3"]]],["Informática","Backup","d2c2d6d8-670e-4059-9e88-87508821e2db/aulas/7cb4dae6-9fdc-41e8-8ed7-f6d47f8979f9",null,[]],["Contabilidade","Conceitos Iniciais","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/f9be4a7e-1490-4b53-b1b1-d8dfc798abef","https://www.tecconcursos.com.br/s/Q6G7RG",[["Contabilidade - Conceitos Iniciais","1iuc5bQbau3Vrr5MJHmwetEaOloCa7Xzh"]]],["Contabilidade","Características Qualitativas da Informação Contábil","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/0910d5ad-aba4-43c0-bec3-764e7ce05be1","https://www.tecconcursos.com.br/s/Q6i4se",[["Características da Informação Contábil (CPC 00)","1swY7xZFImzJ6Z2_fX6xann_gWrcCxzI0"]]],["Contabilidade","Cpc","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/152a2aac-db0d-4cc6-a83c-14cc5ab188ef",null,[]],["Contabilidade","Características da Informação Contábil","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/b591c62e-ddbd-470d-a7da-8b79f5846733","https://www.tecconcursos.com.br/s/Q6i4se",[]],["Contabilidade","Patrimônio e Exercicio Social","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/c41cf72c-5f74-4160-9760-ea7045464847","https://www.tecconcursos.com.br/s/Q6Gn7a",[["Exercício Social e Patrimônio","1Qrfr3FHgjqkOYbrmB5DRhGzELq3n4Lsc"]]],["Contabilidade","Exercício Social","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/1f328e8d-6500-48ac-9119-86965f9e9853","https://www.tecconcursos.com.br/s/Q6Gn7a",[]],["Contabilidade","Patrimônio","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/dea5a853-4cb6-4413-801b-5b2dad237452",null,[]],["Contabilidade","Receitas e Despesas","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/b86d5323-b4c4-4dc4-9d94-79cc9eeb27a3",null,[]],["Contabilidade","Superveniência e Insubsistência","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/3562452e-46c6-47f4-9e67-76cc50d9f17a",null,[]],["Contabilidade","Situações Liquídas","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/bb7e1b6b-f7ed-4b59-86c3-91f4dcd7a19c",null,[]],["Contabilidade","Teoria das Contas","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/d1488eb3-8baf-4d00-a199-a3a76db8c396",null,[["Teoria das Contas","13roEk9hE4gOy4Q-rOtlaXLXJz94VVMsq"]]],["Contabilidade","Plano de Contas","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/3bc81e89-2c81-48ff-8cff-5b9db02dc11f",null,[]],["Contabilidade","Contas","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/d2dfe252-f1ca-46be-a018-c3e95cf3cec0",null,[]],["Contabilidade","Lançamento e RegimesContabeis","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/e9ae004d-a2df-4aee-9ea5-fc1fcc4224f0",null,[["Livros e Lançamento Contábil","1e39iukbj5wogMO3vXgKkl-xo9HSHEFW0"]]],["Contabilidade","Elementos Essenciais e Erros","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/774ce265-ecbc-47a1-b5bf-75651806545c",null,[]],["Contabilidade","Livros Contábeis","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/82029c3d-dd15-4618-8ecc-c77174f86b78",null,[]],["Contabilidade","Formalidades no Lançamento Contábil","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/74811fd5-ca2d-44a2-b860-7aa6b3b68d72",null,[]],["Contabilidade","Regimes Contábeis","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/46581591-07bd-4f3b-9851-020187a21c22",null,[]],["Contabilidade","Escrituração","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/410b42f0-6992-4dde-a050-510c1a8acdb4",null,[["Escrituração Contábil","1oRlVAMAy7XNEdf5p7jZAuk8PyzYwIcql"]]],["Contabilidade","Atos e Fatos Contábeis","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/b2dde4fc-681c-4442-a8b9-6ae36b5d9592","https://www.tecconcursos.com.br/s/Q6Pf5O",[["Atos e Fatos Contábeis","1l-5Cm-dV52Wo-CO7FEsPJUxhOpgpcX34"]]],["Contabilidade","Balancete de Verificação","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/333411cf-d82b-46fd-96ec-67e0cac6252b",null,[["Balancete de Verificação","1q1Ufcdm0vE0JQrwUR5CRF2ph2Gdnvoob"]]],["Contabilidade","Demonstração de Fluxo de Caixa","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/8a2da601-92ca-4791-bff5-e0c854545277",null,[["DFC - Demonstração dos Fluxos de Caixa","1Bf-Wz6VqBy05EfuCROHFxK-cIDDKwyLp"]]],["Contabilidade","Balanço Patrimonial","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/b8dc616f-c188-4858-a2ea-09b3fdc4e00a","https://www.tecconcursos.com.br/s/Q6QLz6",[["Balanço Patrimonial","1vSyideS3FWu1K1TaEAHS9etY971H2QLU"]]],["Contabilidade","Demonstração do Resultado do Exercício (DRE)","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/f68b4543-88aa-4709-bf6f-253a2e69584e","https://www.tecconcursos.com.br/s/Q6RB7S",[["DRE - Demonstração do Resultado do Exercício","1DDfmOL9cT-vQZP2YmaEizolf8WLvdBUR"]]],["Contabilidade","Demonstração do Resultado do Exercício","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/222db266-a855-4820-89d9-df8866716062","https://www.tecconcursos.com.br/s/Q6RB7S",[]],["Contabilidade","Analise de Demonstrações e Analise Financeira e Patrimonial","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/e6932c41-ec6f-4bc5-8ae2-0d35ce31f86b",null,[["Análise das Demonstrações Financeiras e Patrimoniais","1iWzwT7EBQEBl68D0PSCpHXEsWuOejFzd"]]],["Contabilidade","Noções de Contabilidade e Análise Financeira","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/45e0b83c-3667-4326-a80c-eaf3f0cb38a9",null,[["DFC, Análise das Demonstrações e Análise Financeira - Itens 8 a 10","1ZsZIN88Byb4g-8t12PjvSGJH6qx18mOQ"],["DFC, Análise das Demonstrações e Análise Financeira (slides)","1AOkfmAzT0Xx49i-BpA4IkUW4LAATKM2-"],["Análise de Extratos e Movimentações Financeiras","1pl4-AyFKtp21UluoYYh6iICQib_BCH9k"]]],["Contabilidade","Operações Atipicas e Ocultação e Dissimulação de Bens e Valores","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/edf76f3d-488b-486d-81cc-8769e64c3391",null,[["Análise de Extratos e Operações Atípicas","1lxmPa2VJK6QQ2qATH46qM3JqqmTX7csp"]]],["Contabilidade","Operações Atípicas","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/4495aa19-7858-484f-8cdc-1787d1672404",null,[]],["Contabilidade","Fracionamento de Operações Financeiras","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/16ad29a3-3090-457c-8034-4dde9b36ad45",null,[["Fracionamento de Operações Financeiras","1urZcpaBJuQbKz9dcK4YtfwggPST64xob"]]],["Contabilidade","Circularidade de Recursos e Interposição de Pessoas","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/62b19a51-e8cf-4fb2-980f-44a0344a20b2",null,[["Circularidade de Recursos e Interposição de Pessoas","1rsLMNUtdGfkHKXk_8vdzcgowU6aaBoBD"]]],["Contabilidade","Ocultação e Simulação de Bens, Direitos e Valores","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/404c6c5a-00d5-4aea-a4f4-4774f8226dc7",null,[["Ocultação e Dissimulação de Bens, Direitos e Valores","1rbH1e7_Q3RUII9G32WcBofUl9ZKEaEdj"]]],["Contabilidade","Relações Societárias e Relatorio de Inteligencia Financeira","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/f24fad1e-02e4-41d1-a704-36c05b79e85b",null,[["Relações Societárias e Relatório de Inteligência Financeira","14ydsbFHFHhuI2fd8NzCNMAVzhtYAi_Lu"]]],["Contabilidade","Relações Patrimoniais, Societárias e Financeiras entre PF e PJ","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/e5efb551-2b9e-40d5-8cd2-fdadbdb74ef1",null,[["Relações Patrimoniais e Societárias entre PF e PJ","1YuIEsNXrkNr-5ZdVJlJsn9u5OPSpYIAS"]]],["Contabilidade","Combate a Lavagem de Dinheiro e Financiamento do Terrorismo","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/2c840ae3-c87e-4295-afa0-f21701b208fa",null,[["Noções de Inteligência Financeira","155kEnhscurCJJerXALt7d9Qxxhfls7zg"]]],["Contabilidade","Relatório de Inteligência Financeira (RIF)","0e3f2827-b93e-4224-bac2-bcb184ba5548/aulas/3909a209-3666-4664-8659-84772ea97e50",null,[["Relatório de Inteligência Financeira (RIF)","1qFiHxJ58gpZqj9q6jFp98Xq0Jck0Qaoc"]]],["Direito Constitucional","Princípios Fundamentais","8d01b324-ff6d-4f55-9d3c-517924b1b947/aulas/9bd08f31-6818-4c17-afea-995223375c6f","https://www.tecconcursos.com.br/s/Q6fLhT",[["Princípios Fundamentais","1Nk-Dc0fTECnn_UC1NOom_1ko6CcZzaMY"]]],["Direito Constitucional","Direitos Individuais e Coletivos (Art 5º)","8d01b324-ff6d-4f55-9d3c-517924b1b947/aulas/dd7d4346-ab87-4a51-a42c-a2e6f08aec3f","https://www.tecconcursos.com.br/s/Q6fRxl",[["Direitos e Deveres Individuais e Coletivos (Art. 5º)","1Ys6pugr9033IX7akk701mV7BUOyMwuwl"]]],["Direito Constitucional","Dos direitos individuais e coletivos (CF ART. 5º)","8d01b324-ff6d-4f55-9d3c-517924b1b947/aulas/b1a7c6ca-008b-473a-87b9-d64038647c66","https://www.tecconcursos.com.br/s/Q6fRxl",[]],["Direito Constitucional","Remédios Constitucionais","8d01b324-ff6d-4f55-9d3c-517924b1b947/aulas/3930fc2d-3ef3-4dad-b400-cae8f97df535","https://www.tecconcursos.com.br/s/Q6fSe6",[["Remédios Constitucionais","13x4qp-SEdQ6zEgkf7iQf83TvOMBfSIE2"]]],["Direito Constitucional","Da Administração Pública","8d01b324-ff6d-4f55-9d3c-517924b1b947/aulas/0a0b01c7-b2bb-427d-9b33-0d5333229dbd",null,[]],["Direito Constitucional","Segurança Pública - Art. 144 da Constituição Federal","8d01b324-ff6d-4f55-9d3c-517924b1b947/aulas/8e7b4130-3056-4428-9124-7525fc801d4f","https://www.tecconcursos.com.br/s/Q6i4se",[["Segurança Pública (Art. 144)","1LnIfT6o2LHFMuc6Og3t5U6-o-9Z58R_O"]]],["Direito Constitucional","Defesa do Estado e das Instituições Democráticas","8d01b324-ff6d-4f55-9d3c-517924b1b947/aulas/e4139e6c-8464-42d7-b5c2-03a4ffc7a272","https://www.tecconcursos.com.br/s/Q6gsJa",[]],["Direito Administrativo","Princípios Administrativos","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/24979ba3-0851-4581-96b4-92b1f37b1564",null,[["Princípios Administrativos","1h3Yj0JJlrar7mQv0Pl688op2KEcjFfIC"]]],["Direito Administrativo","Princípios","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/d00463d4-a662-42e5-938a-e5a9de1977dd",null,[["Conceito, Fontes e Princípios Administrativos","1T4BvYmw09wf4Praql2b5tPYIKpWbQWEZ"]]],["Direito Administrativo","Organização Administrativa","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/fea91f29-ed3c-4e48-adc0-174d9bec1ee3","https://www.tecconcursos.com.br/s/Q6fkgJ",[["Organização Administrativa","1bY8KS8LysVAA8bl7lFRlAFGKNYTS1DPd"],["Organização Administrativa (completa)","1oxauz3o79tSl0uICjDUsRSNoOOOBkiiU"]]],["Direito Administrativo","Agentes Públicos","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/d1e68edc-f3a2-4bcf-b8dc-42e40240a87b","https://www.tecconcursos.com.br/s/Q6fksb",[["Agentes Públicos","1ryA6d3cOvEr5X66SKDSxl7lzNS_pG5QQ"]]],["Direito Administrativo","Atos Administrativos","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/f1d36d76-a036-401b-a610-57059376c67e","https://www.tecconcursos.com.br/s/Q6flDX",[["Atos Administrativos","1N8a81UTnaQPa3qe_hmcchGEsDTE9B6kT"]]],["Direito Administrativo","Atos","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/41667de5-4c1f-46fb-aefa-e7e8ea302bcb",null,[]],["Direito Administrativo","Poderes Administrativos","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/71896cdf-d0b5-459d-8bda-58290eb346e4","https://www.tecconcursos.com.br/s/Q6flIQ",[["Poderes Administrativos","1hwmZ5PfinNblz3OB69OzolMKVXxvN3OC"]]],["Direito Administrativo","Poderes","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/8c085217-9ae4-4a1a-9172-f837b27a1970",null,[["Poderes Administrativos","1Jip4XIae_FhyrDLXHDGJg23vK8jJw90A"]]],["Direito Administrativo","Abuso de Poder","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/a004975b-91b5-40ab-9c06-563f2b30fd35",null,[["Abuso de Poder","1ApnQgHRf9QzYraMsx78md7_0ubYH8Eqq"]]],["Direito Administrativo","Responsabilidade Civil do Estado","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/19bcd69a-5579-48c2-b425-c5b81b285f78","https://www.tecconcursos.com.br/s/Q6gsJa",[["Responsabilidade Civil do Estado","1CjfKjJD6-IXflfdQZRCArPI8eXPiJJ_Q"],["Responsabilidade Civil do Estado (apostila)","1mVs_VxAELlEDxQIcgdoC1cLuZ45utCK4"]]],["Direito Administrativo","Controle da Administração Pública","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/28c343ee-dcb1-4fb6-8ac3-d822979d7aa4",null,[["Controle da Administração Pública","1ydJZq7sI_27YDNoAfOJJrvd51_YfTj92"]]],["Direito Administrativo","Controle de Administração","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/df9d9a2e-5d67-47c1-b51b-37c614fe6e0d",null,[["Controle da Administração Pública (apostila)","1UwDrXL0tP68eTqbU_s3wXa81rgls5U3m"],["Controle da Administração Pública (Prof. Paulo Antunes)","1qE9TwMPq7d-WmN6FxAlvXYrBPgJuGFwk"]]],["Direito Administrativo","Improbidade Administrativa","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/fc609fc3-4c69-4534-b8f9-86a58dbaae49",null,[["Improbidade Administrativa - Lei 8.429-1992","1kXMjYcbX-uatogLAKLRmluh2xxaeLHJl"]]],["Direito Administrativo","LEI Nº 12.527/2011 — LEI DE ACESSO À INFORMAÇÃO (LAI)","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/1ed70379-d66a-4b93-a572-39cd64df6051","https://www.tecconcursos.com.br/s/Q6RZjx",[["LAI - Lei de Acesso à Informação (12.527-2011)","1bdiIElJHZpK_at_xmIi-bQlmNPEcPkQr"]]],["Direito Administrativo","LEI 12.527/18 - Lei de Acesso à Informação","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/12dfe1ab-9616-4256-a779-28a59cf2a78c",null,[]],["Direito Administrativo","LEI Nº 13.709/2018 — LEI GERAL DE PROTEÇÃO DE DADOS (LGPD)","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/f7797ca6-4533-43f5-baed-c0e6a09c053c","https://www.tecconcursos.com.br/s/Q6RZmy",[["LGPD - Lei Geral de Proteção de Dados (13.709-2018)","1pEu0ZPauPXPMCy8ngLc4fAJXrwdkJYLx"]]],["Direito Administrativo","LEI 13.709/18 - Lei Geral de Proteção de Dados","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/abc0a7c7-ab5f-4cdd-ab34-7c681b12517b",null,[]],["Direito Administrativo","PDF Processo administrativo: princípios.","5bd450e0-cf13-4369-b0df-698ba378b901/aulas/c1ec94fb-3e6c-43dd-ae67-8d4fde767df7","https://www.tecconcursos.com.br/s/Q6fkWV",[["Processo Administrativo - Princípios","1cuFyUgfZP_GFNJzYCLsswHemwdN0ndUd"]]],["Direito Penal - Parte Geral","Princípios do Direito Penal","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/3dee5f58-b2d1-4098-9f8b-c24283850868","https://www.tecconcursos.com.br/s/Q6jRDA",[["Princípios do Direito Penal (apostila)","1panYO2Y-WzFzmDv8WtIHYo83nRCtlRYX"]]],["Direito Penal - Parte Geral","Princípios","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/ad1945b0-a588-43bc-8889-e4620606cfa4",null,[["Princípios do Direito Penal","1Fleo8BSLsB14q6rhAuPZNIp04Rbomkn3"],["Princípios do Direito Penal (slides)","1ynoIxOANFm8kZJ9Xx8iOyrIjAkyN705r"]]],["Direito Penal - Parte Geral","Aplicação da lei Penal","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/f6463c17-dfcc-45b1-b533-026d761329b8","https://www.tecconcursos.com.br/s/Q6flKj",[["Aplicação da Lei Penal (apostila)","12eRd2MobKdUcejVTvX-2iqz2GUJkvRoq"],["Aplicação da Lei Penal","1SBWk2-PdQd8evveXqlIqGnYw0_-Jy6Mo"]]],["Direito Penal - Parte Geral","Teoria do Crime","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/ea5fde38-09b4-466a-966e-a9db740ca45b","https://www.tecconcursos.com.br/s/Q6jRX7",[["Teoria do Crime","1sjxw_ZszSdMbey75teeCTLyjuA_94j0O"]]],["Direito Penal - Parte Geral","Fato Típico","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/8fbf7ccd-d21c-47df-a9f9-781fb1810e48",null,[]],["Direito Penal - Parte Geral","Iter criminis","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/85e6af34-54f7-4d7c-8a65-0b09d53365a4",null,[]],["Direito Penal - Parte Geral","Ilicitude","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/ce88e75d-b094-44a1-81f5-e1334f6a2afd",null,[["Ilicitude","1T9VNUj7sUHZacnWO36szXo-bvvRi6v3E"]]],["Direito Penal - Parte Geral","Ilicitudes","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/2b2c8281-8f10-4010-a89c-97edfc1c1958",null,[]],["Direito Penal - Parte Geral","Culpabilidade","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/3d1946ac-810e-4b43-88b6-c74b87c03443",null,[["Culpabilidade","16RU5_ywpPBm1aQdGYH56vmdABTUz8gGr"]]],["Direito Penal - Parte Geral","Teoria do Erro","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/12a468d3-b550-43ea-9174-56ef25f8ff26","https://www.tecconcursos.com.br/s/Q6jRX7",[["Teoria do Erro","12M7gtCfvabWnXuV8em3TXxtLGijkQOd0"]]],["Direito Penal - Parte Geral","Concursos de Crimes e de Pessoas","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/83950adb-94ef-4390-ba23-c1b066fd4362",null,[["Concurso de Pessoas e de Crimes","17l1XIZLJRMwmj75s0l_HYoPPgyxV-Xbp"]]],["Direito Penal - Parte Geral","Concurso de Pessoas","cb7f3fce-435d-4f52-a4e9-f7dccf3e9f1f/aulas/ef8c813f-14f4-4223-8ca2-548281957320",null,[]],["Direito Penal - Parte Especial","Crimes Contra a Pessoa","099c9d89-be06-4203-9e02-02ea21d0cac7/aulas/099c15da-9cc5-4ca0-b669-c4324945c324","https://www.tecconcursos.com.br/s/Q6fwwr",[["Crimes contra a Pessoa","1SZazbqpPTgB3NB-3DGjwBkRxrREM7RuV"]]],["Direito Penal - Parte Especial","Crimes Contra a Vida","099c9d89-be06-4203-9e02-02ea21d0cac7/aulas/9d343609-7721-4e40-827e-f395b95fec22","https://www.tecconcursos.com.br/s/Q6fwwr",[]],["Direito Penal - Parte Especial","Crimes Contra a Honra","099c9d89-be06-4203-9e02-02ea21d0cac7/aulas/52ce18db-1827-4020-b7f1-d7d7d1e5c03c","https://www.tecconcursos.com.br/s/Q6fwwr",[]],["Direito Penal - Parte Especial","Crimes Contra a Liberdade Individual","099c9d89-be06-4203-9e02-02ea21d0cac7/aulas/9cc69120-ef2d-4801-8728-2b039a819df6","https://www.tecconcursos.com.br/s/Q6fwwr",[]],["Direito Penal - Parte Especial","Crimes Contra o Patrimonio","099c9d89-be06-4203-9e02-02ea21d0cac7/aulas/9e5cba82-a37a-4737-94ea-8b92c5811204","https://www.tecconcursos.com.br/s/Q6fx5W",[["Crimes contra o Patrimônio","1aUx_XGxdbcK2Va-AClGf36wAmAS7rCf-"]]],["Direito Penal - Parte Especial","Crimes contra a Administração Pública","099c9d89-be06-4203-9e02-02ea21d0cac7/aulas/fda80e80-99eb-47bf-8d0a-fc47dd359ae7","https://www.tecconcursos.com.br/s/Q6fwwr",[["Crimes contra a Administração Pública","1E4vfmjwVHiiwzKbvW_K0bSqFOS5jf_00"]]],["Direito Penal - Parte Especial","Crimes contra a Fé Pública","099c9d89-be06-4203-9e02-02ea21d0cac7/aulas/5a470876-1342-4403-ba57-739a701ff9cb","https://www.tecconcursos.com.br/s/Q6fwwr",[["Crimes contra a Fé Pública","12bIsnSixuhtCZu-dFPKwcrO3NkEM-yIr"]]],["Direito Penal - Parte Especial","Crimes contra a Dignidade Sexual","099c9d89-be06-4203-9e02-02ea21d0cac7/aulas/9c75b3e6-d352-429a-905f-5dcbb06ef19f","https://www.tecconcursos.com.br/s/Q6fwwr",[["Crimes contra a Dignidade Sexual","1WJlcE4ERkP0ANXdBwen75skMHoBF8Rzo"]]],["Direito Processual Penal","Aplicação da lei processual no tempo, no espaço e em relação às pessoas.","3699376a-a02d-4fe5-a29a-da545f069273/aulas/34f3f229-1081-46fb-9887-0068c6b5a15d","https://www.tecconcursos.com.br/s/Q6RYo4",[["Aplicação da Lei Processual Penal (apostila)","1w3OnCs841wQLpgods9U1xKiO6F-Uw4r_"],["Aplicação da Lei Processual Penal","1js-iEPNuZyNJjYf9-YfKNHMLtimiqUpd"]]],["Direito Processual Penal","Inquérito policial","3699376a-a02d-4fe5-a29a-da545f069273/aulas/d2bda113-47c8-4237-a9f6-91b8d6ecc713","https://www.tecconcursos.com.br/s/Q6hY0p",[["Inquérito Policial (apostila)","1ICW-TO1RWyWw7oym5G5iZSBidUYT7K5_"],["Inquérito Policial","1gJ8294IkS9kvUA8eTmhVNuqclSMrxgy2"]]],["Direito Processual Penal","Provas","3699376a-a02d-4fe5-a29a-da545f069273/aulas/917e6fd3-360b-458d-8100-1c3dd7cb663b",null,[["Provas","1bQXOnNdmmhGhgMROlXEAHtdU-dWWL4EM"]]],["Direito Processual Penal","Provas no Processo Penal","3699376a-a02d-4fe5-a29a-da545f069273/aulas/b4c35d95-add4-45a6-bf13-122b07ced576",null,[["Provas no Processo Penal (slides)","1yb6N-Oi7TKu3HQRteMMdeZSX9cs8Ouho"],["Provas no Processo Penal","15tPCSX6VROGK7kALcgt62mMNMoa9tHDN"]]],["Direito Processual Penal","Da Prisão, Das Medidas Cautelares E Da Liberdade Provisória","3699376a-a02d-4fe5-a29a-da545f069273/aulas/fb504edb-dfe7-478c-9d53-a5dbafd5cdd7","https://www.tecconcursos.com.br/s/Q6RZAK",[["Prisão, Cautelares e Liberdade Provisória","1E1Qu5pPjstf4m976yXm_P9w1bM9W4Q_W"]]],["Direito Processual Penal","Prisão Cautelar","3699376a-a02d-4fe5-a29a-da545f069273/aulas/879ad2bf-5e73-4f08-a3db-80f56724d09d",null,[]],["Direito Processual Penal","Medidas Cautelares","3699376a-a02d-4fe5-a29a-da545f069273/aulas/c12972ea-9759-4c5b-969c-608e8272f3ba",null,[]],["Direito Processual Penal","Interceptaçao telefonica","3699376a-a02d-4fe5-a29a-da545f069273/aulas/66e5291a-7ca1-4f8e-8cba-0692c2889820",null,[["Lei 9.296-1996 - Interceptação Telefônica","1taC1IthTHoL2_VdeEqpE-BJCH1rs9dWj"]]],["Direito Processual Penal","Lei nº 9.296 - Interceptação Telefônica","3699376a-a02d-4fe5-a29a-da545f069273/aulas/5ae35175-f131-4329-a9bb-57631c96d58c",null,[]],["Direito Processual Penal","Interceptção Telefônica","3699376a-a02d-4fe5-a29a-da545f069273/aulas/49bd3979-3d72-4c2d-a5b8-60282b4160d4",null,[]],["Direito Processual Penal","Meios de obtençao de provas","3699376a-a02d-4fe5-a29a-da545f069273/aulas/53debdf6-e92c-4463-b416-ef0f8fca590e",null,[["Lei 12.850-2013 - Meios de Obtenção da Prova","1t96x4y2sOPXwefdmg78LBPFz6o0dgheU"]]],["Direito Processual Penal","Marco civil da internet","3699376a-a02d-4fe5-a29a-da545f069273/aulas/f390d408-6cbf-4eb7-ab26-026e3457eecc",null,[["Lei 12.965-2014 - Marco Civil da Internet","1eDcR-N23gJCnP8THVlF0UjksjqtcZn3F"]]],["Legislação Extravagante","Estatuto do Desarmamento (Lei nº 10.826/2003)","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/3a2236ed-a9e5-40eb-9625-6a295ee3dcc3","https://www.tecconcursos.com.br/s/Q6g5D6",[["Estatuto do Desarmamento (Lei 10.826-2003)","1itupiTXDZm7_xD9Cb0LeEJc2usberbK7"]]],["Legislação Extravagante","Estatuto do Desarmamento","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/a62c4477-f2a2-4469-8643-4c489fcc3cd1",null,[["Estatuto do Desarmamento","13YjL2GnmSRqUHvPYGfrxqfU4z0cMojzL"]]],["Legislação Extravagante","LEI Nº 11.343/2006 (LEI DE DROGAS)","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/4fafee51-8199-4c13-b034-9cfbf486e5f7","https://www.tecconcursos.com.br/s/Q6g5Nt",[["Lei de Drogas (Lei 11.343-2006)","1fg0PdeMiMg-68oXDlrox6hd_SkPJCTk0"]]],["Legislação Extravagante","Lei n° 12.850_2013 - Organização Criminosa","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/5d8b48d8-1512-4c95-a1e7-35372c1452ac","https://www.tecconcursos.com.br/s/Q6RZjx",[["Organização Criminosa (Lei 12.850-2013)","1zfn_GtLjhIq1WmTA7z0-2v7yiTMrYz1R"]]],["Legislação Extravagante","Lei nº 12.850/2013 — meios de obtenção da prova.","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/177049a6-c65a-469d-91ab-696f83f9c3aa","https://www.tecconcursos.com.br/s/Q6RZjx",[["Organização Criminosa (caderno)","1zhxw2_eRv_FcZro5AFBnWjoo_p___Byw"]]],["Legislação Extravagante","Lei nº 13.869/2019 (Lei de Abuso de Autoridade)","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/e5200b12-3af9-4419-a7d0-8cbb2cf18d7e","https://www.tecconcursos.com.br/s/Q6RZmy",[["Abuso de Autoridade (Lei 13.869-2019)","102MircgOoZgObg3qUPf1PKf52Jn2yPCd"]]],["Legislação Extravagante","Lei nº 13.869/2019 (Lei de Abuso de Autoridade) - Part I","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/36dd3321-a889-41d0-88d1-0eea0ced9ed9","https://www.tecconcursos.com.br/s/Q6RZmy",[["Abuso de Autoridade","1fTD1dO2OZ3J0SBpZ8UG8zUBFdZuwhvpx"]]],["Legislação Extravagante","Lei nº 13.869/2019 (Lei de Abuso de Autoridade) - Part II","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/bd86348f-dac1-4793-a6dd-4dc177978595","https://www.tecconcursos.com.br/s/Q6RZmy",[]],["Legislação Extravagante","Lei nº 9.455/1997 (Lei de Tortura)","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/969d7e28-143b-441b-a653-a8f076bf0e6e","https://www.tecconcursos.com.br/s/Q6g5Yh",[]],["Legislação Extravagante","Lei de Repressão à Tortura","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/66cdd78c-51ee-4164-9b04-83ba9721cdae",null,[]],["Legislação Extravagante","Crimes Hediondos (Lei 8.072_90)","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/12fd273e-9f85-497b-b421-c00c68812268","https://www.tecconcursos.com.br/s/Q6RZrg",[["Crimes Hediondos (Lei 8.072-1990)","1dBSms5a3MtTvgmHgHEiyegTrSqR1mJT_"]]],["Legislação Extravagante","Crimes Hediondos","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/12fc7ed8-ff3e-4ef0-96f8-c7eee0cb93ff",null,[]],["Legislação Extravagante","LEI DO ESTATUTO DA CRIANÇA E DO ADOLESCENTE (LEI 8.069/90)","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/2405482c-9c7a-47f0-8d6b-9b2027efba07","https://www.tecconcursos.com.br/s/Q6flKj",[["ECA - Estatuto da Criança e do Adolescente","1TVDwBEpqK8xhrxz36uUBe9fnED9bVNRs"]]],["Legislação Extravagante","Lei nº 11.340/2006 - LEI MARIA DA PENHA","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/905cc549-570a-4823-9237-2c81ad58ecec","https://www.tecconcursos.com.br/s/Q6g5Nt",[]],["Legislação Extravagante","CRIMES RESULTANTES DE PRECONCEITO DE RAÇA OU DE COR (Lei nº 7.716/1989)","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/de3cc11e-e076-40d3-a33f-dabed65b5a68","https://www.tecconcursos.com.br/s/Q6RZrg",[["Lei 7.716-1989 - Crimes de Preconceito de Raça ou Cor","1P11gP-zTQFHwGN6TUGu3lJfk8afldQaO"]]],["Legislação Extravagante","Lei n° 9.613/1998 Crimes de lavagem de dinheiro","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/a1dff029-12d5-4935-ab2c-ea5a745878b8","https://www.tecconcursos.com.br/s/Q6Qynh",[["Lavagem de Dinheiro (Lei 9.613-1998)","11xrrwRPVJylWHyHMKLZ_ZsLT_ZbLij18"]]],["Legislação Extravagante","Lei n. 9.605/1998 — Crimes Ambientais (LCA)","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/426e873e-0a3f-4c74-9c81-f59834cf1cf5","https://www.tecconcursos.com.br/s/Q6Qynh",[]],["Legislação Extravagante","ESTATUTO DO IDOSO — CRIMES (ARTS. 92 A 109) Lei nº 10.741/","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/0a9cc458-b974-402f-9eb3-b0d395925a3a","https://www.tecconcursos.com.br/s/Q6g5D6",[["Estatuto do Idoso - Crimes","1TRBIKzDdFv3DAFNIsiQO8oYtbn2S9PwX"]]],["Legislação Extravagante","LEI Nº 8.137/1990 — CRIMES CONTRA A ORDEM TRIBUTÁRIA","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/e39aa644-c667-4de4-a152-4da221829c1d","https://www.tecconcursos.com.br/s/Q6fwwr",[]],["Legislação Extravagante","LEI Nº 12.737/2012 — DELITOS INFORMÁTICO","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/4aa05ea0-925d-4d78-9246-fc3a3a759bf6",null,[["Lei 12.737-2012 - Delitos Informáticos","1lQVCwH8uDGGGNWTP-prftjC-AycqB-Ss"]]],["Legislação Extravagante","LEI Nº 9.296/1996 — INTERCEPTAÇÃO TELEFÔNICA","db05903c-164e-44dd-bca1-3a70b30b9208/aulas/3affa9f9-ccc8-4473-8fb0-39a24fa417f8",null,[]],["Direitos Humanos","Noções Gerais","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/a443f5ef-0e40-4b35-95de-3be347b3fce4",null,[["Noções Gerais de Direitos Humanos","1L-9s2Rwn48YHFJt0JjY5Ys2q6Lf1UiLO"]]],["Direitos Humanos","Noções Gerais de Direitos Humanos","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/26850942-fe17-494d-b79e-10a35b75ad5e","https://www.tecconcursos.com.br/s/Q6RqEf",[]],["Direitos Humanos","Declaração Universal dos Direitos Humanos","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/48b87ed2-6dfd-4ea4-93c7-1513e2607c3d",null,[["DUDH - Declaração Universal dos Direitos Humanos","1RenmyZ7FuTojqG9XtDzCFJslp8OO0Fgt"]]],["Direitos Humanos","Declaração Universal de Direitos Humanos","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/dc5c9433-7c5f-40b6-a837-61e5c9fa1e1c","https://www.tecconcursos.com.br/s/Q6RqEf",[]],["Direitos Humanos","Direitos Humanos na CF","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/b4223898-9fc2-4798-8e98-270f2b400247",null,[["Direitos Humanos na Constituição de 1988","12VnA-3Adyoaf_wFhQZGI9yL9Ghqxbz-1"]]],["Direitos Humanos","Direitos Humanos na Constituição Federal","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/08b4946f-4897-4bc6-a2e9-38d5caa0985d",null,[]],["Direitos Humanos","Pacto de San José da Costa Rica e Decreto nº 678/","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/2958aefd-b2b0-4d86-bbb5-7850585d0f36",null,[["Pacto de San José da Costa Rica","1Ovubyji8jeqkdDjuwQGZtD4UUIcOqp5N"]]],["Direitos Humanos","Convenção Americana Sobre Direitos Humanos","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/60b37d4b-3fcd-47b8-b11e-daf542236e35",null,[]],["Direitos Humanos","Convenção Americana Sobre Direitos Humanos - 4 ( Sistema Interamericano de Direitos Humanos (SIDH))","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/ee20b659-fe98-4861-b57c-8e434513c678","https://www.tecconcursos.com.br/s/Q6RqEf",[]],["Direitos Humanos","Convenção Contra a Tortura","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/a50c6cda-8a24-4f6c-b579-846111127394","https://www.tecconcursos.com.br/s/Q6fwwr",[]],["Direitos Humanos","Código de Conduta para Funcionários Responsáveis pela Aplicação da Lei","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/a4572726-03b3-4ffe-92c7-ee852a65225b","https://www.tecconcursos.com.br/s/Q6flKj",[]],["Direitos Humanos","Uso da força pelos agentes responsáveis pela aplicação da lei","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/18eb2563-fd7e-4df4-99ca-7c5bf9174f76","https://www.tecconcursos.com.br/s/Q6flKj",[]],["Direitos Humanos","Direitos Humanos - Revisão (Nayara)","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/11197fb0-410d-4675-b903-660a026c062c",null,[]],["Direitos Humanos","Declaração Universal dos Direitos Humanos - Revisão (Nayara)","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/6ea02b4e-363d-4128-81c5-251417ac68c1",null,[]],["Direitos Humanos","Convenção Americana sobre Direitos Humanos Revisão (Nayara)","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/f6b0120a-7dcc-413a-bef1-5a376ab66e2e",null,[]],["Direitos Humanos","PROTEÇÃO DE GRUPOS VULNERÁVEIS","d0aaea95-a6be-4d4f-ba69-a41549bc7863/aulas/08c9b37a-302c-4050-ba9a-7da3c617b8d7",null,[]],["Legislação Institucional","Lei no 066/1993 – Estatuto dos Servidores Públicos Civis do Estado do Amapá.","f49b2f51-6865-446f-9bab-39f9563824a9/aulas/722509eb-fdff-4aef-bd12-3e80dccddfc3","https://www.tecconcursos.com.br/s/Q6cwwo",[["Lei 066-1993 completa","11AjyEXrWO49JTCQ54m5M8Hkhj5nFUg4l"],["Lei 066-1993 - Regime Jurídico dos Servidores (apostila)","1uUXHQlLacA4mm_vaW72ohCN9uVRroAHJ"],["Lei 066-1993 - Regime Jurídico (Prof. Paulo Antunes)","1WYtA4dqXf8eErB4i4JHpPsoke8YkOPeA"]]],["Legislação Institucional","Lei Orgânica da Polícia Civil do Estado do Amapá","f49b2f51-6865-446f-9bab-39f9563824a9/aulas/99857325-af39-48a3-8b15-d62f23ee7163","https://www.tecconcursos.com.br/s/Q6gsJa",[["Lei 883-2005 (Lei Orgânica PC-AP)","1N8KpH4Hez2Y2CZpqtwdRKi4jOc9VHGXX"],["Lei 883-2005 completa - Lei Orgânica da PC-AP","1ZdOr-HvuVLY2Y7eRy9DLWr0K7UXJe3M0"]]],["Legislação Institucional","Lei Orgânica da Polícia Civil","f49b2f51-6865-446f-9bab-39f9563824a9/aulas/c68c2ff8-2c33-4f68-b6fc-d60712ba33ca","https://www.tecconcursos.com.br/s/Q6flKj",[["Lei Orgânica da PC-AP (Lei 883-2005) - Parte 1","1ts-mJdvzYaJTF-qOw8W8GPIE1-vM6_XA"],["Lei Orgânica da PC-AP (Lei 883-2005) - Parte 2","1QDQgaYWPyrycs3peTYfIEPCKlvJAv_5d"]]],["Legislação Institucional","Lei Orgânica","f49b2f51-6865-446f-9bab-39f9563824a9/aulas/949e1834-36c2-481a-9c9e-4af3a88742ac",null,[["Lei Orgânica da PC-AP (Lei 883-2005) - Parte 3","16P6Rf-BZJNoHXmVaeCKKi_IPcIU_wUfr"],["Lei Orgânica da PC-AP (Lei 883-2005) - Parte 4","1uANtvqaeTCd183YkLFdgrSXY19zv0qew"]]],["Legislação Institucional","LEI Nº 14.735/2023 — LEI ORGÂNICA NACIONAL DAS POLÍCIAS CIVIS","f49b2f51-6865-446f-9bab-39f9563824a9/aulas/b19faa56-7d1f-4dd6-a747-c047c49cf9d4",null,[["Lei 14.735-2023 - Lei Orgânica Nacional das Polícias Civis","1SX0yBZp2Ewtu9opL1bnA5y1ItNPoC-Jm"]]],["Legislação Institucional","Lei Orgânica Nacional dos Policiais Civis - (1)","f49b2f51-6865-446f-9bab-39f9563824a9/aulas/85d2c126-1885-45e0-8e16-9c9e4defb69f",null,[]],["Legislação Institucional","Lei Orgânica Nacional dos Policiais Civis","f49b2f51-6865-446f-9bab-39f9563824a9/aulas/026a20f6-b9d4-4fd3-9ad3-5fffda31c48f",null,[]],["Legislação Institucional","QUESTÕES - Lei Orgânica Nacional das Polícias Civis","f49b2f51-6865-446f-9bab-39f9563824a9/aulas/d2c1c155-fda6-442d-98c3-9f151962ef93",null,[["Lei Orgânica Nacional da PC - Caderno de Questões TEC","1-VMd2k_Roul7kdmVawTfBdAwNeLJvWBh"]]],["História e Geografia do Amapá","Geografia do Amapa","25690485-58dd-44e1-aab7-46646238f492/aulas/a5426f33-c0d5-41ab-8dd7-696fe0e1c579","https://www.tecconcursos.com.br/s/Q6cwz9",[["Geografia do Amapá","1oTKnn1y3XRbRuTMNTiMgvhebJi8BAa_x"]]],["História e Geografia do Amapá","Geografia - Localização e Geologia","25690485-58dd-44e1-aab7-46646238f492/aulas/1c539da9-2415-4dec-98e9-ac14882dcac5",null,[["Localização, Geologia e Relevo","10Rch87dGGXP2UoRe3ZAjPCnZ3Cwe_Sxz"]]],["História e Geografia do Amapá","Geografia - Relevo e Clima","25690485-58dd-44e1-aab7-46646238f492/aulas/6ce21dc8-6b41-4fb9-9b8f-af906580e8c9",null,[["Relevo e Clima","1XSXotc-ZS9mF5JvgnkkYmcttoGBi9e-q"]]],["História e Geografia do Amapá","Geografia - Vegetação e Hidrografia","25690485-58dd-44e1-aab7-46646238f492/aulas/c24ba1f9-1d8a-464d-bea7-91a3278912f1",null,[["Vegetação e Hidrografia","1_vATmF_FqdKUtKnuwi7likng3-ra6cz7"]]],["História e Geografia do Amapá","Geografia - Unidade de Conservação da Natureza","25690485-58dd-44e1-aab7-46646238f492/aulas/e7778165-da15-42b1-9740-59beab4a32d2",null,[["Unidades de Conservação","1fG5mxbSh-EpPFJSQZZjO1Hgyqf5IIh0t"]]],["História e Geografia do Amapá","Povos Indígenas e Migração","25690485-58dd-44e1-aab7-46646238f492/aulas/6de122e6-bb4a-46a8-aeb4-8473700b6c98",null,[]],["História e Geografia do Amapá","Dados Demográficos do Amapá","25690485-58dd-44e1-aab7-46646238f492/aulas/d3e01281-43b9-4e25-aa18-81983572392c","https://www.tecconcursos.com.br/s/Q6cwwo",[["Dados Demográficos","1XHs1Q1sy4ujZFVgW6UA4iWk-ZWpfO1lQ"]]],["História e Geografia do Amapá","Urbanização Amapaense","25690485-58dd-44e1-aab7-46646238f492/aulas/65db3857-03c7-4ddc-a18d-bac7217e90fe",null,[["Urbanização Amapaense","1yv74WHyqsFPYrnOwwdoIT3tPr6z4VIKy"]]],["História e Geografia do Amapá","Economia Amapaense","25690485-58dd-44e1-aab7-46646238f492/aulas/b23a241f-a8d0-4de1-ac7b-fb2f4a3f00e2",null,[]],["História e Geografia do Amapá","Historia do Amapá","25690485-58dd-44e1-aab7-46646238f492/aulas/fb764df6-5772-4d32-a6a9-d6ef6ae4611e","https://www.tecconcursos.com.br/s/Q6cwwo",[["História do Amapá","1puXVSjOOj67pMnGS2Q_f4A_u_zBinfl5"]]],["História e Geografia do Amapá","Manifestações Populares e Sincretismo Cultural","25690485-58dd-44e1-aab7-46646238f492/aulas/ea657269-ec84-4ebb-bd12-71fc3c93a64b",null,[["Manifestações Populares e Sincretismo Cultural","10cv5NKFb8t4PVrrpUa50EIJQ4s9aJVyV"]]],["História e Geografia do Amapá","Criação do Território Federal do Amapá","25690485-58dd-44e1-aab7-46646238f492/aulas/065188bd-af5e-4451-815b-d4534b82b40c","https://www.tecconcursos.com.br/s/Q6cwwo",[["Criação do Território Federal do Amapá","1r-ljBhFt7VA86pUA3Vpwn4ShvEiG0KM0"]]],["História e Geografia do Amapá","Constituição de 88 e Estado do Amapá","25690485-58dd-44e1-aab7-46646238f492/aulas/83893d96-fd8e-401b-9f7b-5a544151d0b6","https://www.tecconcursos.com.br/s/Q6cwwo",[["Constituição de 1988 e o Estado do Amapá","1LymAApDihTWaZ9qNmE3SlpHC88zFdC1s"]]],["História e Geografia do Amapá","Colonização da Região do Amapá","25690485-58dd-44e1-aab7-46646238f492/aulas/df017c8a-ad5b-45f7-bca4-e567469b5bac","https://www.tecconcursos.com.br/s/Q6cwwo",[["Colonização do Amapá - Introdução e Conquista","1f_0ngvhxsd58pR_OyKsal9RctNRc_9Zt"],["Colonização do Amapá - Vilas Portuguesas e Fortaleza de São José","1VNKBFxUnIzDCDXUlZYRQmT2elJ5tFEZ2"]]],["História e Geografia do Amapá","Disputas Territoriais e Conflitos Estrangeiros no Amapá","25690485-58dd-44e1-aab7-46646238f492/aulas/a80643e3-20a8-4346-a857-6383f7bacda1",null,[["Disputas Territoriais - Espanha, Portugal, Inglaterra e Holanda","1HTOWHR5ZvuL7Ny7TzfO23FK_9uj8PqKw"],["Disputas Territoriais - Questão Fronteiriça com a França","1FDT7_d-76wlK9FLVF2r08RVSGRIQ6k_W"]]],["História e Geografia do Amapá","Principais Atividades Econômicas no Amapá","25690485-58dd-44e1-aab7-46646238f492/aulas/e4258a9e-7eef-4ac8-9a18-97914800a50a",null,[["Atividades Econômicas do Amapá - Século XIX","1OJaoD_UJ-giqaLprCzHCiXe1PMDnBi9q"],["Atividades Econômicas do Amapá - Século XX","1LPamv3Low4CGhfZQeoBrqqyyqYAgTFkm"]]],["História e Geografia do Amapá","Resumo História Bizurada","25690485-58dd-44e1-aab7-46646238f492/aulas/b84f16ec-d0f8-48d7-8b3c-23199ec2574d",null,[["História do Amapá (resumo)","12tGwJ9NpZuZlI3Qbc09rsm8NeoUV-8ao"]]],["Redação","Aula Zero – Redação na prática","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/054e92b9-34c9-41dc-9e1f-db4641359a45",null,[["Aula Zero - Redação na Prática","1DnsbbfPojnZYc9DqQWZAFGGJqemaWfR_"]]],["Redação","Introdução ao Estudo de Redação","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/82c4ebcc-ad0f-44c8-9652-764ffdb849ef",null,[["Aula Zero","1jiqLhCRbrY57G77_Z4yICuqwUyTo6hAe"]]],["Redação","Aula Introdutória: Fundamentos da Redação para Concursos","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/c4b0041a-9d83-46ab-a470-856709d76fca",null,[["Fundamentos da Redação para Concursos","1fokT2DhdZoULxHguolFJMTu5sVT8vcGL"]]],["Redação","Introdução ao Processo de Escrita","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/58a30268-15c7-4b26-b540-5f5d2e756be1",null,[]],["Redação","COMO MONTAR UM BOM PROJETO DE TEXTO","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/f8625d8c-2742-4ef8-9d17-6ad87e4e0ea4",null,[["Como Montar o Projeto de Texto","1w2fBQQRUunEEyIvXygZGn1vTvbGqOkDJ"]]],["Redação","Projeto de Texto","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/080b53a9-5142-4846-92c8-f70a1a86db2d",null,[]],["Redação","Progressão Textual","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/75aa2c10-dd1b-4778-b19a-196f654deb37",null,[["Progressão Textual - Parte 1","1pMMFFJYG0d98BWcIFkkHZAypDxqUdyo2"],["Progressão Textual - Parte 2","1Crit6z2S27nTxJJU-5vkR28pyyBFuoVw"],["Progressão Textual - Parte 3","1JFkcDTLeUJJ_TTAJWwFoB6v3Rsu-7Apb"]]],["Redação","Introdução do Texto","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/9b248e97-c535-48db-938e-0a5dd3de1a37",null,[["Introdução do Texto","1TXAWSRrkS7FLx6J0EMrMzPMRpU5bgzaW"]]],["Redação","Desenvolvimento na Redação","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/3aa37bee-91ec-4aa8-9626-5ef4e72404b2",null,[]],["Redação","Conclusão na Redação","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/50d93811-4b8e-478d-b392-c9417ca37187",null,[]],["Redação","Banca Cesgranrio","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/58de5f98-a739-4155-ad2e-20ebf3db2084",null,[["Banca Cesgranrio - Parte 1","1spRVjWIufnDkey6FdnaWSxD5rLfsgYcM"],["Banca Cesgranrio - Parte 2","1_SDgI1JlvmLplxx8KN313Uk1hMmucyK-"],["Banca Cesgranrio - Parte 3","1Ys1bygPUjLxY_OG6wpBbOfhzjSKMIski"]]],["Redação","Revisão: estrutura modelo redação","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/34c32e4f-c50a-41bb-9e7d-98196b6acbac",null,[]],["Redação","PCAP - 11 TEMAS PÓS EDITAL","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/8470697d-0932-46be-b71f-8b214a3e94a2",null,[["Propostas Inéditas Pós-Edital","1QKq4cs_nKUVvfMmN6iykqmMa_jfIA3wF"]]],["Redação","Proposta de Redação - 10 TEMAS INÉDITOS","595eb5df-2fae-42a7-9f82-b3bb04d211cb/aulas/49400f5b-ec16-47fc-bf71-94b442c14ff1",null,[["Propostas Inéditas IDCAP","1DAqaxpEZqqur38d9P_j04OfvVpcqu7UX"]]],["Revisaço PC-AP (revisão final)","DIA 01 - Constitucional (Pietry)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/0dafc072-0e77-4630-b53b-7a59341be0d8",null,[["Jurisprudência de Direito Constitucional","1y0-dl4PkpQP9c90AG10U9Qs4_5JNaELf"],["Direito Constitucional - Encontro com o Mentor - parte 1","1zvWQiTlXayHWkenICTMbd93eBsLp88AP"],["Direito Constitucional - Encontro com o Mentor - parte 2","1wNFZ2Y5CaynP_ytIH_xGremqNqyu8YX4"]]],["Revisaço PC-AP (revisão final)","DIA 2 - Contabilidade I (Petrik)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/98048424-f55d-4617-8305-35b171f2684b",null,[["Guia de Contas - Contabilidade","15YfsMp_uxQxOn4VB_qV89sXZCkarVjrL"],["Super Revisão de Contabilidade","1e1bizr_ivh9YqFypq3vAI5QwPVfx-qhK"]]],["Revisaço PC-AP (revisão final)","DIA 3 - Língua Portuguesa (Prof° Ana)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/228a8d6e-bbd8-42d6-8996-8b64ca7a5e36",null,[["Revisão de Português - Cesgranrio (Prof. Ana)","1p8Ugen0YQVH2jOuyqd6NFbL4tqr6AktW"]]],["Revisaço PC-AP (revisão final)","Dia 03: Legislação Institucional","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/62fa4218-6d88-4289-893c-e261c15485e4",null,[["Lei 066-1993 - Regime Jurídico dos Servidores do Amapá (revisão final)","1_8XDkP99SAYIZQg609AAU2ff7pXrsolw"],["Lei 14.735-2023 - Lei Orgânica Nacional das Polícias Civis (revisão final)","1T-WmeNiJehFDycvFpp1tLIAptfNmRPlR"],["Lei 883-2005 - Lei Orgânica da PC-AP (revisão final)","15fG40zIOzGQzbEdMWCgSwDQ-ehEemEAr"]]],["Revisaço PC-AP (revisão final)","Dia 04: Direitos Humanos","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/0eea8463-d108-4717-bd15-021986300eac",null,[["Revisão Geral (Prof. Nayara Cavalcante)","1u71MowhbtCHCPoXcmd73Y-wmQM_NSMVl"]]],["Revisaço PC-AP (revisão final)","HISTÓRIA DO AMAPÁ","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/eed51372-043f-40f6-a5ce-a67177cde761","https://www.tecconcursos.com.br/s/Q6cwwo",[["História do Amapá - Revisão","1TzuzFUZP5BL9NrC308oPjfuv2iGRITcO"]]],["Revisaço PC-AP (revisão final)","DIA 06: DIREITO PENAL ESPECIAL","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/d8550c70-2c96-4c1b-a0bc-348ea15a5b27","https://www.tecconcursos.com.br/s/Q6jRDA",[["Direito Penal - Revisão de Véspera","1D10JFwbUetNrFQCP1UhDXEhp_NnCdVta"]]],["Revisaço PC-AP (revisão final)","DIA 07 - CONTABILIDADE","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/e8ff41cd-d441-47e4-919d-8cbe4cbea7aa",null,[["Análise e Inteligência Financeira - Itens 11 a 19","1LYlSozP4b0sKEYlhkGM6P6l_84b_oGnm"]]],["Revisaço PC-AP (revisão final)","DIA 08 - INFORMÁTICA (RAFAEL)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/9f97ff7d-28ba-4ac5-856a-4eec6e4191e2",null,[["Informática - Revisão (Prof. Rafael Araújo)","1xIdj3Uao6uyJB6senNl--hC758O7xMOC"]]],["Revisaço PC-AP (revisão final)","Dia 9 - Contabilidade part I (Larissa Guimarães)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/59f5f958-eb9e-4c20-a5c3-63a519817a7e",null,[["Contabilidade - Reta Final","1SDeNAtcO2yuDeCNkwq8OmvSBLy9nXaiA"]]],["Revisaço PC-AP (revisão final)","DIA 10: DIREITO ADMINISTRATIVO (PIETRY)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/a3ce7475-3552-4938-9686-14ab712beca5",null,[["Direito Administrativo - Encontro com o Mentor","18zRmbeq2KV_bZZNk79q7HJajhGOv8BgB"]]],["Revisaço PC-AP (revisão final)","Dia 11 Contabilidade-DRE (Petrik)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/b0a2fbcd-e68d-406f-90c9-b9f697cc886b",null,[["DRE e DFC","1NC0rPzuH7doiysjdqlDvUmE6PI0Q8Lzf"]]],["Revisaço PC-AP (revisão final)","DIA 12 - DIREITO PROCESSUAL PENAL (SANDRO)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/ce90eb0a-1df4-40b5-be50-ce9e31013017","https://www.tecconcursos.com.br/s/Q6jRDA",[["Processo Penal - Revisão Final","1snAo6Bs8GiKoMzKyDBA7dYQLVkel7ML0"]]],["Revisaço PC-AP (revisão final)","DIA 13: RLM (PIETRY)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/13ffaca6-8740-408a-bd02-439771d6d7a0",null,[["Raciocínio Lógico - Encontro com o Mentor","1Ixe1N6spIrEPlMio-uh1Es3hdSxVkPoQ"]]],["Revisaço PC-AP (revisão final)","DIA 14: LEIS (CANÁRIO)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/e69cd2b4-6f2f-4efd-bdd2-6148b2029383",null,[["Caderno de Revisão de Leis","1EaW_X4F8t6rWBNv-9uO-BqzAZMfJQwrH"],["Lei 8.137-1990 - Crimes contra a Ordem Tributária","1Tucd-9WNkF8oHmx1U69CqUgh4naZem6i"],["Lei 8.072-1990 - Crimes Hediondos","1xpqvq5WSpNDDfcZo-UE2YXdxVkMX2RkF"],["Lei 12.850-2013 - Organização Criminosa","1JNgjR3Q_i35JeDcOXAUDm09WyNwIGC4r"],["Lei 9.455-1997 - Tortura","1MJIVn57n4vNeWcoKW_eE5j_0YOke6zvT"],["Lei 11.340-2006 - Maria da Penha","1-jp_xBPBx1GFm_dx8sQ6o21nneJqOYoR"]]],["Revisaço PC-AP (revisão final)","Dia 15 - Contabilidade Part 2 (Larissa Guimaraes)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/aefdfce4-a2d3-4bcc-bc8a-ff1b977c2488",null,[]],["Revisaço PC-AP (revisão final)","Dia 16: ESTATÍSTICA (SHAYNE)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/30a7a92e-6833-4293-94bc-dd645b50fde0",null,[["Estatística - Simulado Preditivo","1f65AsmYspJI6mLYrAAJM2j30-FkhbXpo"]]],["Revisaço PC-AP (revisão final)","DIA 17: DIREITO PROCESSUAL PENAL (SANDRO) - Parte","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/9543d11f-e438-470d-9009-eb3f2ac2f834","https://www.tecconcursos.com.br/s/Q6jRDA",[["Prisão e Medidas Cautelares","199IXAp-PbfXNsaFhN8v58ftdgYDGGndr"]]],["Revisaço PC-AP (revisão final)","GEOGRAFIA DO AMAPÁ","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/fd8507f4-3672-46b4-aa61-de632ab6d779","https://www.tecconcursos.com.br/s/Q6cwz9",[["Geografia do Amapá - Revisão Final","1a91sr_hgEz-DJYcRAjPdyChzR93LgEuS"]]],["Revisaço PC-AP (revisão final)","DIA 18: INFORMÁTICA (RAFAEL ARAÚJO)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/d2016fd5-981a-4f42-b66d-952b6c852d84",null,[["Informática - Revisão","19aONPy66U4tr6XnEZs1I6GgVDCAMqC8h"]]],["Revisaço PC-AP (revisão final)","DIA 18: Língua Portuguesa (Jamilk)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/1dd6a8f1-8d44-4fe3-88d4-3e9ffd286185",null,[["Língua Portuguesa - Revisão","1LgiofBJxkKqeeujdTG6mvaruX4Zk_esI"]]],["Revisaço PC-AP (revisão final)","Dia 19 - Redação (Prof. Heitor)","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/35f8a909-1a8a-4281-9d23-ba3118b4a68f",null,[]],["Revisaço PC-AP (revisão final)","Revisão de Vespera PC-AP","e696b7ec-5330-417c-8c32-eb6057e15454/aulas/7d473f40-f77c-45fc-a4ed-54afab7146e6",null,[["Direito Constitucional - Apostila de Revisão de Véspera","1m_f70Lbn12gSlQS3HuPjol_mZhjM6Ok8"],["Slides da Revisão de Véspera - parte 1","1mdRWqP83ySMlcLwL36c0anKaW2iNoVF6"],["Slides da Revisão de Véspera - parte 2","14O0vhuQ3dFZOLDNZ7LoYnf8L1p3c9u1Q"]]],["Revisão de Véspera","DIA 01 - RLM + informática","91f7b574-efb5-43b6-a270-52b70888cde9/aulas/0869124a-cf5c-4f69-ab06-e8eecc176ecd",null,[["Raciocínio Lógico - Revisão por Questões","1z79IqoX4l1t7NxMFgCyjARulI30ESxt3"],["Windows 11, Word e Excel - Questões - parte 1","1yuCROnjr9QUg4WaIDS0I4GlyhuBOuF0W"],["Windows 11, Word e Excel - Questões - parte 2","1exvV4x69BeGGVGXAqvBOcC9wfhF6M575"],["Windows 11, Word e Excel - Questões - parte 3","1dtx3e0MN-mHyeBTRaWQCxeWiQu5HFxkP"]]],["Revisão de Véspera","DIA 02 - LÍNGUA PORTUGUESA + AFO","91f7b574-efb5-43b6-a270-52b70888cde9/aulas/2824698b-708f-4d77-8e55-e1cd409185a2",null,[["AFO - Revisão por Questões","1TG1-VfCA-VY2TMUSwFKgdnjjqryoknKu"],["Língua Portuguesa - Revisão (Prof. Ana)","1PT-wr5ULNxklt0mK1YzBCcaTejdgMC3E"]]],["Revisão de Véspera","EXTRA - DIA 03 - DIREITO CONSTITUCIONAL","91f7b574-efb5-43b6-a270-52b70888cde9/aulas/3c404616-8077-4974-9875-218a7687c849",null,[["Direito Constitucional - Revisão por Questões","142PXF_co8ZKapyEAlhWRbfkI9FRsGj-i"]]],["Revisão de Véspera","DIA 03 - CONSTITUCIONAL + ADMINISTRATIVO","91f7b574-efb5-43b6-a270-52b70888cde9/aulas/8289241c-3520-469c-abf5-d6c8f6afa257",null,[["Direito Constitucional - Revisão de Véspera (Gestão Governamental)","1HVDjgA51LpYEIAW3KhnvEDYezPJwaidv"]]],["Revisão de Véspera","DIA 05: ADMINISTRAÇÃO","91f7b574-efb5-43b6-a270-52b70888cde9/aulas/aa3a5d69-8461-4e02-aa50-3bbf5d978a6b",null,[["Administração Pública - 50 Questões IDCAP","1aCNZeWSicsWi3c3s3rGYBEzxVtaJI73-"]]],["Lives de Revisão","CESGRANRIO na PC/AP: COMO A BANCA COBRA REDAÇÃO - 22/07/","0aa840b9-cfc2-4c2d-9d15-00254060fef9/aulas/3fcd1c8d-861c-4117-9e49-ef17fbd4a8fa",null,[]],["Lives de Revisão","REPERTÓRIO PARA A CESGRANRIO - REDAÇÃO PC/AP - 24/09/","0aa840b9-cfc2-4c2d-9d15-00254060fef9/aulas/3052f667-08ea-478a-8b33-c69a144d4092",null,[]],["Lives de Revisão","Aulão de RLM e Contabilidade - 29/09/","0aa840b9-cfc2-4c2d-9d15-00254060fef9/aulas/408f4a33-5d17-4696-baaf-e2cf3e86cd54",null,[]],["Lives de Revisão","Resolução de Simulados - RLM SESA E PC/AP - Pós Edital","0aa840b9-cfc2-4c2d-9d15-00254060fef9/aulas/bcdfc31d-6961-42e6-84f9-5589d020f69d",null,[]],["Lives de Revisão","09/10/2026 - Revisão Estatística","0aa840b9-cfc2-4c2d-9d15-00254060fef9/aulas/bbb81419-2270-4387-8e7c-f73914c32a0c",null,[["Estatística - Revisão Geral","19kY1UfD_XrAWh4WKp3r7LI_eislW4msq"]]],["Lives de Revisão","Resolução 2° Simulado Pós Edital PC/AP - RLM","0aa840b9-cfc2-4c2d-9d15-00254060fef9/aulas/35623792-7b91-435a-8164-feda5dffdf35",null,[]],["Lives de Revisão","Resolução 2° Simulado Pós Edital PC/AP - Estatística","0aa840b9-cfc2-4c2d-9d15-00254060fef9/aulas/75709ae5-1644-4a8e-bb09-7db31dab1f72",null,[]],["Lives de Revisão","Resolução 2° Simulado Pós Edital PC/AP - Noções de Contabilidade e Análise Financeira","0aa840b9-cfc2-4c2d-9d15-00254060fef9/aulas/20434955-fa77-4bde-a103-8a11b26c1fda",null,[]],["Lives de Revisão","Resolução 1° Simulado Pós Edital PC/AP - Estatística","0aa840b9-cfc2-4c2d-9d15-00254060fef9/aulas/0ef4342c-9316-4b18-b899-625b73033a6a",null,[]],["Mentoria","Encontros com o Mentor","541be435-eb2f-4bf7-9d53-52a95a3a3c7a/aulas/242cb37d-f559-402c-873e-5d6c5f7ac65b",null,[]],["Comece por aqui","COMECE POR AQUI","3c15cf58-5546-4745-a4d7-b817b272c476/aulas/8b2bd381-1101-41e4-bc36-42e26cc6fc04",null,[]],["Comece por aqui","Dúvidas Frequentes","3c15cf58-5546-4745-a4d7-b817b272c476/aulas/74d59a5c-e252-4761-a89b-07a8b813c8cd",null,[]],["Comece por aqui","Flashcards - ANKI","3c15cf58-5546-4745-a4d7-b817b272c476/aulas/6fb4c093-f3b2-437c-969a-decf324b8f8a",null,[]]];
+  var TUC = 'https://tucujubizurado.plataformatutory.com.br/dash/cursos/335291a7-7168-4e4e-a61a-6498f08e2d37/playlists/';
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var norm = function(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(); };
+  var STOP = {de:1,da:1,do:1,das:1,dos:1,e:1,a:1,o:1,as:1,os:1,em:1,no:1,na:1,nos:1,nas:1,para:1,com:1,por:1,ao:1,aos:1,um:1,uma:1,parte:1,lei:1,direito:1,pdf:1,aula:1,i:1,ii:1,iii:1};
+  var toks = function(s){ return norm(s).split(' ').filter(function(w){ return w.length>2 && !STOP[w]; }); };
+  function P(){ if (window.appData && (!appData.plus || typeof appData.plus !== 'object' || Array.isArray(appData.plus))) appData.plus = {}; var p = window.appData ? appData.plus : {}; if (!p.mlinks || typeof p.mlinks!=='object') p.mlinks = {}; if (!p.mdone || typeof p.mdone!=='object') p.mdone = {}; if (!p.medit || typeof p.medit!=='object') p.medit = {}; return p; }
+  function save(){ if (typeof saveData === 'function') saveData(); }
+  function key(it){ return norm(it[0]+' '+it[1]).replace(/ /g,'_').slice(0,80); }
+  function drive(id){ return 'https://drive.google.com/file/d/'+id+'/view'; }
+  function tucUrl(u){ return !u ? '' : (/^https?:/.test(u) ? u : TUC + u); }
+  function qUrl(it){ return it[3] || ('https://www.google.com/search?q='+encodeURIComponent('questões '+it[1]+' '+it[0]+' site:tecconcursos.com.br')); }
+  var open = function(u){ window.open(u, '_blank', 'noopener'); };
+  window.ppOpenUrl = open;
+
+  /* ---------- liga um assunto do seu edital ao catálogo ---------- */
+  function score(it, subName, topName){
+    var a = toks(topName), b = toks(it[1]); if (!a.length || !b.length) return 0;
+    var hit = a.filter(function(w){ return b.some(function(x){ return x===w || (w.length>5 && x.indexOf(w.slice(0,6))===0) || (x.length>5 && w.indexOf(x.slice(0,6))===0); }); }).length;
+    var s = hit / Math.max(a.length, Math.min(b.length, a.length+2));
+    var ms = toks(subName), mc = toks(it[0]);
+    if (ms.length && ms.some(function(w){ return mc.indexOf(w)>=0; })) s += .25; else s -= .2;
+    return s;
+  }
+  function match(subName, topName){
+    var best = null, bs = .45;
+    CAT.forEach(function(it){ var s = score(it, subName, topName); if (s > bs){ bs = s; best = it; } });
+    return best;
+  }
+  window.ppMatMatch = match;
+
+  var KMAP = {}; CAT.forEach(function(it){ KMAP[key(it)] = it; });
+  var ICON = {pdf:'📄', aula:'▶️', q:'✏️', link:'🔗'};
+  var TIPOS = [['pdf','📄 PDF'],['aula','▶️ Aula'],['q','✏️ Questões'],['link','🔗 Outro link']];
+  function curto(n){ return String(n||'').replace(/\.(pdf|pptx)$/i,'').replace(/^(Super Apostila|Apostila|PDF Bizurado|PDF) - /,''); }
+  function defaults(it){
+    var p = P(), k = key(it), L = [];
+    (it[4]||[]).forEach(function(f){ L.push({t:'pdf', n:curto(f[0]), u:drive(f[1])}); });
+    if (it[2]) L.push({t:'aula', n:'Aula', u:tucUrl(it[2])});
+    L.push({t:'q', n:it[3] ? 'Questões' : 'Questões (buscar)', u:qUrl(it)});
+    if (p.mlinks[k]) L.push({t:'link', n:'Meu link', u:p.mlinks[k]});
+    return L;
+  }
+  function itens(it){ var e = P().medit[key(it)]; return Array.isArray(e) ? e : defaults(it); }
+  function buttons(it, small, edit){
+    var cls = 'pp-btn' + (small?' pp-sm':''), k = key(it), h = '';
+    itens(it).forEach(function(x){ if (!x || !x.u) return; h += '<button class="'+cls+'" title="'+esc(x.n)+'" onclick="ppOpenUrl(\''+esc(x.u).replace(/\\/g,'\\\\')+'\')">'+(ICON[x.t]||'🔗')+' '+esc(String(x.n||'Link').slice(0,34))+'</button>'; });
+    if (edit) h += '<button class="'+cls+'" title="Editar, renomear, adicionar ou remover links" onclick="ppMatLink(\''+k+'\')">✎ Editar</button>';
+    return h;
+  }
+  window.ppMatButtons = function(subName, topName){ var it = match(subName, topName); return it ? buttons(it, true, true) : ''; };
+
+  /* ---------- tela: Materiais e Questões ---------- */
+  var filtroM = '', busca = '';
+  function render(){
+    var el = document.getElementById('view-pp-materiais'); if (!el) return;
+    var p = P(), mats = []; CAT.forEach(function(it){ if (mats.indexOf(it[0])<0) mats.push(it[0]); });
+    var q = norm(busca);
+    var lista = CAT.filter(function(it){ return (!filtroM || it[0]===filtroM) && (!q || norm(it[0]+' '+it[1]+' '+(it[4]||[]).map(function(f){return f[0];}).join(' ')).indexOf(q)>=0); });
+    var nPdf = CAT.reduce(function(a,it){ return a+(it[4]||[]).length; },0);
+    var h = '<div class="pp-head"><h2>📂 Materiais e Questões</h2><p>'+CAT.length+' assuntos · '+nPdf+' PDFs no seu Drive · aulas do Tucuju e questões do TEC em um toque.</p></div>' +
+      '<div class="pp-card" style="margin-bottom:14px"><input id="pp-mat-q" type="search" placeholder="🔎 Buscar assunto, matéria ou PDF..." value="'+esc(busca)+'" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid var(--pp-btn-border,#3b3b46);background:var(--bg-card,#18181b);color:var(--text-primary,#fff);font-size:15px">' +
+      '<div class="pp-chips" style="margin-top:10px;flex-wrap:wrap"><span class="pp-chip pp-click'+(filtroM?'':' ok')+'" onclick="ppMatFiltro(\'\')">Todas</span>' +
+      mats.map(function(m){ return '<span class="pp-chip pp-click'+(filtroM===m?' ok':'')+'" onclick="ppMatFiltro(\''+esc(m).replace(/'/g,"\\'")+'\')">'+esc(m)+'</span>'; }).join('') + '</div></div>';
+    if (!lista.length) h += '<div class="pp-card pp-empty"><div class="big">🔍</div><p class="pp-muted">Nada encontrado.</p></div>';
+    var atual = null;
+    lista.forEach(function(it){
+      if (it[0] !== atual){ if (atual!==null) h += '</div>'; atual = it[0]; h += '<div class="pp-card pp-mat-group"><h3>'+esc(atual)+'</h3>'; }
+      var k = key(it), done = !!p.mdone[k];
+      h += '<div class="pp-mat-row'+(done?' done':'')+'"><div class="pp-mat-t"><label><input type="checkbox" '+(done?'checked':'')+' onchange="ppMatDone(\''+k+'\',this.checked)"> <b>'+esc(it[1])+'</b></label></div>' +
+        '<div class="pp-actions">'+buttons(it, true, true)+'</div></div>';
+    });
+    if (atual!==null) h += '</div>';
+    h += '<p class="pp-muted" style="margin:14px 4px">Os PDFs abrem no seu Google Drive (pasta “Plataforma de Estudos”). “Aula” abre o Tucuju já logado. ✎ Editar deixa você trocar, renomear, adicionar ou remover qualquer link do assunto (vai para a nuvem com o perfil).</p>';
+    el.innerHTML = h;
+    var inp = $('#pp-mat-q'); if (inp){ inp.oninput = function(e){ busca = e.target.value; clearTimeout(inp._t); inp._t = setTimeout(function(){ render(); var n=$('#pp-mat-q'); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } }, 250); }; }
+  }
+  window.ppMatFiltro = function(m){ filtroM = m; render(); };
+  window.ppMatDone = function(k, v){ var p=P(); if (v) p.mdone[k]=1; else delete p.mdone[k]; save(); };
+  var EDIT = null;
+  function edRow(x, i){
+    var inp = 'box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid #3b3b46;background:#18181b;color:#fff;';
+    return '<div class="pp-ed-row" style="display:grid;grid-template-columns:110px 1fr auto;gap:6px;margin:8px 0;align-items:center">' +
+      '<select data-i="'+i+'" data-f="t" style="'+inp+'">'+TIPOS.map(function(t){ return '<option value="'+t[0]+'"'+(x.t===t[0]?' selected':'')+'>'+t[1]+'</option>'; }).join('')+'</select>' +
+      '<input data-i="'+i+'" data-f="n" placeholder="Nome do botão" value="'+esc(x.n)+'" style="'+inp+'width:100%">' +
+      '<button class="pp-btn pp-sm" title="Remover" onclick="ppMatEdDel('+i+')">✕</button>' +
+      '<input data-i="'+i+'" data-f="u" type="url" placeholder="https://..." value="'+esc(x.u)+'" style="'+inp+'grid-column:1 / span 3;width:100%;font-size:12px">' +
+      '</div>';
+  }
+  function edLer(){ document.querySelectorAll('#pp-modal-box [data-i]').forEach(function(el){ var o = EDIT.L[+el.getAttribute('data-i')]; if (o) o[el.getAttribute('data-f')] = el.value; }); }
+  function edRender(){
+    var box = $('#pp-modal-box'); if (!box || !EDIT) return; var it = KMAP[EDIT.k];
+    box.innerHTML = '<h3>✎ Links do assunto</h3><p class="pp-muted" style="margin:2px 0 8px">'+esc(it?it[0]+' › '+it[1]:'')+'</p>' +
+      '<div style="max-height:55vh;overflow:auto">'+(EDIT.L.length?EDIT.L.map(edRow).join(''):'<p class="pp-muted">Nenhum link. Toque em “+ Adicionar”.</p>')+'</div>' +
+      '<div class="pp-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px">' +
+      '<span><button class="pp-btn pp-sm" onclick="ppMatEdAdd(\'q\')">+ Questões</button> <button class="pp-btn pp-sm" onclick="ppMatEdAdd(\'link\')">+ Outro link</button> <button class="pp-btn pp-sm" onclick="ppMatEdAdd(\'pdf\')">+ PDF</button></span>' +
+      '<span><button class="pp-btn pp-sm" onclick="ppMatEdReset()">Restaurar padrão</button> <button class="pp-btn pp-sm" onclick="var m=document.getElementById(\'pp-modal\');if(m)m.classList.remove(\'open\')">Cancelar</button> <button class="pp-btn main" onclick="ppMatEdSave()">Salvar</button></span></div>';
+  }
+  window.ppMatLink = function(k){
+    var it = KMAP[k]; if (!it) return;
+    EDIT = {k:k, L: JSON.parse(JSON.stringify(itens(it)))};
+    var modal = $('#pp-modal'); if (!modal){ alert('Abra pelo menu para editar.'); return; }
+    edRender(); modal.classList.add('open');
+  };
+  window.ppMatEdAdd = function(t){ edLer(); EDIT.L.push({t:t, n:t==='q'?'Questões':(t==='pdf'?'PDF':'Link'), u:''}); edRender(); var r=document.querySelectorAll('#pp-modal-box [data-f="u"]'); if(r.length) r[r.length-1].focus(); };
+  window.ppMatEdDel = function(i){ edLer(); EDIT.L.splice(i,1); edRender(); };
+  window.ppMatEdReset = function(){ var p=P(); delete p.medit[EDIT.k]; delete p.mlinks[EDIT.k]; EDIT.L = defaults(KMAP[EDIT.k]); edRender(); };
+  window.ppMatEdSave = function(){
+    edLer(); var bad = EDIT.L.filter(function(x){ return x.u && !/^https?:\/\//i.test(String(x.u).trim()); });
+    if (bad.length){ alert('Confira os links: eles precisam começar com http:// ou https://'); return; }
+    var L = EDIT.L.filter(function(x){ return String(x.u||'').trim(); }).map(function(x){ return {t:x.t, n:String(x.n||'').trim()||'Link', u:String(x.u).trim()}; });
+    var p = P(), def = JSON.stringify(defaults(KMAP[EDIT.k]));
+    if (JSON.stringify(L) === def) delete p.medit[EDIT.k]; else p.medit[EDIT.k] = L;
+    save(); var m=$('#pp-modal'); if(m) m.classList.remove('open'); EDIT=null; render(); if (typeof window.ppMatRefreshMetas==='function') window.ppMatRefreshMetas();
+  };
+  window.ppMatSaveLink = function(k, v){ v = String(v||'').trim(); var p=P(); if (v && /^https?:\/\//.test(v)) p.mlinks[k]=v; else delete p.mlinks[k]; save(); render(); };
+
+  /* ---------- botões nas Metas do Dia ---------- */
+  function decorateMetas(){
+    var el = document.getElementById('view-pp-metas'); if (!el || !appData.cycle || !appData.cycle.days) return;
+    var c = appData.cycle, tasks = c.days[c.currentCycleDayIndex||0] || [];
+    var cards = el.querySelectorAll('.pp-meta');
+    tasks.forEach(function(t, i){
+      var card = cards[i]; if (!card || card.querySelector('.pp-mat-btns')) return;
+      var b = window.ppMatButtons(t.subjectName, t.topic); if (!b) return;
+      var d = document.createElement('div'); d.className = 'pp-actions pp-mat-btns'; d.innerHTML = '<span class="pp-muted" style="align-self:center;font-size:12px">Material:</span>' + b;
+      card.appendChild(d);
+    });
+  }
+
+  window.ppMatRefreshMetas = function(){ document.querySelectorAll('#view-pp-metas .pp-mat-btns').forEach(function(e){ e.remove(); }); decorateMetas(); };
+
+  /* ---------- liga no menu e nas telas ---------- */
+  function init(){
+    if (!window.appData || typeof window.switchTab !== 'function' || !document.getElementById('pp-sidebar')){ return setTimeout(init, 200); }
+    var main = document.querySelector('main');
+    if (!document.getElementById('view-pp-materiais')){ var s = document.createElement('section'); s.className='view-section'; s.id='view-pp-materiais'; main.appendChild(s); }
+    var orig = window.switchTab;
+    window.switchTab = function(id){ orig.apply(this, arguments); if (id==='pp-materiais') render(); if (id==='pp-metas') setTimeout(decorateMetas, 0); addMenu(); };
+    var origRA = window.renderAll;
+    if (typeof origRA === 'function') window.renderAll = function(){ var r = origRA.apply(this, arguments); setTimeout(function(){ addMenu(); decorateMetas(); }, 0); return r; };
+    var mo = new MutationObserver(function(){ addMenu(); decorateMetas(); });
+    mo.observe(document.getElementById('pp-sidebar'), {childList:true});
+    var vm = document.getElementById('view-pp-metas'); if (vm) new MutationObserver(function(){ decorateMetas(); }).observe(vm, {childList:true});
+    addMenu();
+  }
+  function addMenu(){
+    var sb = document.getElementById('pp-sidebar'); if (!sb || sb.querySelector('[data-pp-mat]')) return;
+    var groups = sb.querySelectorAll('.pp-group'), alvo = null;
+    groups.forEach(function(g){ if (/Estudo/.test(g.textContent)) alvo = g; });
+    var item = document.createElement('div'); item.className = 'pp-item'; item.setAttribute('data-pp-mat','1');
+    if (document.getElementById('view-pp-materiais') && document.getElementById('view-pp-materiais').classList.contains('active')) item.classList.add('active');
+    item.innerHTML = '<span class="ic">📂</span>Materiais e Questões<span class="new">novo</span>';
+    item.onclick = function(){ switchTab('pp-materiais'); };
+    if (alvo) alvo.parentNode.insertBefore(item, alvo.nextSibling); else sb.appendChild(item);
+    if (item.classList.contains('active')){ var bv = document.getElementById('pp-brand-view'); if (bv) bv.textContent = '📂 Materiais e Questões'; }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+<script id="pp-rev-script">
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var day = function(off){ var d=new Date(); d.setDate(d.getDate()+(off||0)); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  var uid = function(){ return 'fc_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); };
+  var INTERV = [0,1,3,7,15,30,60];
+  function P(){ if (!appData.plus || typeof appData.plus !== 'object' || Array.isArray(appData.plus)) appData.plus = {}; var p = appData.plus; if (!Array.isArray(p.cards)) p.cards = []; if (!p.cardsDel || typeof p.cardsDel!=='object') p.cardsDel = {}; return p; }
+  function save(){ if (typeof saveData === 'function') saveData(); }
+  function subs(){ return (appData.subjects||[]).filter(function(s){ return !s.hidden; }); }
+  function findTop(subId, topId){ var s=(appData.subjects||[]).find(function(x){return x.id===subId;}); return s ? {s:s, t:(s.topics||[]).find(function(x){return x.id===topId;})} : {}; }
+  function modal(html){ var b=$('#pp-modal-box'), m=$('#pp-modal'); if(!b||!m) return; b.innerHTML=html; m.classList.add('open'); }
+  function closeModal(){ var m=$('#pp-modal'); if(m) m.classList.remove('open'); }
+  window.ppRevClose = closeModal;
+
+  /* ---------- assuntos fracos: % de acerto baixo, erros no caderno, marcados para rever ---------- */
+  function fracos(){
+    var erros = {}; (appData.cadernoErros||[]).forEach(function(e){ if(!e.resolved) erros[e.topId]=(erros[e.topId]||0)+1; });
+    var out = [];
+    subs().forEach(function(s){ (s.topics||[]).forEach(function(t){
+      var tot=t.qTotal||0, ac=tot? (t.qCorrect||0)/tot : null, e=erros[t.id]||0;
+      var g = 0; if (ac!==null && tot>=5) g += (1-ac)*10; g += e*1.5; if (t.markedForRever) g += (t.reverPriority==='urgent'?4:t.reverPriority==='high'?3:2); g *= (s.weight||3)/3;
+      if (g>=2.5) out.push({s:s, t:t, ac:ac, tot:tot, erros:e, g:g});
+    }); });
+    return out.sort(function(a,b){ return b.g-a.g; }).slice(0,12);
+  }
+
+  /* ---------- cartões ---------- */
+  function due(){ var h=day(0); return P().cards.filter(function(c){ return !c.due || c.due<=h; }); }
+  function addCards(list){ var p=P(), have={}; p.cards.forEach(function(c){ have[(c.top||'')+'|'+c.f]=1; });
+    var n=0; list.forEach(function(c){ var k=(c.top||'')+'|'+c.f; if(!c.f||!c.b||have[k]) return; have[k]=1; p.cards.push({id:uid(), sub:c.sub||'', top:c.top||'', subName:c.subName||'', topName:c.topName||'', f:String(c.f).slice(0,500), b:String(c.b).slice(0,1500), box:0, due:day(0), src:c.src||'manual'}); n++; });
+    save(); return n; }
+  window.ppRevFromErros = function(){
+    var list = (appData.cadernoErros||[]).filter(function(e){ return !e.resolved && e.bizu; }).map(function(e){
+      return {sub:e.subId, top:e.topId, subName:e.subName, topName:e.topName, src:'erro',
+        f:'❌ '+e.topName+(e.questionRef?' — '+e.questionRef:'')+'\nMotivo do erro: '+(e.reason||'')+'. Qual é o ponto que você não pode esquecer?', b:e.bizu};
+    });
+    var n = addCards(list); customAlert(n ? n+' flashcard(s) criados a partir do Caderno de Erros.' : 'Nenhum erro novo com bizu para transformar em flashcard.'); render();
+  };
+
+  /* ---------- sessão de revisão ---------- */
+  var ses = null;
+  window.ppRevStart = function(topId){
+    var fila = due(); if (topId) fila = P().cards.filter(function(c){ return c.top===topId; });
+    var peso = {}; fracos().forEach(function(x,i){ peso[x.t.id]=100-i; });
+    fila.sort(function(a,b){ return (peso[b.top]||0)-(peso[a.top]||0) || (a.box-b.box); });
+    if (!fila.length){ customAlert('Nenhum flashcard para revisar agora. 🎉'); return; }
+    ses = {fila:fila.slice(0,30), i:0, ok:0}; showCard(false);
+  };
+  function showCard(verso){
+    var c = ses.fila[ses.i];
+    if (!c){ modal('<h3>✅ Revisão concluída</h3><p class="pp-muted">'+ses.ok+' de '+ses.fila.length+' lembrados de primeira.</p><div class="pp-actions" style="justify-content:flex-end"><button class="pp-btn main" onclick="ppRevClose();ppRevRender()">Fechar</button></div>'); return; }
+    modal('<div class="pp-muted" style="font-size:12px">'+(ses.i+1)+' / '+ses.fila.length+' · '+esc(c.subName)+' › '+esc(c.topName)+'</div>' +
+      '<div class="pp-fc'+(verso?' back':'')+'"><div class="q">'+esc(c.f).replace(/\n/g,'<br>')+'</div>'+(verso?'<hr><div class="a">'+esc(c.b).replace(/\n/g,'<br>')+'</div>':'')+'</div>' +
+      '<div class="pp-actions" style="justify-content:center">' + (verso
+        ? '<button class="pp-btn" onclick="ppRevAns(0)">😵 Errei</button><button class="pp-btn" onclick="ppRevAns(1)">🤔 Difícil</button><button class="pp-btn main" onclick="ppRevAns(2)">😎 Acertei</button>'
+        : '<button class="pp-btn main" onclick="ppRevVirar()">👀 Mostrar resposta</button>') +
+      '</div><div class="pp-actions" style="justify-content:flex-end"><button class="pp-btn pp-sm" onclick="ppRevClose();ppRevRender()">Sair</button></div>');
+  }
+  window.ppRevVirar = function(){ showCard(true); };
+  window.ppRevAns = function(q){
+    var c = ses.fila[ses.i]; if (!c) return;
+    if (q===0){ c.box=0; c.due=day(1); } else if (q===1){ c.due=day(Math.max(1, INTERV[c.box]||1)); } else { c.box=Math.min(6,(c.box||0)+1); c.due=day(INTERV[c.box]); if(!c.lapsed) ses.ok++; }
+    if (q===0) c.lapsed = 1; else delete c.lapsed;
+    save(); ses.i++; showCard(false);
+  };
+  window.ppRevDel = function(id){ customConfirm('Apagar este flashcard?', function(){ var p=P(); p.cards=p.cards.filter(function(c){return c.id!==id;}); p.cardsDel[id]=1; save(); render(); }); };
+
+  /* ---------- criar card manual ---------- */
+  function selSub(id){ return '<select id="'+id+'" onchange="ppRevTops(this.value,\''+id+'-t\')" style="width:100%">'+subs().map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>';}).join('')+'</select>'; }
+  window.ppRevTops = function(subId, alvo){ var s=(appData.subjects||[]).find(function(x){return x.id===subId;}); var el=document.getElementById(alvo); if(el) el.innerHTML=((s&&s.topics)||[]).map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>';}).join(''); };
+  window.ppRevNovo = function(){
+    if (!subs().length) return customAlert('Cadastre disciplinas primeiro.');
+    modal('<h3>➕ Novo flashcard</h3><label class="pp-muted">Matéria'+selSub('pp-rv-s')+'</label><label class="pp-muted">Assunto<select id="pp-rv-s-t" style="width:100%"></select></label>' +
+      '<label class="pp-muted">Frente (pergunta)<textarea id="pp-rv-f" rows="3" style="width:100%"></textarea></label><label class="pp-muted">Verso (resposta)<textarea id="pp-rv-b" rows="3" style="width:100%"></textarea></label>' +
+      '<div class="pp-actions" style="justify-content:flex-end"><button class="pp-btn" onclick="ppRevClose()">Cancelar</button><button class="pp-btn main" onclick="ppRevSalvarNovo()">Salvar</button></div>');
+    ppRevTops($('#pp-rv-s').value, 'pp-rv-s-t');
+  };
+  window.ppRevSalvarNovo = function(){ var s=$('#pp-rv-s').value, t=$('#pp-rv-s-t').value, x=findTop(s,t), f=$('#pp-rv-f').value.trim(), b=$('#pp-rv-b').value.trim();
+    if(!f||!b) return; addCards([{sub:s, top:t, subName:x.s&&x.s.name, topName:x.t&&x.t.name, f:f, b:b}]); closeModal(); render(); };
+
+  /* ---------- IA: só assuntos do seu edital ---------- */
+  function ai(){ return window.studyAI && typeof window.studyAI.gerarEstudo === 'function' ? window.studyAI : null; }
+  function ctx(subId, topId){ var x=findTop(subId, topId); return x.t ? {sub:x.s, top:x.t} : null; }
+  window.ppIA = function(subId, topId){
+    var lista = subs(); if (!lista.length) return customAlert('Cadastre as disciplinas e assuntos do seu edital primeiro.');
+    modal('<h3>🤖 Estudar com IA</h3><p class="pp-muted">A IA trabalha só com os assuntos do seu edital (Disciplinas & Pesos).</p>' +
+      '<label class="pp-muted">Matéria'+selSub('pp-ia-s')+'</label><label class="pp-muted">Assunto<select id="pp-ia-s-t" style="width:100%"></select></label>' +
+      '<div class="pp-actions"><button class="pp-btn main" onclick="ppIAResumo()">📄 Resumo essencial (PDF)</button><button class="pp-btn main" onclick="ppIACards()">🧠 Flashcards dos temas quentes</button></div>' +
+      '<div id="pp-ia-st" class="pp-muted" style="margin-top:10px"></div><div class="pp-actions" style="justify-content:flex-end"><button class="pp-btn" onclick="ppRevClose()">Fechar</button></div>');
+    if (subId) $('#pp-ia-s').value = subId; ppRevTops($('#pp-ia-s').value, 'pp-ia-s-t'); if (topId) $('#pp-ia-s-t').value = topId;
+  };
+  function busy(msg){ var e=$('#pp-ia-st'); if(e) e.innerHTML = msg; }
+  function contexto(c){
+    var t=c.top, tot=t.qTotal||0, ac=tot?Math.round((t.qCorrect||0)/tot*100):null;
+    var erros=(appData.cadernoErros||[]).filter(function(e){return e.topId===t.id;}).slice(0,8).map(function(e){return '- '+(e.reason||'')+': '+(e.bizu||'').slice(0,200);}).join('\n');
+    var edital=(c.sub.topics||[]).map(function(x){return x.name;}).join('; ');
+    var bn=(window.ppBanca?window.ppBanca():'Geral'); return 'Concurso público. Banca: '+(bn==='Geral'?'não definida (siga o padrão das principais bancas: Cebraspe, FGV, FCC, Cesgranrio, Vunesp)':bn)+'.\nMatéria: '+c.sub.name+'\nAssunto (do edital do aluno): '+t.name+'\nOutros assuntos desta matéria no edital: '+edital.slice(0,1500)+
+      '\nDesempenho do aluno neste assunto: '+(ac===null?'sem questões registradas':ac+'% de acerto em '+tot+' questões')+(erros?'\nErros registrados pelo aluno:\n'+erros:'')+
+      '\nREGRA: trate SOMENTE deste assunto, dentro do que cai no edital. Não invente artigos, números de lei ou súmulas; se não tiver certeza, não cite o número. Português do Brasil.';
+  }
+  window.ppIAResumo = async function(){
+    var c = ctx($('#pp-ia-s').value, $('#pp-ia-s-t').value); if (!c) return; if (!ai()) return busy('A IA ainda está carregando. Tente de novo em alguns segundos.');
+    busy('⏳ Gerando resumo… (pode levar até 30 s)');
+    try{
+      var r = await ai().gerarEstudo(contexto(c)+'\n\nTarefa: escreva um RESUMO PROFISSIONAL E ESSENCIAL para revisão ativa. Responda APENAS em JSON no formato:\n{"titulo":"","visao_geral":"2-3 frases","mais_cobrado":[{"topico":"","por_que":""}],"pontos_chave":[{"titulo":"","texto":"explicação curta e precisa","comentario":"comentário de professor: como a banca cobra"}],"pegadinhas":[""],"esquema":["linha de um esquema/mnemônico"],"perguntas_ativas":[{"pergunta":"","resposta":""}],"checklist":[""]}\nLimites: mais_cobrado até 5, pontos_chave 5 a 8, pegadinhas até 6, perguntas_ativas 5 a 8, checklist até 6. Seja direto, só o essencial.');
+      abrirPDF(c, r); busy('✅ Resumo aberto em nova aba. Use “Salvar como PDF”.');
+    }catch(e){ busy('❌ Não foi possível gerar agora: '+esc(e.message||e)+'. A IA funciona com login e no site publicado.'); }
+  };
+  function abrirPDF(c, r){
+    var L = function(a){ return Array.isArray(a)?a:[]; };
+    var html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>'+esc(r.titulo||c.top.name)+'</title><style>'+
+      'body{font:11pt/1.5 Georgia,serif;color:#1a1a1a;max-width:760px;margin:24px auto;padding:0 20px}h1{font:700 20pt Arial,sans-serif;margin:0 0 4px}h2{font:700 13pt Arial,sans-serif;color:#1d4ed8;border-bottom:2px solid #1d4ed8;padding-bottom:3px;margin:22px 0 8px}'+
+      '.sub{color:#555;font:10pt Arial,sans-serif}.box{background:#f1f5ff;border-left:4px solid #1d4ed8;padding:8px 12px;margin:8px 0}.com{color:#7c2d12;font-style:italic;margin-top:4px}.peg{background:#fff7ed;border-left:4px solid #ea580c;padding:6px 12px;margin:6px 0}'+
+      '.esq{font:10.5pt "Courier New",monospace;background:#f8fafc;border:1px solid #e2e8f0;padding:10px}.q{margin:8px 0}.q b{display:block}.q span{color:#555}table{border-collapse:collapse;width:100%}td{border:1px solid #ddd;padding:5px 8px;vertical-align:top}'+
+      '.bar{position:sticky;top:0;background:#111;color:#fff;padding:8px;text-align:center;font:10pt Arial}.bar button{font:600 11pt Arial;padding:6px 14px;margin-left:8px}@media print{.bar{display:none}body{margin:0}}</style></head><body>'+
+      '<div class="bar">Para salvar: <button onclick="print()">🖨️ Salvar como PDF</button></div>'+
+      '<h1>'+esc(r.titulo||c.top.name)+'</h1><div class="sub">'+esc(c.sub.name)+' · Resumo essencial gerado por IA em '+new Date().toLocaleDateString('pt-BR')+' · confira sempre na lei seca</div>'+
+      (r.visao_geral?'<div class="box">'+esc(r.visao_geral)+'</div>':'')+
+      (L(r.mais_cobrado).length?'<h2>🔥 O que mais cai</h2><table>'+L(r.mais_cobrado).map(function(x){return '<tr><td><b>'+esc(x.topico)+'</b></td><td>'+esc(x.por_que)+'</td></tr>';}).join('')+'</table>':'')+
+      '<h2>📌 Pontos-chave</h2>'+L(r.pontos_chave).map(function(x){return '<div class="q"><b>'+esc(x.titulo)+'</b>'+esc(x.texto)+(x.comentario?'<div class="com">💬 '+esc(x.comentario)+'</div>':'')+'</div>';}).join('')+
+      (L(r.pegadinhas).length?'<h2>🪤 Pegadinhas de banca</h2>'+L(r.pegadinhas).map(function(x){return '<div class="peg">'+esc(x)+'</div>';}).join(''):'')+
+      (L(r.esquema).length?'<h2>🧩 Esquema</h2><div class="esq">'+L(r.esquema).map(esc).join('<br>')+'</div>':'')+
+      (L(r.perguntas_ativas).length?'<h2>🧠 Teste-se (cubra a resposta)</h2>'+L(r.perguntas_ativas).map(function(x,i){return '<div class="q"><b>'+(i+1)+'. '+esc(x.pergunta)+'</b><span>→ '+esc(x.resposta)+'</span></div>';}).join(''):'')+
+      (L(r.checklist).length?'<h2>✅ Checklist antes da prova</h2><ul>'+L(r.checklist).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')+
+      '</body></html>';
+    var w = window.open('', '_blank'); if (!w){ customAlert('Permita pop-ups para abrir o resumo.'); return; } w.document.open(); w.document.write(html); w.document.close();
+    var perguntas = L(r.perguntas_ativas);
+    if (perguntas.length) addCards(perguntas.map(function(x){ return {sub:c.sub.id, top:c.top.id, subName:c.sub.name, topName:c.top.name, f:x.pergunta, b:x.resposta, src:'ia'}; }));
+  }
+  window.ppIACards = async function(){
+    var c = ctx($('#pp-ia-s').value, $('#pp-ia-s-t').value); if (!c) return; if (!ai()) return busy('A IA ainda está carregando. Tente de novo em alguns segundos.');
+    busy('⏳ Criando flashcards…');
+    try{
+      var r = await ai().gerarEstudo(contexto(c)+'\n\nTarefa: crie 10 FLASHCARDS dos temas mais cobrados deste assunto (priorize o que o aluno erra). Frente = pergunta curta e objetiva; verso = resposta direta com o detalhe que a banca explora. Responda APENAS em JSON: {"cards":[{"frente":"","verso":""}]}');
+      var n = addCards((r.cards||[]).map(function(x){ return {sub:c.sub.id, top:c.top.id, subName:c.sub.name, topName:c.top.name, f:x.frente, b:x.verso, src:'ia'}; }));
+      busy('✅ '+n+' flashcards adicionados. <button class="pp-btn pp-sm" onclick="ppRevClose();ppRevStart(\''+c.top.id+'\')">Revisar agora</button>'); render();
+    }catch(e){ busy('❌ Não foi possível gerar agora: '+esc(e.message||e)+'. A IA funciona com login e no site publicado.'); }
+  };
+
+  /* ---------- tela: Flashcards & Revisão ---------- */
+  var filtro = '';
+  function render(){
+    var el = document.getElementById('view-pp-revisao'); if (!el) return;
+    var p = P(), d = due(), fr = fracos(), pend = (appData.cadernoErros||[]).filter(function(e){return !e.resolved && e.bizu;}).length;
+    var h = '<div class="pp-head"><h2>🧠 Flashcards & Revisão</h2><p>Revisão espaçada focada nos seus pontos fracos: % de acerto baixo, Caderno de Erros e assuntos marcados para rever.</p></div>' +
+      '<div class="pp-grid pp-g4"><div class="pp-tile"><div class="i">📥</div><span class="pp-muted">para revisar hoje</span><b>'+d.length+'</b></div><div class="pp-tile"><div class="i">🗂️</div><span class="pp-muted">flashcards</span><b>'+p.cards.length+'</b></div>' +
+      '<div class="pp-tile"><div class="i">🎯</div><span class="pp-muted">assuntos fracos</span><b>'+fr.length+'</b></div><div class="pp-tile"><div class="i">❌</div><span class="pp-muted">erros com bizu</span><b>'+pend+'</b></div></div>' +
+      '<div class="pp-actions"><button class="pp-btn main" onclick="ppRevStart()">▶️ Revisar agora ('+d.length+')</button><button class="pp-btn" onclick="ppRevFromErros()">❌→🧠 Erros viram flashcards</button><button class="pp-btn" onclick="ppIA()">🤖 Estudar com IA</button><button class="pp-btn" onclick="ppRevNovo()">➕ Criar flashcard</button></div>';
+    h += '<div class="pp-card" style="margin-top:16px"><h3>🎯 Seus assuntos mais fracos</h3>' + (fr.length ? fr.map(function(x){
+        var n = p.cards.filter(function(c){return c.top===x.t.id;}).length;
+        return '<div class="pp-mat-row"><b style="color:'+esc(x.s.color)+'">'+esc(x.s.name)+'</b> › '+esc(x.t.name)+'<div class="pp-muted" style="font-size:12px">'+(x.ac===null?'sem questões':Math.round(x.ac*100)+'% em '+x.tot+' questões')+(x.erros?' · '+x.erros+' erro(s) no caderno':'')+' · '+n+' flashcard(s)</div>' +
+          '<div class="pp-actions">'+(n?'<button class="pp-btn pp-sm main" onclick="ppRevStart(\''+x.t.id+'\')">Revisar</button>':'')+'<button class="pp-btn pp-sm" onclick="ppIA(\''+x.s.id+'\',\''+x.t.id+'\')">🤖 Flashcards / resumo com IA</button>'+(window.ppMatButtons?window.ppMatButtons(x.s.name, x.t.name):'')+'</div></div>';
+      }).join('') : '<p class="pp-muted">Registre questões (Desempenho por Assunto) e erros (Caderno de Erros) para o sistema descobrir seus pontos fracos.</p>') + '</div>';
+    var lista = p.cards.filter(function(c){ return !filtro || (c.subName+' '+c.topName+' '+c.f).toLowerCase().indexOf(filtro.toLowerCase())>=0; }).slice(0,60);
+    h += '<div class="pp-card" style="margin-top:16px"><h3>🗂️ Meus flashcards</h3><input id="pp-rv-q" type="search" placeholder="Filtrar…" value="'+esc(filtro)+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid var(--pp-btn-border);background:var(--bg-card);color:var(--text-primary);margin:8px 0">' +
+      (lista.length ? lista.map(function(c){ return '<div class="pp-mat-row"><div class="pp-muted" style="font-size:12px">'+esc(c.subName)+' › '+esc(c.topName)+' · caixa '+(c.box||0)+' · próxima '+esc((c.due||'').split('-').reverse().join('/'))+(c.src==='ia'?' · 🤖':c.src==='erro'?' · ❌':'')+'</div><b>'+esc(c.f.slice(0,160))+'</b><div class="pp-actions"><button class="pp-btn pp-sm" onclick="ppRevDel(\''+c.id+'\')">🗑️ Apagar</button></div></div>'; }).join('') : '<p class="pp-muted">Nenhum flashcard ainda.</p>') + '</div>' +
+      '<p class="pp-muted" style="margin:14px 4px">Intervalos: errei → amanhã · difícil → repete o intervalo · acertei → 1, 3, 7, 15, 30, 60 dias. Para memorizar seu modelo de redação, use a Arena em Redação.</p>';
+    el.innerHTML = h;
+    var q=$('#pp-rv-q'); if(q) q.oninput=function(e){ filtro=e.target.value; clearTimeout(q._t); q._t=setTimeout(function(){ render(); var n=$('#pp-rv-q'); if(n){n.focus(); n.setSelectionRange(n.value.length,n.value.length);} },250); };
+  }
+  window.ppRevRender = render;
+
+  /* ---------- nuvem: junta cartões, links e marcações sem perder nada ---------- */
+  function hookMerge(){
+    var orig = window.normalizeAndMergeAppData; if (typeof orig !== 'function' || orig._ppRev) return;
+    var f = function(incoming, previousLocal){
+      var out = orig.apply(this, arguments);
+      try{
+        var a = previousLocal && previousLocal.plus, b = out && out.plus;
+        if (a && b && b !== a){
+          var del = Object.assign({}, a.cardsDel||{}, b.cardsDel||{}); b.cardsDel = del;
+          var map = {}; (b.cards||[]).concat(a.cards||[]).forEach(function(c){ if(!c||del[c.id]) return; var o=map[c.id]; if(!o || (c.due||'')>(o.due||'')) map[c.id]=c; });
+          b.cards = Object.keys(map).map(function(k){ return map[k]; });
+          b.mlinks = Object.assign({}, a.mlinks||{}, b.mlinks||{});
+          b.mdone = Object.assign({}, a.mdone||{}, b.mdone||{});
+          b.medit = Object.assign({}, a.medit||{}, b.medit||{});
+        }
+      }catch(e){ console.warn('[Revisão] merge', e); }
+      return out;
+    };
+    f._ppRev = 1; window.normalizeAndMergeAppData = f;
+  }
+
+  function addMenu(){
+    var sb = document.getElementById('pp-sidebar'); if (!sb || sb.querySelector('[data-pp-rev]')) return;
+    var ref = sb.querySelector('[data-pp-mat]'), groups = sb.querySelectorAll('.pp-group'), alvo = ref;
+    if (!alvo) groups.forEach(function(g){ if (/Estudo/.test(g.textContent)) alvo = g; });
+    var item = document.createElement('div'); item.className='pp-item'; item.setAttribute('data-pp-rev','1');
+    var v = document.getElementById('view-pp-revisao'); if (v && v.classList.contains('active')){ item.classList.add('active'); var bv=document.getElementById('pp-brand-view'); if(bv) bv.textContent='🧠 Flashcards & Revisão'; }
+    var n = window.appData ? due().length : 0;
+    item.innerHTML = '<span class="ic">🧠</span>Flashcards & Revisão' + (n ? '<span class="new">'+n+'</span>' : '<span class="new">novo</span>');
+    item.onclick = function(){ switchTab('pp-revisao'); };
+    if (alvo) alvo.parentNode.insertBefore(item, alvo.nextSibling); else sb.appendChild(item);
+  }
+  function init(){
+    if (!window.appData || typeof window.switchTab !== 'function' || !document.getElementById('pp-sidebar')) return setTimeout(init, 250);
+    if (!document.getElementById('view-pp-revisao')){ var s=document.createElement('section'); s.className='view-section'; s.id='view-pp-revisao'; document.querySelector('main').appendChild(s); }
+    hookMerge();
+    var orig = window.switchTab;
+    window.switchTab = function(id){ orig.apply(this, arguments); if (id==='pp-revisao') render(); addMenu(); };
+    new MutationObserver(function(){ addMenu(); }).observe(document.getElementById('pp-sidebar'), {childList:true});
+    addMenu();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+<script id="pp-banca-script">
+/* Banca do concurso: seletor global + textos sem banca fixa */
+(function(){
+  var BANCAS=['Geral','Cebraspe','FGV','FCC','Cesgranrio','Vunesp','IBFC','IDECAN','AOCP','IDCAP','Quadrix','Consulplan','Outra'];
+  function get(){ try{ return (window.appData&&appData.plus&&appData.plus.banca)||localStorage.getItem('pp_banca')||'Geral'; }catch(e){ return 'Geral'; } }
+  window.ppBanca=get;
+  function setB(b){ try{ localStorage.setItem('pp_banca',b); }catch(e){} if(window.appData){ appData.plus=appData.plus||{}; appData.plus.banca=b; if(typeof saveData==='function') try{saveData();}catch(e){} } apply(); syncSel(); }
+  window.ppSetBanca=setB;
+  // troca de textos visíveis (guarda o original para poder trocar de novo)
+  var ORIG=new WeakMap(), AT=new WeakMap();
+  function conv(t){
+    var b=get(), g=(b==='Geral');
+    if(!/cesgranrio/i.test(t)) return t;
+    t=t.replace(/Pol[íi]cia Civil\s*\((?:Fundação\s+)?Cesgranrio\)/gi, g?'Concurso público':'Concurso público · '+b);
+    t=t.replace(/Pol[íi]cia Civil\s*&\s*(?:Fundação\s+)?Cesgranrio/gi, g?'Concursos públicos':'Concursos · '+b);
+    t=t.replace(/Fundação Cesgranrio\s*&\s*Pol[íi]cia Civil/gi, g?'Concursos públicos':b+' · Concursos');
+    t=t.replace(/Reda[çc][ãa]o Pol[íi]cia Civil/g,'Redação');
+    t=t.replace(/\s*\((?:Fundação\s+)?Cesgranrio\)/g, g?'':' ('+b+')');
+    t=t.replace(/(banca|Banca)(:)?\s+(?:Fundação\s+)?Cesgranrio/g, function(m,a,c){ return g?(c?a+': Geral':a):a+(c||'')+' '+b; });
+    t=t.replace(/\b([Nn]a|[Dd]a|[Pp]ela|[Nn]o) (?:Fundação\s+)?Cesgranrio/g, function(m,p){ return g?p+' banca':p+' '+b; });
+    t=t.replace(/(?:Fundação\s+)?Cesgranrio/g, g?'da banca':b);
+    t=t.replace(/(?:Fundação\s+)?CESGRANRIO/g, g?'DA BANCA':b.toUpperCase());
+    return t.replace(/ {2,}/g,' ');
+  }
+  var SCOPE=['#view-redacao','[id^="modal-redacao"]','#modal-cesgranrio-rubric','[id^="modal-motivadores"]','#redacao-game-root','[id^="view-redacao"]'];
+  function walk(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;
+    while((n=w.nextNode())){ if(n.parentElement&&n.parentElement.closest('.pp-banca-wrap')) continue; if(!ORIG.has(n)) ORIG.set(n,n.nodeValue); var o=ORIG.get(n), v=conv(o); if(n.nodeValue!==v) n.nodeValue=v; }
+    root.querySelectorAll('[placeholder],[title]').forEach(function(el){ ['placeholder','title'].forEach(function(a){ if(!el.hasAttribute(a)) return; var m=AT.get(el)||{}; if(!(a in m)) m[a]=el.getAttribute(a); AT.set(el,m); var v=conv(m[a]); if(el.getAttribute(a)!==v) el.setAttribute(a,v); }); });
+  }
+  var busy=false;
+  function apply(){ if(busy) return; busy=true; try{ SCOPE.forEach(function(s){ document.querySelectorAll(s).forEach(walk); }); var m=document.querySelector('meta[name="description"]'); if(m) m.setAttribute('content',conv(m.getAttribute('content')||'')); }finally{ busy=false; } }
+  window.ppAplicarBanca=apply;
+  // seletor
+  function selHTML(id){ return '<label class="pp-banca-lbl" style="display:flex;align-items:center;gap:6px;font-size:12px;opacity:.9">🎯 Banca <select id="'+id+'" style="background:var(--bg-card,#18181b);color:var(--text-primary,#fff);border:1px solid var(--pp-btn-border,#333);border-radius:8px;padding:4px 6px">'+BANCAS.map(function(b){return '<option>'+b+'</option>';}).join('')+'</select></label>'; }
+  function syncSel(){ document.querySelectorAll('.pp-banca-sel').forEach(function(s){ s.value=BANCAS.indexOf(get())>=0?get():'Geral'; }); }
+  function mount(){
+    var sb=document.getElementById('pp-sidebar');
+    if(sb && !sb.querySelector('.pp-banca-wrap')){ var d=document.createElement('div'); d.className='pp-banca-wrap'; d.style.cssText='padding:8px 12px'; d.innerHTML=selHTML('pp-banca-sb'); var first=sb.querySelector('.pp-sb-group,.pp-group,h4,nav')||sb.firstElementChild; sb.insertBefore(d, first?first.nextSibling:null); var s=d.querySelector('select'); s.classList.add('pp-banca-sel'); s.onchange=function(){ setB(this.value); }; }
+    var rv=document.getElementById('view-redacao');
+    if(rv && !rv.querySelector('.pp-banca-wrap')){ var h=rv.querySelector('h2'); var d2=document.createElement('div'); d2.className='pp-banca-wrap'; d2.style.cssText='margin:6px 0 10px'; d2.innerHTML=selHTML('pp-banca-red'); (h&&h.parentNode?h.parentNode.insertBefore(d2,h.nextSibling):rv.insertBefore(d2,rv.firstChild)); var s2=d2.querySelector('select'); s2.classList.add('pp-banca-sel'); s2.onchange=function(){ setB(this.value); }; }
+    syncSel();
+  }
+  function init(){
+    if(!document.body){ return setTimeout(init,200); }
+    mount(); apply();
+    var t=null; new MutationObserver(function(){ if(busy) return; clearTimeout(t); t=setTimeout(function(){ mount(); apply(); },150); }).observe(document.body,{childList:true,subtree:true});
+    if(typeof window.normalizeAndMergeAppData==='function' && !window.normalizeAndMergeAppData.__ppB){ var f=window.normalizeAndMergeAppData; window.normalizeAndMergeAppData=function(){ var r=f.apply(this,arguments); try{ var x=r||arguments[0]; if(x&&x.plus&&x.plus.banca) localStorage.setItem('pp_banca',x.plus.banca); }catch(e){} return r; }; window.normalizeAndMergeAppData.__ppB=1; }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+
+</script>
+
+<style id="pp-fix-style">
+.modal-overlay{align-items:flex-start!important;overflow-y:auto;padding:16px 8px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
+.modal-overlay>.modal-content{margin:auto;max-width:min(96vw,100%);max-height:none;box-sizing:border-box}
+.modal-content.large{max-height:none!important;overflow:visible!important}
+.modal-content.large .cust-list-container{max-height:55vh;overflow-y:auto}
+@media (max-width:600px){
+  .modal-content{padding:18px 14px!important;width:100%!important}
+  #modal-customize .modal-content > div{flex-wrap:wrap}
+  #modal-customize #cust-new-topic{min-width:0;flex:1 1 100%!important}
+  #modal-customize button{flex:1 1 auto}
+  .cust-topic-row{flex-wrap:wrap;gap:8px!important}
+  .cust-topic-row .cust-topic-name{flex:1 1 100%}
+  .cust-topic-row input[type=number]{max-width:70px}
+}
+</style>
+
+<script id="pp-fix-script">
+(function(){
+  /* Esc fecha a janela aberta mais acima (sem perder dados: só oculta) */
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    var pm = document.getElementById('pp-modal');
+    if (pm && pm.classList.contains('open')) return; /* cronômetro: tem botão próprio */
+    var abertos = Array.prototype.filter.call(document.querySelectorAll('.modal-overlay'), function(m){ return getComputedStyle(m).display !== 'none'; });
+    var m = abertos[abertos.length-1]; if (!m) return;
+    if (m.id === 'modal-replanejar' && typeof closeReplanModal === 'function') closeReplanModal(); else m.style.display = 'none';
+  });
+
+  /* ---------- Redação: rascunho automático ---------- */
+  function rkey(){ try { return 'pp_red_rascunho_' + (window.currentProfileKey || localStorage.getItem('studyActiveProfileKey') || 'Principal'); } catch(e){ return 'pp_red_rascunho'; } }
+  function lerR(){ try { return JSON.parse(localStorage.getItem(rkey()) || 'null'); } catch(e){ return null; } }
+  var tR = null;
+  function gravarR(){
+    var ta = document.getElementById('red-texto-textarea'); if (!ta) return;
+    var ti = document.getElementById('red-titulo-input');
+    var d = { texto: ta.value, titulo: ti ? ti.value : '', em: Date.now() };
+    try { if (d.texto.trim() || d.titulo.trim()) localStorage.setItem(rkey(), JSON.stringify(d)); } catch(e){}
+    var st = document.getElementById('pp-red-st'); if (st) st.textContent = '💾 Rascunho salvo ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  }
+  document.addEventListener('input', function(e){
+    var id = e.target && e.target.id;
+    if (id === 'red-texto-textarea' || id === 'red-titulo-input'){ clearTimeout(tR); tR = setTimeout(gravarR, 800); }
+  }, true);
+  window.addEventListener('beforeunload', function(){ if (tR){ clearTimeout(tR); gravarR(); } });
+  window.ppLimparRascunho = function(){ try { localStorage.removeItem(rkey()); } catch(e){} };
+  function restaurarR(){
+    var ta = document.getElementById('red-texto-textarea'); if (!ta || ta.__ppR) return;
+    ta.__ppR = 1;
+    if (!document.getElementById('pp-red-st')){ var st = document.createElement('div'); st.id='pp-red-st'; st.style.cssText='font-size:12px;color:var(--text-secondary);margin-top:6px'; ta.parentNode.insertBefore(st, ta.nextSibling); }
+    var d = lerR();
+    if (d && !ta.value.trim() && d.texto){
+      ta.value = d.texto;
+      var ti = document.getElementById('red-titulo-input'); if (ti && !ti.value && d.titulo) ti.value = d.titulo;
+      ta.dispatchEvent(new Event('input', {bubbles:true}));
+      document.getElementById('pp-red-st').textContent = '↩️ Rascunho recuperado (' + new Date(d.em).toLocaleString('pt-BR') + ')';
+    }
+  }
+  var obsT = null;
+  new MutationObserver(function(){ clearTimeout(obsT); obsT = setTimeout(restaurarR, 120); }).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+
+<script id="pp-needs-script">
+(function(){
+  function hj(d){ d = d || new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  window.ppHojeLabel = function(){ var d = new Date(); return (typeof dayNames !== 'undefined' ? dayNames[d.getDay()] : '') + ', ' + d.toLocaleDateString('pt-BR').substring(0,5); };
+  function rer(){ try { saveData(); } catch(e){} try { if (typeof checkOverdueStatus==='function') checkOverdueStatus(); renderAll(); } catch(e){} }
+
+  /* sequência = dias seguidos de estudo */
+  window.ppStreakBump = function(){
+    var k = hj(), y = new Date(); y.setDate(y.getDate()-1);
+    if (appData.lastStudyDay === k) return;
+    appData.streak = (appData.lastStudyDay === hj(y)) ? (appData.streak||0) + 1 : 1;
+    appData.lastStudyDay = k;
+  };
+  function streakCheck(){ try {
+    if (!window.appData || !appData.lastStudyDay) return;
+    var y = new Date(); y.setDate(y.getDate()-1);
+    if (appData.lastStudyDay < hj(y) && appData.streak) { appData.streak = 0; saveData(); try{ renderAll(); }catch(e){} }
+  } catch(e){} }
+  setTimeout(streakCheck, 1500);
+
+  /* mover / adiantar metas sem mexer no dia do ciclo */
+  function garanteDia(i){ var c = appData.cycle; while (c.days.length <= i){ c.days.push([]); (c.completedDays||(c.completedDays=[])).push(false);
+      var base = new Date(c.startDate); base.setDate(base.getDate() + c.days.length - 1);
+      (c.dateLabels||(c.dateLabels=[])).push((typeof dayNames!=='undefined'?dayNames[base.getDay()]:'')+', '+base.toLocaleDateString('pt-BR').substring(0,5)); }
+    if (!Array.isArray(c.days[i])) c.days[i] = []; }
+  window.ppMoverMeta = function(de, id, para){
+    var c = appData.cycle; if (!c || !c.days[de]) return;
+    var i = c.days[de].findIndex(function(t){ return t.id === id; }); if (i < 0) return;
+    var t = c.days[de].splice(i,1)[0]; garanteDia(para); c.days[para].unshift(t); rer();
+  };
+  window.ppAdiantar = function(){
+    var c = appData.cycle; if (!c || !c.active) return customAlert('Gere um ciclo primeiro.');
+    var idx = c.currentCycleDayIndex||0; garanteDia(idx);
+    var hoje = c.days[idx].map(function(t){ return t.topicId; });
+    for (var j = idx+1; j < c.days.length; j++){
+      var lst = c.days[j]||[];
+      for (var k = 0; k < lst.length; k++){
+        var t = lst[k];
+        if (!t.done && hoje.indexOf(t.topicId) < 0){ lst.splice(k,1); c.days[idx].push(t); rer();
+          return customAlert('⏩ Adiantada para hoje: '+t.subjectName+' — '+t.topic+' ('+t.phase+'). O dia do ciclo não mudou.'); }
+      }
+    }
+    customAlert('Não há mais metas no ciclo para adiantar.');
+  };
+
+  /* revisão da Manutenção vira meta de hoje (não mexe na fase do assunto) */
+  window.ppRevisarHoje = function(subId, topId){
+    var c = appData.cycle; if (!c || !c.active) return customAlert('Gere um ciclo primeiro para receber metas.');
+    var s = appData.subjects.find(function(x){return x.id===subId;}); var t = s && (s.topics||[]).find(function(x){return x.id===topId;}); if (!t) return;
+    var idx = c.currentCycleDayIndex||0; garanteDia(idx);
+    if (c.days[idx].some(function(x){ return x.topicId===topId && !x.done && /Revis/.test(x.phase); })) return customAlert('Esta revisão já está nas metas de hoje.');
+    var dur = (appData.settings && appData.settings.revDur) || 0.5;
+    c.days[idx].push({ id: generateId('task'), subId: subId, topicId: topId, subjectName: s.name, topic: t.name, phase: 'Revisão', color: s.color, done: false, durationNum: dur, durationStr: formatHours(dur), isLastPart: false, isReview: true });
+    rer(); customAlert('➕ Revisão de "'+t.name+'" adicionada às metas de hoje.');
+  };
+
+  /* matérias sem contato */
+  window.ppSemContato = function(){
+    if (!window.appData) return [];
+    var cy = appData.cycle; if (!cy || !cy.active || !cy.startDate || (Date.now() - new Date(cy.startDate).getTime()) < 7*86400000) return []; /* só depois de 1 semana de ciclo */
+    var hist = appData.topicHistory || {}, time = (appData.plus && Array.isArray(appData.plus.time)) ? appData.plus.time : [];
+    return (appData.subjects||[]).filter(function(s){
+      var ts = s.topics||[]; if (s.hidden || !ts.some(function(t){ return t.status==='pending'; })) return false;
+      return ts.every(function(t){ return !(t.qTotal>0) && !hist[t.id]; }) && !time.some(function(x){ return x.sub===s.id; });
+    });
+  };
+
+  /* somar questões */
+  window.ppSomarQuestoes = function(subId, topId){
+    var a = parseInt((document.getElementById('qadd_tot_'+topId)||{}).value,10)||0, b = parseInt((document.getElementById('qadd_cor_'+topId)||{}).value,10)||0;
+    if (a <= 0) return customAlert('Informe quantas questões você fez agora.');
+    if (b < 0 || b > a) return customAlert('As certas devem ficar entre 0 e '+a+'.');
+    var tt = document.getElementById('qtot_'+topId), cc = document.getElementById('qcor_'+topId);
+    if (!tt || !cc) return;
+    tt.value = (parseInt(tt.value,10)||0) + a; cc.value = (parseInt(cc.value,10)||0) + b;
+    saveQStats(subId, topId);
+    customAlert('✓ Somadas '+a+' questões ('+b+' certas).');
+  };
+
+  /* busca em Desempenho + atalho a partir da meta */
+  function busca(){
+    var cont = document.getElementById('questions-container'); if (!cont) return;
+    var inp = document.getElementById('q-busca');
+    if (!inp){ inp = document.createElement('input'); inp.type='search'; inp.id='q-busca'; inp.placeholder='🔎 Buscar assunto ou matéria…';
+      inp.style.cssText='width:100%;margin:0 0 12px;padding:10px 12px;border-radius:8px;';
+      cont.parentNode.insertBefore(inp, cont); inp.addEventListener('input', filtrar); }
+    filtrar();
+  }
+  function norm(x){ return (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  function filtrar(){
+    var inp = document.getElementById('q-busca'); var q = norm(inp && inp.value).trim();
+    document.querySelectorAll('#questions-container .subject-card').forEach(function(card){
+      var mat = norm((card.querySelector('h3')||{}).textContent), algum = false;
+      card.querySelectorAll('details.q-accordion').forEach(function(d){
+        var ok = !q || mat.indexOf(q) >= 0 || norm(d.querySelector('summary').textContent).indexOf(q) >= 0;
+        d.style.display = ok ? '' : 'none'; if (ok) algum = true;
+        if (q && ok && mat.indexOf(q) < 0) d.open = true;
+      });
+      card.style.display = (!q || algum) ? '' : 'none';
+    });
+  }
+  window.ppQuestoesDe = function(taskId){ var topico=''; ((appData.cycle&&appData.cycle.days)||[]).forEach(function(d){ (d||[]).forEach(function(t){ if(t.id===taskId) topico=t.topic; }); }); switchTab('questoes'); setTimeout(function(){ busca(); var i=document.getElementById('q-busca'); if(i){ i.value = topico; filtrar(); var d=document.querySelector('#questions-container details.q-accordion:not([style*="none"])'); if(d){ d.open=true; d.scrollIntoView({block:'center'}); var a=d.querySelector('[id^="qadd_tot_"]'); if(a) a.focus(); } } }, 250); };
+  if (typeof window.renderQuestionsTab === 'function'){ var orq = window.renderQuestionsTab; window.renderQuestionsTab = function(){ var r = orq.apply(this, arguments); try{ busca(); }catch(e){} return r; }; }
+})();
+</script>
 </body>
 </html>

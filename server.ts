@@ -123,16 +123,16 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Endpoint para gerar novo tema inédito padrão Cesgranrio (Polícia Civil)
+// Endpoint para gerar novo tema inédito (banca escolhida pelo aluno)
 app.post('/api/gerar-tema-redacao', aiRateLimiter, async (req, res) => {
-  const { area = 'Polícia Civil', eixo } = req.body || {};
+  const { area = 'Concursos públicos', eixo, banca = 'Geral' } = req.body || {};
 
   try {
     if (!process.env.GEMINI_API_KEY) {
       throw new Error('GEMINI_API_KEY ausente.');
     }
 
-    const promptGeracao = buildTemaPrompt({ area, eixo });
+    const promptGeracao = buildTemaPrompt({ area, eixo, banca });
     const { text, model } = await generateWithGemini(promptGeracao, 6500, 'application/json');
     const temaGerado = normalizeTemaResponse(parseJsonFromModel(text));
 
@@ -147,14 +147,27 @@ app.post('/api/gerar-tema-redacao', aiRateLimiter, async (req, res) => {
   }
 });
 
-// Endpoint de Correção de Redação padrão Cesgranrio & Treino Modular
+// Endpoint genérico para conteúdo de estudo (resumos e flashcards) em JSON
+app.post('/api/gerar-estudo', aiRateLimiter, async (req, res) => {
+  const prompt = String((req.body || {}).prompt || '').slice(0, 12000);
+  if (prompt.trim().length < 20) return res.status(400).json({ error: 'Pedido muito curto.' });
+  try {
+    if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY ausente.');
+    const { text, model } = await generateWithGemini(prompt, 25000, 'application/json');
+    return res.json({ success: true, origem: model, text });
+  } catch (err: any) {
+    return res.status(503).json({ error: err?.message || 'IA indisponível' });
+  }
+});
+
+// Endpoint de Correção de Redação (banca escolhida) & Treino Modular
 app.post('/api/corrigir-redacao', aiRateLimiter, async (req, res) => {
   const {
     tema,
     texto,
     titulo,
-    banca = 'Cesgranrio',
-    concurso = 'Polícia Civil',
+    banca = 'Geral',
+    concurso = 'Concursos públicos',
     modo = 'completa', // 'completa' | 'introducao' | 'desenvolvimento' | 'conclusao' | 'livre'
     tempoGastoMinutos = 0,
   } = req.body || {};

@@ -83,11 +83,34 @@ export function computeEssayStats(texto = '') {
   return { totalPalavras, estimativaLinhas };
 }
 
-export function buildTemaPrompt({ area = 'Polícia Civil', eixo } = {}) {
-  return `Você é um Elaborador Oficial de Provas Discursivas da Fundação Cesgranrio para concursos da POLÍCIA CIVIL (cargos: Investigador, Inspetor, Papiloscopista, Escrivão, Agente).
+export function nomeBanca(banca) {
+  const b = String(banca || '').trim();
+  return !b || /^geral$/i.test(b) ? '' : b;
+}
+
+// Adapta os textos fixos (escritos para a Cesgranrio / Polícia Civil) para a banca escolhida pelo aluno.
+export function applyBanca(str, banca, concurso) {
+  const b = nomeBanca(banca);
+  const c = String(concurso || '').trim();
+  const conc = c && !/^(pol[ií]cia civil|concursos p[úu]blicos)$/i.test(c) ? c : 'concursos públicos';
+  let t = String(str);
+  t = t.replace(/da (?:Banca )?Fundação Cesgranrio/gi, b ? `da banca ${b}` : 'da banca organizadora');
+  t = t.replace(/(?:Banca )?Fundação Cesgranrio/gi, b ? `banca ${b}` : 'banca organizadora');
+  t = t.replace(/banca Cesgranrio/gi, b ? `banca ${b}` : 'banca organizadora');
+  t = t.replace(/\b(da|na) Cesgranrio/g, (m, p) => (b ? `${p} ${b}` : `${p} banca organizadora`));
+  t = t.replace(/Cesgranrio/g, b || 'da banca organizadora');
+  t = t.replace(/provas discursivas da POL[ÍI]CIA CIVIL e concursos públicos/g, 'provas discursivas de concursos públicos');
+  t = t.replace(/concursos da POL[ÍI]CIA CIVIL\s*\(cargos:[^)]*\)/g, `${conc === 'concursos públicos' ? 'concursos públicos' : 'o concurso ' + conc} (nível médio e superior)`);
+  t = t.replace(/(?:da|na|para a) (?:POL[ÍI]CIA CIVIL|Pol[íi]cia Civil)/g, conc === 'concursos públicos' ? 'de concursos públicos' : `do concurso ${conc}`);
+  t = t.replace(/POL[ÍI]CIA CIVIL|Pol[íi]cia Civil/g, conc);
+  return t;
+}
+
+export function buildTemaPrompt({ area = 'Concursos públicos', eixo, banca = 'Geral' } = {}) {
+  return applyBanca(`Você é um Elaborador Oficial de Provas Discursivas da Fundação Cesgranrio para concursos da POLÍCIA CIVIL (cargos: Investigador, Inspetor, Papiloscopista, Escrivão, Agente).
 Crie UMA PROPOSTA INÉDITA DE REDAÇÃO DISSERTATIVO-ARGUMENTATIVA no padrão exato da Cesgranrio.
 Área: ${area}
-${eixo ? `Eixo Temático de Preferência: ${eixo}` : 'Eixos possíveis: Segurança Pública e Direitos Fundamentais, Inteligência Policial e Combate a Facções, Crimes Cibernéticos e Provas Digitais, Violência Contra a Mulher e Minorias, Cadeia de Custódia e Perícia Técnica, Sistema Prisional e Ressocialização, Princípios Constitucionais da Administração Policial.'}
+${eixo ? `Eixo Temático de Preferência: ${eixo}` : (/pol[ií]cia/i.test(area) ? 'Eixos possíveis: Segurança Pública e Direitos Fundamentais, Inteligência Policial e Combate a Facções, Crimes Cibernéticos e Provas Digitais, Violência Contra a Mulher e Minorias, Cadeia de Custódia e Perícia Técnica, Sistema Prisional e Ressocialização, Princípios Constitucionais da Administração Policial.' : 'Eixos possíveis: Cidadania e Direitos Fundamentais, Tecnologia e Sociedade, Meio Ambiente e Sustentabilidade, Educação, Saúde Pública, Segurança Pública, Ética e Administração Pública, Desigualdade Social, Trabalho e Economia.')}
 
 Responda ESTRITAMENTE em formato JSON com o seguinte schema:
 {
@@ -111,15 +134,15 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema:
       "comoAplicar": "Aplicação sugerida"
     }
   ]
-}`;
+}`, banca, area);
 }
 
 export function buildCorrecaoPrompt({
   tema,
   texto,
   titulo,
-  banca = 'Cesgranrio',
-  concurso = 'Polícia Civil',
+  banca = 'Geral',
+  concurso = 'Concursos públicos',
   modo = 'completa',
   tempoGastoMinutos = 0,
 } = {}) {
@@ -182,7 +205,7 @@ DIRETRIZES DE EQUIDADE E REALISMO:
 `;
   }
 
-  return `Você é o Examinador-Chefe Oficial de Redação da Banca Fundação Cesgranrio, especialista em provas discursivas da POLÍCIA CIVIL e concursos públicos.
+  return applyBanca(`Você é o Examinador-Chefe Oficial de Redação da Banca Fundação Cesgranrio, especialista em provas discursivas da POLÍCIA CIVIL e concursos públicos.
 Avalie o texto do candidato com FIDELIDADE, RIGOR e CALIBRAGEM JUSTA.
 
 ${instrucaoModo}
@@ -251,7 +274,7 @@ Responda ESTRITAMENTE em formato JSON com o seguinte schema (SEM texto fora do J
       "comoAplicar": "Como articular este repertório neste tema específico da área policial"
     }
   ]
-}`;
+}`, banca, concurso);
 }
 
 export function parseJsonFromModel(text) {

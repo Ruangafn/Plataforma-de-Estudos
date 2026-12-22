@@ -156,7 +156,17 @@ async function postJsonToServer(url, body) {
   return resp.json();
 }
 
+function bancaAtual(fallback) {
+  try {
+    const b = (globalThis.ppBanca && globalThis.ppBanca()) || globalThis.localStorage?.getItem('pp_banca');
+    return b || fallback || 'Geral';
+  } catch (e) {
+    return fallback || 'Geral';
+  }
+}
+
 export async function gerarTema(body = {}) {
+  body = { ...(body || {}), banca: bancaAtual(body && body.banca) };
   if (await isServerAvailable()) {
     return postJsonToServer('/api/gerar-tema-redacao', body);
   }
@@ -178,13 +188,13 @@ export async function gerarTema(body = {}) {
 }
 
 export async function corrigirRedacao(body = {}) {
-  const payload = body || {};
+  const payload = { ...(body || {}), banca: bancaAtual() };
   const {
     tema,
     texto,
     titulo,
-    banca = 'Cesgranrio',
-    concurso = 'Polícia Civil',
+    banca = 'Geral',
+    concurso = 'Concursos públicos',
     modo = 'completa',
     tempoGastoMinutos = 0,
   } = payload;
@@ -249,9 +259,23 @@ export async function corrigirRedacao(body = {}) {
   }
 }
 
+// Geração genérica de conteúdo de estudo (resumos, flashcards) em JSON.
+// No GitHub Pages usa a IA do navegador (Firebase AI Logic); no AI Studio usa o servidor.
+export async function gerarEstudo(prompt = '') {
+  const texto = String(prompt || '').slice(0, 12000);
+  if (texto.trim().length < 20) throw new Error('Pedido muito curto para a IA.');
+  if (await isServerAvailable()) {
+    const r = await postJsonToServer('/api/gerar-estudo', { prompt: texto });
+    return parseJsonFromModel(r.text || '');
+  }
+  const { text } = await generateWithBrowserAI(texto);
+  return parseJsonFromModel(text);
+}
+
 export const studyAI = {
   gerarTema,
   corrigirRedacao,
+  gerarEstudo,
 };
 
 if (typeof window !== 'undefined') {
