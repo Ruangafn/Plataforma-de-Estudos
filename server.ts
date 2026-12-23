@@ -86,6 +86,7 @@ async function generateWithGemini(
   timeoutMs = 8500,
   responseMimeType = 'application/json'
 ): Promise<{ text: string; model: string }> {
+  let cota = false;
   for (const modelName of GEMINI_CANDIDATE_MODELS) {
     let timer: NodeJS.Timeout | null = null;
     try {
@@ -105,13 +106,16 @@ async function generateWithGemini(
       }
       console.warn(`[IA Servidor] Modelo ${modelName} falhou: resposta vazia recebida.`);
     } catch (err: any) {
+      if (err?.status === 429 || /\b429\b|quota|RESOURCE_EXHAUSTED/i.test(String(err?.message))) cota = true;
       console.warn(`[IA Servidor] Modelo ${modelName} falhou: ${err?.message || String(err)}`);
       continue;
     } finally {
       if (timer) clearTimeout(timer);
     }
   }
-  throw new Error('Serviço de IA indisponível temporariamente');
+  const falha: any = new Error(cota ? 'Limite de uso da IA atingido.' : 'Serviço de IA indisponível temporariamente');
+  falha.cota = cota;
+  throw falha;
 }
 
 // Health check endpoint
@@ -153,10 +157,10 @@ app.post('/api/gerar-estudo', aiRateLimiter, async (req, res) => {
   if (prompt.trim().length < 20) return res.status(400).json({ error: 'Pedido muito curto.' });
   try {
     if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY ausente.');
-    const { text, model } = await generateWithGemini(prompt, 25000, 'application/json');
+    const { text, model } = await generateWithGemini(prompt, 20000, 'application/json');
     return res.json({ success: true, origem: model, text });
   } catch (err: any) {
-    return res.status(503).json({ error: err?.message || 'IA indisponível' });
+    return res.status(err?.cota ? 429 : 503).json({ error: err?.message || 'IA indisponível' });
   }
 });
 
