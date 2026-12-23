@@ -32,12 +32,48 @@ function notifyUser(msg) {
   }
 }
 
+// Erro com código e texto simples para o aluno. Códigos: offline, cota, chave, appcheck, tempo, cancelado, json, fora, pedido
+const MENSAGENS = {
+  offline: 'Sem internet. O que você já gerou continua disponível neste aparelho.',
+  cota: 'A IA atingiu o limite de agora. Tente mais tarde; seus materiais e flashcards continuam funcionando.',
+  chave: 'A IA não está configurada neste site.',
+  appcheck: 'O navegador não passou na verificação de segurança da IA (App Check). Desative bloqueadores para este site, recarregue a página e tente de novo.',
+  tempo: 'A IA demorou demais para responder. Tente de novo; se repetir, desative bloqueadores para este site.',
+  cancelado: 'Pedido cancelado.',
+  json: 'A resposta da IA veio incompleta. Tente de novo.',
+  fora: 'A IA está fora do ar. Tente de novo em alguns minutos.',
+  pedido: 'Pedido muito curto para a IA.',
+};
+
+export class ErroIA extends Error {
+  constructor(codigo, detalhe) {
+    super(MENSAGENS[codigo] || MENSAGENS.fora);
+    this.name = 'ErroIA';
+    this.codigo = codigo;
+    this.detalhe = detalhe ? String(detalhe).slice(0, 300) : '';
+  }
+}
+
+function classificarErro(err) {
+  if (err instanceof ErroIA) return err;
+  const status = Number(err?.status || err?.customErrorData?.status) || 0;
+  const texto = `${err?.code || ''} ${err?.message || String(err)}`;
+  if (err?.name === 'AbortError') return new ErroIA('cancelado', texto);
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return new ErroIA('offline', texto);
+  if (status === 429 || /\b429\b|quota|RESOURCE_EXHAUSTED|limite de requisi/i.test(texto)) return new ErroIA('cota', texto);
+  if (/app.?check|recaptcha|unauthenticated|\b401\b/i.test(texto)) return new ErroIA('appcheck', texto);
+  if (/api.?key|API_KEY|no-api-key|api-not-enabled|SERVICE_DISABLED/i.test(texto)) return new ErroIA('chave', texto);
+  if (status === 403 || /\b403\b|PERMISSION_DENIED/i.test(texto)) return new ErroIA('appcheck', texto);
+  if (/timeout|timed out/i.test(texto)) return new ErroIA('tempo', texto);
+  return new ErroIA('fora', texto);
+}
+
 function getFirebaseAppInstance() {
   if (syncedFirebaseApp) return syncedFirebaseApp;
   return getApp();
 }
 
-function ensureAppCheckForBrowserAI() {
+function ensureAppCheckForBrowserAI(silencioso = false) {
   if (appCheckInitialized) return true;
 
   const configMap = /** @type {Record<string, any>} */ (firebaseConfig);
@@ -47,7 +83,7 @@ function ensureAppCheckForBrowserAI() {
       : '';
 
   if (!siteKey) {
-    notifyUser(
+    if (!silencioso) notifyUser(
       'A IA no navegador precisa ser ativada com Firebase App Check.\n\n' +
         'Configure a chave "recaptchaEnterpriseSiteKey" no arquivo firebase-applet-config.json e ative o Firebase AI Logic + App Check no console do projeto para usar a IA sem servidor.'
     );
@@ -55,10 +91,14 @@ function ensureAppCheckForBrowserAI() {
   }
 
   const fbApp = getFirebaseAppInstance();
-  initializeAppCheck(fbApp, {
-    provider: new ReCaptchaEnterpriseProvider(siteKey),
-    isTokenAutoRefreshEnabled: true,
-  });
+  try {
+    initializeAppCheck(fbApp, {
+      provider: new ReCaptchaEnterpriseProvider(siteKey),
+      isTokenAutoRefreshEnabled: true,
+    });
+  } catch (err) {
+    if (!/already/i.test(`${err?.code || ''} ${err?.message || ''}`)) throw new ErroIA('appcheck', err?.message);
+  }
   appCheckInitialized = true;
   return true;
 }
@@ -71,9 +111,10 @@ function getBrowserAI() {
   return browserAIInstance;
 }
 
-async function generateWithBrowserAI(prompt) {
-  ensureAppCheckForBrowserAI();
+async function generateWithBrowserAI(prompt, { signal, silencioso = false } = {}) {
+  if (!ensureAppCheckForBrowserAI(silencioso)) throw new ErroIA('chave', 'recaptchaEnterpriseSiteKey ausente');
   const ai = getBrowserAI();
+  let ultimoErro = null;
 
   for (const modelName of BROWSER_CANDIDATE_MODELS) {
     try {
@@ -81,18 +122,34 @@ async function generateWithBrowserAI(prompt) {
         model: modelName,
         generationConfig: { responseMimeType: 'application/json' },
       });
-      const result = await model.generateContent(prompt);
+      const result = await model.generateContent(prompt, signal ? { signal } : undefined);
       const text = result?.response?.text?.();
       if (text) {
         return { text, model: modelName };
       }
+      ultimoErro = ultimoErro || new ErroIA('json', 'resposta vazia');
       console.warn(`[IA Navegador] Modelo ${modelName} falhou: resposta vazia recebida.`);
     } catch (err) {
       console.warn(`[IA Navegador] Modelo ${modelName} falhou: ${err?.message || String(err)}`);
+      if (signal?.aborted) throw new ErroIA('cancelado');
+      const erro = classificarErro(err);
+      // o motivo mais útil para o aluno é a cota; os demais ficam com o primeiro erro visto
+      if (!ultimoErro || erro.codigo === 'cota') ultimoErro = erro;
+      if (erro.codigo === 'offline' || erro.codigo === 'appcheck' || erro.codigo === 'chave') break;
     }
   }
 
-  throw new Error('Serviço de IA no navegador indisponível temporariamente.');
+  throw ultimoErro || new ErroIA('fora');
+}
+
+// Tema e correção de redação: sem resposta em 45 s, desiste e usa o plano B (catálogo / analisador), em vez de esperar para sempre.
+async function comTempo(promessa, ms = 45000) {
+  let relogio;
+  try {
+    return await Promise.race([promessa, new Promise((_, reject) => { relogio = setTimeout(() => reject(new ErroIA('tempo')), ms); })]);
+  } finally {
+    clearTimeout(relogio);
+  }
 }
 
 async function isServerAvailable() {
@@ -126,7 +183,8 @@ async function isServerAvailable() {
       }
 
       const data = await resp.json().catch(() => null);
-      const ok = Boolean(data && data.status === 'ok');
+      // Sem chave no servidor ele responde "ok", mas não gera nada: nesse caso usa a IA do navegador.
+      const ok = Boolean(data && data.status === 'ok' && data.geminiConfigured === true);
       serverAvailableMemo = ok;
       return ok;
     } catch {
@@ -141,16 +199,19 @@ async function isServerAvailable() {
   return serverCheckInFlight;
 }
 
-async function postJsonToServer(url, body) {
+async function postJsonToServer(url, body, signal) {
   const resp = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body || {}),
+    ...(signal ? { signal } : {}),
   });
 
   if (!resp.ok) {
     const errJson = await resp.json().catch(() => ({}));
-    throw new Error(errJson.error || `Erro HTTP ${resp.status}`);
+    const err = new Error(errJson.error || `Erro HTTP ${resp.status}`);
+    err.status = resp.status;
+    throw err;
   }
 
   return resp.json();
@@ -173,7 +234,7 @@ export async function gerarTema(body = {}) {
 
   try {
     const prompt = buildTemaPrompt(body || {});
-    const { text, model } = await generateWithBrowserAI(prompt);
+    const { text, model } = await comTempo(generateWithBrowserAI(prompt));
     const temaGerado = normalizeTemaResponse(parseJsonFromModel(text));
 
     return {
@@ -228,7 +289,7 @@ export async function corrigirRedacao(body = {}) {
       tempoGastoMinutos,
     });
 
-    const { text, model } = await generateWithBrowserAI(prompt);
+    const { text, model } = await comTempo(generateWithBrowserAI(prompt));
     const resultadoJson = normalizeCorrecaoResponse(parseJsonFromModel(text), {
       tituloFinal,
       estimativaLinhas,
@@ -259,17 +320,69 @@ export async function corrigirRedacao(body = {}) {
   }
 }
 
-// Geração genérica de conteúdo de estudo (resumos, flashcards) em JSON.
-// No GitHub Pages usa a IA do navegador (Firebase AI Logic); no AI Studio usa o servidor.
-export async function gerarEstudo(prompt = '') {
-  const texto = String(prompt || '').slice(0, 12000);
-  if (texto.trim().length < 20) throw new Error('Pedido muito curto para a IA.');
+async function textoDaIA(prompt, signal) {
   if (await isServerAvailable()) {
-    const r = await postJsonToServer('/api/gerar-estudo', { prompt: texto });
-    return parseJsonFromModel(r.text || '');
+    try {
+      const r = await postJsonToServer('/api/gerar-estudo', { prompt }, signal);
+      if (r && r.text) return r.text;
+      console.warn('[IA] Servidor respondeu vazio; tentando a IA do navegador.');
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      console.warn(`[IA] Servidor falhou (${err?.message || err}); tentando a IA do navegador.`);
+    }
   }
-  const { text } = await generateWithBrowserAI(texto);
-  return parseJsonFromModel(text);
+  return (await generateWithBrowserAI(prompt, { signal, silencioso: true })).text;
+}
+
+// Ponto único para conteúdo de estudo (resumo, questões, flashcards, mapa, dúvida) em JSON.
+// No GitHub Pages usa a IA do navegador (Firebase AI Logic); com servidor e chave, usa o servidor.
+// opcoes: { signal, tempoMs = 45000, validar(dados) -> dados limpos | null }
+// Falhas chegam como ErroIA (campo codigo). Se o JSON vier ruim, tenta mais uma vez dentro do mesmo tempo.
+export async function gerarEstudo(prompt = '', { signal, tempoMs = 45000, validar } = {}) {
+  const texto = String(prompt || '').slice(0, 12000);
+  if (texto.trim().length < 20) throw new ErroIA('pedido');
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new ErroIA('offline');
+  if (signal?.aborted) throw new ErroIA('cancelado');
+
+  const controle = new AbortController();
+  let motivo = null;
+  let interromper;
+  const parada = new Promise((_, reject) => {
+    interromper = (codigo) => {
+      motivo = codigo;
+      reject(new ErroIA(codigo));
+      controle.abort();
+    };
+  });
+  const cancelar = () => interromper('cancelado');
+  signal?.addEventListener('abort', cancelar, { once: true });
+  const relogio = setTimeout(() => interromper('tempo'), tempoMs);
+
+  const trabalho = (async () => {
+    for (let tentativa = 0; tentativa < 2; tentativa++) {
+      const pedido = tentativa ? `${texto}\n\nATENÇÃO: responda SOMENTE com JSON válido e completo, no formato pedido, sem texto fora do JSON.` : texto;
+      const bruto = await textoDaIA(pedido, controle.signal);
+      try {
+        const dados = parseJsonFromModel(bruto);
+        const limpo = validar ? validar(dados) : dados;
+        if (limpo) return limpo;
+        console.warn('[IA] Resposta fora do formato esperado.');
+      } catch (err) {
+        console.warn(`[IA] JSON inválido: ${err?.message || err}`);
+      }
+    }
+    throw new ErroIA('json');
+  })();
+  trabalho.catch(() => {}); // se o tempo acabar antes, a falha tardia não vira erro solto no console
+
+  try {
+    return await Promise.race([trabalho, parada]);
+  } catch (err) {
+    throw motivo ? new ErroIA(motivo) : classificarErro(err);
+  } finally {
+    clearTimeout(relogio);
+    signal?.removeEventListener('abort', cancelar);
+  }
 }
 
 export const studyAI = {

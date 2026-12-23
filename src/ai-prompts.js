@@ -286,7 +286,15 @@ export function parseJsonFromModel(text) {
     .replace(/^```(?:json)?\s*/i, '')
     .replace(/\s*```$/i, '')
     .trim();
-  return JSON.parse(withoutFences);
+  try {
+    return JSON.parse(withoutFences);
+  } catch (err) {
+    // às vezes o modelo escreve uma frase antes ou depois do JSON
+    const i = withoutFences.search(/[{[]/);
+    const j = Math.max(withoutFences.lastIndexOf('}'), withoutFences.lastIndexOf(']'));
+    if (i < 0 || j <= i) throw err;
+    return JSON.parse(withoutFences.slice(i, j + 1));
+  }
 }
 
 export function normalizeTemaResponse(rawTema) {
