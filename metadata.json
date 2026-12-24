@@ -1,6 +1,6 @@
 {
-  "name": "StudyPlanner PRO - Mentoria & Ciclo de Estudos",
-  "description": "Plataforma completa de organização de estudos com metodologia de mentoria, ciclo inteligente de teoria/revisão/questões, edital verticalizado, rever assuntos, replanejamento, caderno de erros e correção analítica de redação padrão Cesgranrio.",
+  "name": "Rota da Posse - Ciclo de estudos para concursos",
+  "description": "Plataforma completa de organização de estudos com metodologia de mentoria, ciclo inteligente de teoria/revisão/questões, edital verticalizado, rever assuntos, replanejamento, caderno de erros e correção de redação para qualquer banca.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
