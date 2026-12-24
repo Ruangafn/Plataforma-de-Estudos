@@ -256,7 +256,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`StudyPlanner PRO server rodando em http://0.0.0.0:${PORT}`);
+    console.log(`Rota da Posse server rodando em http://0.0.0.0:${PORT}`);
   });
 }
 

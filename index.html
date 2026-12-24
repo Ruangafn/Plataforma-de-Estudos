@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<!-- publicado em 24/12/2026 - cadernos TEC -->
+<!-- publicado em 24/12/2026 - novo nome -->
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyPlanner PRO - Mentoria & Ciclo de Estudos</title>
-    <meta name="description" content="Plataforma completa de organização de estudos com metodologia de mentoria, ciclo inteligente de teoria/revisão/questões, edital verticalizado, rever assuntos, replanejamento, caderno de erros e correção analítica de redação padrão Cesgranrio.">
-    <meta property="og:title" content="StudyPlanner PRO - Mentoria & Ciclo de Estudos">
-    <meta property="og:description" content="Plataforma completa de organização de estudos com metodologia de mentoria, ciclo inteligente de teoria/revisão/questões, edital verticalizado, rever assuntos, replanejamento, caderno de erros e correção analítica de redação padrão Cesgranrio.">
+    <title>Rota da Posse - Ciclo de estudos para concursos</title>
+    <meta name="description" content="Plataforma completa de organização de estudos com metodologia de mentoria, ciclo inteligente de teoria/revisão/questões, edital verticalizado, rever assuntos, replanejamento, caderno de erros e correção de redação para qualquer banca.">
+    <meta property="og:title" content="Rota da Posse - Ciclo de estudos para concursos">
+    <meta property="og:description" content="Plataforma completa de organização de estudos com metodologia de mentoria, ciclo inteligente de teoria/revisão/questões, edital verticalizado, rever assuntos, replanejamento, caderno de erros e correção de redação para qualquer banca.">
     <style>
         :root {
             --bg-main: #131318; --bg-panel: #1e1e26; --bg-card: #272732; --bg-table-row: #23232c;
@@ -612,7 +612,7 @@
     <header>
         <div class="logo">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary)"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            StudyPlanner PRO
+            Rota da Posse
         </div>
         <div class="nav-tabs" style="scrollbar-width: none;">
             <div class="nav-tab active" onclick="switchTab('dashboard')">📊 Dashboard & Raio-X</div>
@@ -1694,7 +1694,7 @@
                     const parsed = JSON.parse(e.target.result);
                     const dados = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
                     const erro = (function(d){
-                        if (!d || typeof d !== 'object' || Array.isArray(d)) return 'o arquivo não contém dados do planner';
+                        if (!d || typeof d !== 'object' || Array.isArray(d)) return 'o arquivo não contém dados de estudo';
                         if (!Array.isArray(d.subjects)) return 'a lista de disciplinas está ausente ou corrompida';
                         for (const s of d.subjects) {
                             if (!s || typeof s !== 'object' || typeof s.name !== 'string' || (s.topics !== undefined && !Array.isArray(s.topics))) return 'há disciplinas com formato inválido';
@@ -7045,7 +7045,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
     if (header){
       var b = document.createElement('button'); b.id='pp-burger'; b.title='Menu'; b.textContent='☰';
       b.onclick=function(){ document.body.classList.toggle('pp-nav-open'); };
-      var brand = document.createElement('div'); brand.id='pp-brand'; brand.innerHTML='<b>StudyPlanner PRO</b><span id="pp-brand-view"></span>';
+      var brand = document.createElement('div'); brand.id='pp-brand'; brand.innerHTML='<b>Rota da Posse</b><span id="pp-brand-view"></span>';
       var left = document.createElement('div'); left.id='pp-left'; left.appendChild(b); left.appendChild(brand);
       header.prepend(left);
       var acts = header.querySelector('.header-actions');
@@ -7071,7 +7071,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
   function renderSidebar(){
     var s = stats(), el = $('#pp-sidebar'); if (!el) return;
     var bv = $('#pp-brand-view'); if (bv){ var lbl=''; MENU.forEach(function(g){ g[1].forEach(function(it){ if(it[0]===current) lbl=it[1]+' '+it[2]; }); }); bv.textContent = lbl; }
-    el.innerHTML = '<div class="pp-logo"><i>S</i>StudyPlanner PRO</div>' +
+    el.innerHTML = '<div class="pp-logo"><i>R</i>Rota da Posse</div>' +
       '<div class="pp-level" onclick="switchTab(\'pp-conquistas\')"><div class="top"><span>NÍVEL <b>'+s.lvl+'</b> · '+s.name+'</span><span>🔥 '+s.streak+'d</span></div>' +
       '<div class="pp-bar"><span style="width:'+pct(s.into,250)+'%"></span></div><div class="pp-muted" style="margin-top:6px;font-size:11px">'+s.xp+' XP · faltam '+(250-s.into)+' para o próximo nível</div></div>' +
       MENU.map(function(g){ return '<div class="pp-group">'+g[0]+'</div>' + g[1].map(function(it){
