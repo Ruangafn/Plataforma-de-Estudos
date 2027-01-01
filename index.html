@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- publicado em 01/01/2027 - concursos em Materiais, metas enxutas, calendário dom-sáb -->
+<!-- publicado em 01/01/2027 - redação em passos, simulados por concurso, cadernos e ajuda -->
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -1008,32 +1008,12 @@
         <section id="view-simulados" class="view-section">
             <div class="controls-header">
                 <div>
-                    <h2>📝 Controle de Simulados & Metas</h2>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Acompanhe seu desempenho nos simulados da banca (suporte a correção Cespe de 1 errada anula 1 certa), metas de nota de corte e radar por matéria.</p>
+                    <h2>📝 Simulados</h2>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Registre suas notas e acompanhe se está chegando na meta.</p>
                 </div>
-                <button class="btn btn-primary" onclick="openSimuladoModal()">+ Registrar Simulado</button>
+                <button class="btn btn-primary" id="sim-btn-novo" onclick="openSimuladoModal()">+ Registrar simulado</button>
             </div>
-
-            <!-- KPIs Simulados -->
-            <div class="kpi-mini-grid">
-                <div class="kpi-mini-card">
-                    <span class="kpi-mini-title">📊 Média Geral</span>
-                    <span class="kpi-mini-val" id="sim-kpi-media">0,0%</span>
-                </div>
-                <div class="kpi-mini-card" style="border-left: 3px solid #10b981;">
-                    <span class="kpi-mini-title">🏆 Melhor Pontuação</span>
-                    <span class="kpi-mini-val" id="sim-kpi-best" style="color: #34d399;">0,0%</span>
-                </div>
-                <div class="kpi-mini-card" style="border-left: 3px solid #3b82f6;">
-                    <span class="kpi-mini-title">🎯 Meta Almejada</span>
-                    <span class="kpi-mini-val" id="sim-kpi-meta" style="color: #60a5fa;">75,0%</span>
-                </div>
-                <div class="kpi-mini-card">
-                    <span class="kpi-mini-title">📝 Total Realizados</span>
-                    <span class="kpi-mini-val" id="sim-kpi-count">0</span>
-                </div>
-            </div>
-
+            <div id="sim-topo"></div>
             <div id="simulados-cards-container" style="display: flex; flex-direction: column; gap: 20px;"></div>
         </section>
 
@@ -1042,66 +1022,21 @@
             <div class="controls-header">
                 <div>
                     <h2>✍️ Redação</h2>
-                    <p style="color: var(--text-secondary); font-size: 14px;">Escreva redações completas ou treine por partes (introdução, desenvolvimento e conclusão). A IA corrige e dá nota de 0 a 100.</p>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Escolha o tema, escreva e envie. A IA dá nota de 0 a 100 e mostra o que melhorar.</p>
                 </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button id="btn-redacao-memorize" class="btn btn-outline" style="border-color: rgba(16, 185, 129, 0.55); color: #34d399;" onclick="openRedacaoMemorizeView()">🎮 Memorizar Modelos</button>
+                    <button id="btn-redacao-new" class="btn btn-primary" onclick="startNewRedacao()">✍️ Escrever</button>
                     <button id="btn-redacao-history" class="btn btn-outline" onclick="openRedacaoHistoryView()">📜 Histórico (<span id="redacao-header-count">0</span>)</button>
-                    <button class="btn btn-outline" onclick="openCesgranrioRubricModal()">📖 Critérios gerais</button>
-                    <button id="btn-redacao-new" class="btn btn-primary" onclick="startNewRedacao()">+ Nova Redação</button>
+                    <button id="btn-redacao-memorize" class="btn btn-outline" onclick="openRedacaoMemorizeView()">🎮 Memorizar modelos</button>
+                    <button class="btn btn-outline" onclick="openCesgranrioRubricModal()">📖 Critérios</button>
                 </div>
             </div>
-
-            <!-- BANNER DE INFORMAÇÃO -->
-            <div style="background: linear-gradient(90deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.08)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                    
-                </div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    
-                    <button class="btn btn-outline" style="font-size: 12px; padding: 6px 12px;" onclick="toggleEditalPolicialGuia()" id="btn-toggle-edital-guia">
-                        📋 Critérios gerais ▼
-                    </button>
-                    <button class="btn btn-outline" style="font-size: 12px; padding: 6px 12px; color: #60a5fa; border-color: rgba(59, 130, 246, 0.4);" onclick="gerarTemaPolicialAutomatico()">
-                        ✨ Gerar Novo Tema (IA)
-                    </button>
-                </div>
+            <div class="kpi-mini-grid" id="red-kpis" style="display: none;">
+                <div class="kpi-mini-card"><span class="kpi-mini-title">📊 Média</span><span class="kpi-mini-val" id="red-kpi-media" style="color: #60a5fa;">-- / 100</span></div>
+                <div class="kpi-mini-card" style="border-left: 3px solid #10b981;"><span class="kpi-mini-title">🏆 Maior nota</span><span class="kpi-mini-val" id="red-kpi-best" style="color: #34d399;">-- / 100</span></div>
+                <div class="kpi-mini-card"><span class="kpi-mini-title">📝 Redações corrigidas</span><span class="kpi-mini-val" id="red-kpi-count">0</span></div>
             </div>
-
-            <!-- CRITERIOS GERAIS DE REDACAO (padrao geral) -->
-            <div id="box-edital-policia-civil" style="display: none; background: var(--bg-panel); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px;">
-                    <div><h3 style="margin-bottom: 2px; font-size: 16px; color: #60a5fa;">📋 Critérios gerais de uma redação</h3><span style="font-size: 12px; color: var(--text-secondary);">Padrão geral, usado pela maioria das bancas. A pontuação, o número de linhas e as regras de eliminação mudam de banca para banca: confira sempre o edital do seu concurso.</span></div>
-                    <button class="btn btn-outline btn-icon" style="font-size: 12px; padding: 4px 8px;" onclick="toggleEditalPolicialGuia()">✕</button>
-                </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;"><div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #3b82f6;"><div style="font-size: 12px; font-weight: 700; color: #60a5fa;">1. Tema</div><div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Responder exatamente ao que a proposta pede, sem fugir nem tangenciar.</div></div><div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #10b981;"><div style="font-size: 12px; font-weight: 700; color: #34d399;">2. Estrutura</div><div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Texto dissertativo-argumentativo: introdução com tese, desenvolvimento e conclusão.</div></div><div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #f59e0b;"><div style="font-size: 12px; font-weight: 700; color: #fbbf24;">3. Coesão</div><div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Ligar ideias e parágrafos com conectivos variados, sem repetições.</div></div><div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #8b5cf6;"><div style="font-size: 12px; font-weight: 700; color: #a78bfa;">4. Argumentação</div><div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Argumentos consistentes, com repertório (dados, leis, autores, fatos).</div></div><div style="background: var(--bg-card); padding: 10px 12px; border-radius: 8px; border-left: 3px solid #ef4444;"><div style="font-size: 12px; font-weight: 700; color: #f87171;">5. Norma-padrão</div><div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Gramática: concordância, regência, crase, pontuação e ortografia.</div></div></div>
-                <div id="edital-policia-temas-chips" style="display:none"></div>
-            </div>
-
-            <!-- KPIs Redação -->
-            <div class="kpi-mini-grid">
-                <div class="kpi-mini-card">
-                    <span class="kpi-mini-title">📊 Média Geral das Redações</span>
-                    <span class="kpi-mini-val" id="red-kpi-media" style="color: #60a5fa;">-- / 100</span>
-                </div>
-                <div class="kpi-mini-card" style="border-left: 3px solid #10b981;">
-                    <span class="kpi-mini-title">🏆 Maior Nota Obtida</span>
-                    <span class="kpi-mini-val" id="red-kpi-best" style="color: #34d399;">-- / 100</span>
-                </div>
-                <div class="kpi-mini-card" style="border-left: 3px solid #f59e0b;">
-                    <span class="kpi-mini-title">🎯 Meta sugerida</span>
-                    <span class="kpi-mini-val" style="color: #fbbf24;">70 / 100</span>
-                </div>
-                <div class="kpi-mini-card">
-                    <span class="kpi-mini-title">📝 Redações Avaliadas</span>
-                    <span class="kpi-mini-val" id="red-kpi-count">0</span>
-                </div>
-            </div>
-
-            <!-- CONTAINER DINÂMICO DE CONTEÚDO (EDITOR / RELATÓRIO / HISTÓRICO) -->
-            <div id="redacao-dynamic-view">
-                <!-- Renderizado via JavaScript: renderRedacaoEditor() ou renderRedacaoReport() ou renderRedacaoHistory() -->
-            </div>
+            <div id="redacao-dynamic-view"></div>
         </section>
 
     </main>
@@ -4769,36 +4704,17 @@
             const container = document.getElementById('simulados-cards-container');
             if (!container) return;
 
-            const simulados = appData.simulados || [];
-
-            // KPIs
-            const totalSims = simulados.length;
-            let sumPct = 0;
-            let bestPct = 0;
-
-            simulados.forEach(s => {
-                sumPct += s.scorePct;
-                if (s.scorePct > bestPct) bestPct = s.scorePct;
-            });
-
-            const avgPct = totalSims > 0 ? (sumPct / totalSims) : 0;
-            const targetPct = (appData.editalMeta && appData.editalMeta.targetExamScore) || 75.0;
-
-            const setKpi = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
-            setKpi('sim-kpi-media', `${avgPct.toFixed(1)}%`);
-            setKpi('sim-kpi-best', `${bestPct.toFixed(1)}%`);
-            setKpi('sim-kpi-meta', `${targetPct.toFixed(1)}%`);
-            setKpi('sim-kpi-count', totalSims);
-
+            const todos = appData.simulados || [], conc = window.ppConcNome ? window.ppConcNome() : '', cid = appData.conc ? appData.conc.ativo : '';
+            const simulados = todos.filter(x => window.__simTodos || !x.conc || x.conc === cid); // sem concurso = registrados antes das guias
+            const targetPct = window.ppSimMeta ? window.ppSimMeta() : 75;
+            const topo = document.getElementById('sim-topo'), btnNovo = document.getElementById('sim-btn-novo');
+            if (btnNovo) btnNovo.style.display = todos.length ? '' : 'none';
+            if (topo) topo.innerHTML = window.ppSimTopo ? window.ppSimTopo(simulados, todos.length - todos.filter(x => !x.conc || x.conc === cid).length, conc) : '';
             if (simulados.length === 0) {
                 container.innerHTML = `
-                    <div style="padding: 50px 20px; text-align: center; color: var(--text-secondary); background: rgba(0,0,0,0.15); border: 1px dashed var(--border-color); border-radius: 12px;">
-                        <span style="font-size: 32px; display: block; margin-bottom: 10px;">📝</span>
-                        <h4 style="font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">Nenhum Simulado Registrado</h4>
-                        <p style="font-size: 13px; margin-bottom: 16px;">Monitore seu desempenho nos simulados da banca, pontuação líquida e pontos fracos por matéria.</p>
-                        <button class="btn btn-primary" onclick="openSimuladoModal()">+ Registrar Meu Primeiro Simulado</button>
-                    </div>
-                `;
+                    <div class="pp-card pp-empty"><div class="big">📝</div><h3>Nenhum simulado registrado</h3>
+                        <p class="pp-muted">Fez um simulado? Registre a nota para ver sua evolução. Dá para usar a regra do Cebraspe, em que uma errada anula uma certa.</p>
+                        <div class="pp-actions" style="justify-content:center"><button class="pmb main" onclick="openSimuladoModal()">+ Registrar simulado</button></div></div>`;
                 return;
             }
 
@@ -4822,9 +4738,9 @@
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
                             <div>
                                 <span style="font-size: 12px; color: var(--color-primary); font-weight: bold;">
-                                    ${sim.banca || 'Simulado Oficial'} • ${isCespe ? 'Critério Cebraspe (1 Errada anula 1 Certa)' : 'Múltipla Escolha'}
+                                    ${escErro(sim.banca || 'Simulado')} • ${isCespe ? 'Critério Cebraspe (1 Errada anula 1 Certa)' : 'Múltipla Escolha'}
                                 </span>
-                                <h3 style="font-size: 18px; color: var(--text-primary); margin-top: 2px;">${sim.name}</h3>
+                                <h3 style="font-size: 18px; color: var(--text-primary); margin-top: 2px;">${escErro(sim.name)}</h3>
                                 <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Data de realização: ${sim.date}</div>
                             </div>
 
@@ -4904,9 +4820,9 @@
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-card); padding: 4px 8px; border-radius: 6px;">
                         <span style="font-size: 12px; font-weight: 600; color: var(--text-primary); flex: 1;">${s.name}</span>
                         <div style="display: flex; align-items: center; gap: 4px;">
-                            <input type="number" class="modal-sim-sub-correct" data-sub-name="${s.name}" placeholder="Acertos" style="width: 70px; padding: 4px 6px; font-size: 11px;" value="10">
+                            <input type="number" class="modal-sim-sub-correct" data-sub-name="${s.name}" placeholder="Acertos" style="width: 70px; padding: 4px 6px; font-size: 11px;" value="">
                             <span style="font-size: 11px; color: var(--text-secondary);">/</span>
-                            <input type="number" class="modal-sim-sub-total" data-sub-name="${s.name}" placeholder="Total" style="width: 70px; padding: 4px 6px; font-size: 11px;" value="15">
+                            <input type="number" class="modal-sim-sub-total" data-sub-name="${s.name}" placeholder="Total" style="width: 70px; padding: 4px 6px; font-size: 11px;" value="">
                         </div>
                     </div>
                 `).join('');
@@ -4968,7 +4884,7 @@
             const breakdown = [];
             document.querySelectorAll('.modal-sim-sub-correct').forEach(inp => {
                 const subName = inp.dataset.subName;
-                const totInp = document.querySelector(`.modal-sim-sub-total[data-sub-name="${subName}"]`);
+                const totInp = inp.parentNode.querySelector('.modal-sim-sub-total');
                 const cVal = parseInt(inp.value) || 0;
                 const tVal = totInp ? (parseInt(totInp.value) || 0) : 0;
                 if (tVal > 0) {
@@ -4979,7 +4895,7 @@
             if (!Array.isArray(appData.simulados)) appData.simulados = [];
 
             appData.simulados.unshift({
-                id: generateId('sim'),
+                id: generateId('sim'), conc: appData.conc ? appData.conc.ativo : '',
                 name: name,
                 date: date,
                 banca: banca,
@@ -5118,7 +5034,7 @@
                 concurso: 'Treino Livre / Tema Personalizado',
                 eixo: 'Tema Aberto / Escolha do Aluno',
                 titulo: 'Inserir meu próprio tema de concurso (Treino Livre)',
-                descricaoMotivadora: `Digite a frase temática exata do seu edital, concurso ou simulação livre. A inteligência artificial da Cesgranrio corrigirá com rigor técnico oficial e calibragem justa (0 a 100 pontos).`,
+                descricaoMotivadora: `Digite a frase temática exata do seu edital, concurso ou simulação livre. A IA corrige e dá nota de 0 a 100.`,
                 linhasMin: 20,
                 linhasMax: 30
             }
@@ -5173,7 +5089,7 @@
                 if (tituloInput && temaId !== 'tema_custom') {
                     tituloInput.placeholder = `Tema selecionado: ${temaObj.titulo}`;
                 }
-                customAlert(`Tema da Polícia Civil carregado na folha: "${temaObj.titulo}". Escolha o modo de treino desejado (Redação Completa, Introdução, Desenvolvimento ou Conclusão) e comece a escrever!`);
+                customAlert(`Tema carregado na folha: "${temaObj.titulo}". Escolha o modo de treino desejado (Redação Completa, Introdução, Desenvolvimento ou Conclusão) e comece a escrever!`);
             }
         }
 
@@ -5195,17 +5111,17 @@
             if (modo === 'introducao') {
                 if (modoInfoEl) modoInfoEl.innerHTML = `🟡 <strong>Treino de Introdução:</strong> Redija 1 parágrafo (5 a 8 linhas) contendo Contextualização do Tema + Problematização + Tese Central com 2 núcleos argumentativos (D1 e D2).`;
                 if (textarea && !textarea.value.trim()) {
-                    textarea.placeholder = `Escreva seu parágrafo de INTRODUÇÃO aqui (5 a 8 linhas / ~50 a 80 palavras)...&#10;&#10;Dica do Examinador Cesgranrio:&#10;1. Contextualize o tema com fato atual, artigo da CF/88 ou reflexão filosófica.&#10;2. Apresente explicitamente a sua Tese.&#10;3. Antecipe os dois argumentos (D1 e D2) que serão defendidos.`;
+                    textarea.placeholder = `Escreva seu parágrafo de INTRODUÇÃO aqui (5 a 8 linhas / ~50 a 80 palavras)...&#10;&#10;Dica:&#10;1. Contextualize o tema com fato atual, artigo da CF/88 ou reflexão filosófica.&#10;2. Apresente explicitamente a sua Tese.&#10;3. Antecipe os dois argumentos (D1 e D2) que serão defendidos.`;
                 }
             } else if (modo === 'desenvolvimento') {
                 if (modoInfoEl) modoInfoEl.innerHTML = `🔵 <strong>Treino de Desenvolvimento:</strong> Redija 1 ou 2 parágrafos (12 a 18 linhas) com Tópico Frasal + Repertório Sociocultural Legitimado + Argumento de Causa/Consequência.`;
                 if (textarea && !textarea.value.trim()) {
-                    textarea.placeholder = `Escreva seu(s) parágrafo(s) de DESENVOLVIMENTO aqui (12 a 18 linhas / ~120 a 180 palavras)...&#10;&#10;Dica do Examinador Cesgranrio:&#10;1. Abra com tópico frasal categórico.&#10;2. Insira repertório produtivo e legitimado (ex: Art. 144 CF/88, Pacote Anticrime, pensador).&#10;3. Desenvolva o raciocínio com causas, impactos e desfecho reflexivo.`;
+                    textarea.placeholder = `Escreva seu(s) parágrafo(s) de DESENVOLVIMENTO aqui (12 a 18 linhas / ~120 a 180 palavras)...&#10;&#10;Dica:&#10;1. Abra com tópico frasal categórico.&#10;2. Insira repertório produtivo e legitimado (ex: Art. 144 CF/88, Pacote Anticrime, pensador).&#10;3. Desenvolva o raciocínio com causas, impactos e desfecho reflexivo.`;
                 }
             } else if (modo === 'conclusao') {
                 if (modoInfoEl) modoInfoEl.innerHTML = `🟢 <strong>Treino de Conclusão:</strong> Redija 1 parágrafo (5 a 8 linhas) com Conectivo Conclusivo (Portanto, Destarte, Infere-se) + Retomada da Tese + Síntese/Proposta consistente.`;
                 if (textarea && !textarea.value.trim()) {
-                    textarea.placeholder = `Escreva seu parágrafo de CONCLUSÃO aqui (5 a 8 linhas / ~50 a 80 palavras)...&#10;&#10;Dica do Examinador Cesgranrio:&#10;1. Inicie com operador argumentativo conclusivo (Portanto, Desse modo, Infere-se).&#10;2. Reafirme a tese defendida sem contradições.&#10;3. Proponha ação prática de órgãos públicos (Governo, Polícia Civil, Secretarias) com agente, ação, meio e efeito.`;
+                    textarea.placeholder = `Escreva seu parágrafo de CONCLUSÃO aqui (5 a 8 linhas / ~50 a 80 palavras)...&#10;&#10;Dica:&#10;1. Inicie com operador argumentativo conclusivo (Portanto, Desse modo, Infere-se).&#10;2. Reafirme a tese defendida sem contradições.&#10;3. Proponha ação prática de órgãos públicos (Governo, Polícia Civil, Secretarias) com agente, ação, meio e efeito.`;
                 }
             } else if (modo === 'livre') {
                 if (modoInfoEl) modoInfoEl.innerHTML = `✍️ <strong>Treino Livre:</strong> Escreva sobre qualquer assunto desejado, com extensão flexível e correção Cesgranrio adaptativa.`;
@@ -5213,7 +5129,7 @@
                     textarea.placeholder = `Digite seu texto livre para avaliação da banca Cesgranrio...`;
                 }
             } else {
-                if (modoInfoEl) modoInfoEl.innerHTML = `📑 <strong>Redação Completa:</strong> Padrão oficial da Polícia Civil (20 a 30 linhas / 4 parágrafos) avaliada na íntegra de 0 a 100 pontos.`;
+                if (modoInfoEl) modoInfoEl.innerHTML = `📑 <strong>Redação completa:</strong> 20 a 30 linhas, 4 parágrafos, nota de 0 a 100. Confira no edital o número de linhas da sua prova.`;
                 if (textarea && !textarea.value.trim()) {
                     textarea.placeholder = `Comece a redigir seu texto dissertativo-argumentativo completo aqui (20 a 30 linhas)...&#10;&#10;Estrutura Recomendada Cesgranrio:&#10;• Parágrafo 1: Introdução com contextualização e tese clara&#10;• Parágrafo 2: Desenvolvimento 1 (Argumento 1 + Repertório)&#10;• Parágrafo 3: Desenvolvimento 2 (Argumento 2 + Fundamentação)&#10;• Parágrafo 4: Conclusão com síntese e proposta consistente`;
                 }
@@ -5223,18 +5139,18 @@
         }
 
         async function gerarTemaPolicialAutomatico() {
-            customConfirm("Deseja que a Inteligência Artificial formule uma proposta temática inédita para a Polícia Civil no padrão oficial da Cesgranrio?", async () => {
+            customConfirm("Criar um tema novo com a IA para o seu concurso?", async () => {
                 const btnGerar = document.getElementById('btn-toggle-edital-guia');
                 const loadingCard = document.getElementById('red-loading-card');
                 const loadingText = document.getElementById('red-loading-status-text');
 
                 if (loadingCard) {
                     loadingCard.style.display = 'block';
-                    if (loadingText) loadingText.innerText = "Criando tema inédito da Polícia Civil no padrão Cesgranrio...";
+                    if (loadingText) loadingText.innerText = "Criando o tema...";
                 }
 
                 try {
-                    const data = await window.studyAI.gerarTema({ area: 'Polícia Civil' });
+                    const data = await window.studyAI.gerarTema({ area: (window.ppConcNome && window.ppConcNome()) || 'Concursos públicos' });
 
                     if (!data || !data.success || !data.tema) {
                         throw new Error("Formato inválido de tema retornado.");
@@ -5245,7 +5161,7 @@
                     const novoId = t.id || `tema_ia_${Date.now()}`;
                     const novoTemaObj = {
                         id: novoId,
-                        concurso: t.concurso || 'Polícia Civil (Cesgranrio)',
+                        concurso: t.concurso || 'Concurso público',
                         eixo: t.eixoTematico || 'Segurança Pública & Investigação',
                         titulo: t.tema,
                         descricaoMotivadora: `Texto I: ${t.textoMotivador1 || ''}\n\nTexto II: ${t.textoMotivador2 || ''}\n\nInstruções: ${t.instrucoes || ''}`,
@@ -5293,6 +5209,8 @@
             const kpiBestEl = document.getElementById('red-kpi-best');
             const headerCountEl = document.getElementById('redacao-header-count');
 
+            const kpisEl = document.getElementById('red-kpis');
+            if (kpisEl) kpisEl.style.display = totalCount ? '' : 'none'; // notas só depois da primeira redação
             if (kpiCountEl) kpiCountEl.innerText = totalCount;
             if (headerCountEl) headerCountEl.innerText = totalCount;
 
@@ -5383,16 +5301,21 @@
 
         function renderRedacaoEditor(container) {
             container.innerHTML = `
-                <div class="redacao-grid-layout">
-                    <!-- ÁREA DA FOLHA DE REDAÇÃO -->
-                    <div style="display: flex; flex-direction: column; gap: 14px;">
-
-                        <!-- SELETOR DE MODALIDADE DE TREINO (MODULAR / COMPLETA) -->
-                        <div class="panel" style="padding: 14px 18px; margin-bottom: 0;">
-                            <div style="font-size: 12px; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-                                <span>🎯 Escolha o Modo de Treino:</span>
-                                <span style="font-size: 11px; color: var(--text-secondary);">Treine por partes ou a dissertação completa</span>
-                            </div>
+                <div class="red-passos">
+                    <div class="panel red-passo">
+                        <h3><span class="red-n">1</span> Escolha o tema</h3>
+                        <select id="red-tema-select" aria-label="Tema da redação" style="width: 100%; font-size: 15px; min-height: 46px;" onchange="handleTemaChange(this.value)">
+                            ${TEMAS_CESGRANRIO.map(t => `<option value="${t.id}">${t.titulo}</option>`).join('')}
+                        </select>
+                        <div id="red-tema-custom-wrap" style="display: none; margin-top: 10px;">
+                            <label style="font-size: 13px; color: var(--text-secondary);">Escreva o seu tema:</label>
+                            <input type="text" id="red-tema-custom-input" placeholder="Ex.: Os desafios da segurança nas rodovias federais" style="width: 100%; margin-top: 4px;">
+                        </div>
+                        <div class="pm-row" style="margin-top: 12px;">
+                            <button type="button" class="pmb mini" onclick="openSelectedTemaMotivadores()">📄 Textos de apoio</button>
+                            <button type="button" class="pmb mini" onclick="gerarTemaPolicialAutomatico()">✨ Criar tema com IA</button>
+                        </div>
+                        <details class="red-mais"${currentTreinoModo === 'completa' ? '' : ' open'}><summary>Quero treinar só uma parte</summary>
                             <div class="treino-modos-bar">
                                 <button class="treino-modo-btn ${currentTreinoModo === 'completa' ? 'active' : ''}" data-modo="completa" onclick="setTreinoModo('completa')">
                                     📑 Redação Completa (20-30 lin)
@@ -5412,135 +5335,55 @@
                             </div>
 
                             <div id="treino-modo-info-badge" style="font-size: 12px; color: #cbd5e1; background: rgba(0,0,0,0.25); border-left: 3px solid #3b82f6; padding: 8px 12px; border-radius: 0 6px 6px 0;">
-                                📑 <strong>Redação Completa:</strong> Padrão oficial da Polícia Civil (20 a 30 linhas / 4 parágrafos) avaliada na íntegra de 0 a 100 pontos.
+                                📑 <strong>Redação completa:</strong> 20 a 30 linhas, 4 parágrafos, nota de 0 a 100. Confira no edital o número de linhas da sua prova.
                             </div>
+                        
+                        </details>
+                    </div>
+
+                    <div class="panel red-passo">
+                        <h3><span class="red-n">2</span> Escreva</h3>
+                        <div class="red-cont">
+                            <span>Linhas <strong id="red-stat-linhas-badge" style="padding: 2px 8px; border-radius: 6px;">0 / 30 linhas</strong></span>
+                            <span>Palavras <strong id="red-stat-palavras">0</strong></span>
+                            <span>Parágrafos <strong id="red-stat-paragrafos">0</strong></span>
+                            <span>⏱️ <strong id="red-timer-display" style="font-family: monospace;">00:00</strong>
+                                <button class="btn btn-outline btn-icon" onclick="toggleRedacaoTimer()" title="Iniciar ou pausar o tempo" id="red-timer-btn">▶</button>
+                                <button class="btn btn-outline btn-icon" onclick="resetRedacaoTimer()" title="Zerar o tempo">↺</button></span>
                         </div>
-
-                        <!-- SELETOR DE PROPOSTA TEMÁTICA DA POLÍCIA CIVIL -->
-                        <div class="panel" style="padding: 16px 20px; margin-bottom: 0;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-                                <label style="font-size: 13px; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.5px;">
-                                    📌 Tema de Prova (Polícia Civil & Cesgranrio):
-                                </label>
-                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                    <button class="btn btn-outline btn-icon" style="font-size: 12px; padding: 4px 10px;" onclick="openSelectedTemaMotivadores()">
-                                        📄 Ver Textos Motivadores
-                                    </button>
-                                    <button class="btn btn-outline btn-icon" style="font-size: 12px; padding: 4px 10px; color: #60a5fa;" onclick="gerarTemaPolicialAutomatico()">
-                                        ✨ Novo Tema (IA)
-                                    </button>
-                                </div>
-                            </div>
-                            <select id="red-tema-select" style="width: 100%; font-size: 14px; font-weight: 500;" onchange="handleTemaChange(this.value)">
-                                ${TEMAS_CESGRANRIO.map(t => `<option value="${t.id}">${t.concurso ? `[${t.concurso}] ` : ''}${t.titulo}</option>`).join('')}
-                            </select>
-
-                            <div id="red-tema-custom-wrap" style="display: none; margin-top: 10px;">
-                                <label style="font-size: 12px; color: var(--text-secondary);">Digite a frase temática livre do seu concurso:</label>
-                                <input type="text" id="red-tema-custom-input" placeholder="Ex: O papel da autoridade policial na garantia do Estado Democrático de Direito" style="width: 100%; margin-top: 4px;">
-                            </div>
-                        </div>
-
-                        <!-- BARRA DE FERRAMENTAS & ESTATÍSTICAS DA FOLHA -->
-                        <div style="background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-                            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-                                <!-- Contador de Linhas -->
-                                <div style="display: flex; align-items: center; gap: 6px;">
-                                    <span style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">LINHAS:</span>
-                                    <span id="red-stat-linhas-badge" style="background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 6px;">
-                                        0 / 30 linhas
-                                    </span>
-                                </div>
-
-                                <!-- Palavras -->
-                                <div style="font-size: 12px; color: var(--text-secondary);">
-                                    Palavras: <strong id="red-stat-palavras" style="color: var(--text-primary);">0</strong>
-                                </div>
-
-                                <!-- Parágrafos -->
-                                <div style="font-size: 12px; color: var(--text-secondary);">
-                                    Parágrafos: <strong id="red-stat-paragrafos" style="color: var(--text-primary);">0</strong>
-                                </div>
-
-                                <!-- Cronômetro da Redação -->
-                                <div style="display: flex; align-items: center; gap: 6px; background: var(--bg-card); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border-color);">
-                                    <span style="font-size: 12px; color: var(--text-secondary);">⏱️ Tempo:</span>
-                                    <span id="red-timer-display" style="font-family: monospace; font-size: 13px; font-weight: 700; color: #60a5fa;">00:00</span>
-                                    <button class="btn btn-outline btn-icon" style="padding: 2px 6px; font-size: 11px;" onclick="toggleRedacaoTimer()" title="Iniciar / Pausar Cronômetro" id="red-timer-btn">▶</button>
-                                    <button class="btn btn-outline btn-icon" style="padding: 2px 6px; font-size: 11px;" onclick="resetRedacaoTimer()" title="Zerar Cronômetro">↺</button>
-                                </div>
-                            </div>
-
-                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                <button class="btn btn-outline" style="font-size: 12px; padding: 6px 12px; color: #34d399; border-color: rgba(16, 185, 129, 0.4);" onclick="carregarExemploModelo()" title="Carrega um modelo nota 100 ajustado ao modo selecionado para testar">
-                                    ✨ Carregar Modelo Nota 100
-                                </button>
-                                <button class="btn btn-outline" style="font-size: 12px; padding: 6px 10px;" onclick="limparFolhaRedacao()" title="Limpar folha">
-                                    🗑️
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- CAMPO PARA TÍTULO (OPCIONAL) -->
-                        <div style="background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 18px;">
-                            <label style="font-size: 12px; color: var(--text-secondary); display: flex; justify-content: space-between;">
-                                <span>Título da Redação (Opcional na Cesgranrio):</span>
-                                <span style="font-size: 11px; opacity: 0.7;">Na Cesgranrio o título só é exigido se constar no comando</span>
-                            </label>
-                            <input type="text" id="red-titulo-input" placeholder="Ex: A necessária modernização da polícia judiciária no Estado Democrático" style="width: 100%; margin-top: 4px; font-weight: 600;">
-                        </div>
-
-                        <!-- FOLHA OFICIAL CESGRANRIO (30 LINHAS COM RÉGUA) -->
                         <div class="folha-redacao-box">
                             <div class="folha-redacao-numeros" id="folha-numeros-regua">
                                 ${Array.from({ length: 30 }, (_, i) => `<div>${i + 1 < 10 ? '0' + (i + 1) : i + 1}</div>`).join('')}
                             </div>
                             <textarea id="red-texto-textarea" class="folha-textarea" placeholder="Comece a redigir seu texto dissertativo-argumentativo aqui (20 a 30 linhas)...&#10;&#10;Dica Cesgranrio: Inicie com introdução apresentando o tema e a tese. Redija dois parágrafos de desenvolvimento consistentes com repertório legitimado e conectivos. Finalize com um parágrafo conclusivo articulado." oninput="updateEssayStats()"></textarea>
                         </div>
+                    
+                        <details class="red-mais"><summary>Título, modelo pronto e limpar</summary>
+                            <label style="font-size: 13px; color: var(--text-secondary);">Título (só use se a prova pedir)</label>
+                            <input type="text" id="red-titulo-input" placeholder="Opcional" style="width: 100%; margin: 4px 0 12px;">
+                            <div class="pm-row"><button type="button" class="pmb mini" onclick="carregarExemploModelo()">📄 Ver um modelo pronto na folha</button><button type="button" class="pmb mini" onclick="limparFolhaRedacao()">🗑️ Limpar folha</button></div>
+                        </details>
                     </div>
 
-                    <!-- SIDEBAR DE AVALIAÇÃO & CRITÉRIOS -->
-                    <div style="display: flex; flex-direction: column; gap: 16px;">
-                        <!-- CARD DO MOTOR DE IA -->
-                        <div class="panel" style="padding: 18px; margin-bottom: 0; border-color: rgba(59, 130, 246, 0.4); background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), rgba(30, 30, 38, 0.9));">
-                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                                <span style="font-size: 22px;">👮‍♂️</span>
-                                <div>
-                                    <div style="font-size: 13px; font-weight: 700; color: #60a5fa;">Examinador Oficial Cesgranrio</div>
-                                    <div style="font-size: 11px; color: var(--text-secondary);">Polícia Civil & Concursos Públicos • IA Gemini 3.8 Flash</div>
-                                </div>
-                            </div>
-                            <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
-                                Correção técnica real e justa: reconhece modelos nota 100 com nota máxima, avalia treinos por partes (introdução, desenvolvimento, conclusão) e diagnostica desvios gramaticais e de coesão.
-                            </p>
-
-                            <!-- BOTÃO DE ENVIO COM ESTADO DE LOADING -->
-                            <div id="red-submit-section">
-                                <button id="btn-enviar-redacao" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="enviarRedacaoParaCorrecao()">
-                                    🚀 Enviar para Correção Oficial
-                                </button>
-                            </div>
-
-                            <!-- CARD DE PROGRESSO ANIMADO (DURANTE AVALIAÇÃO) -->
-                            <div id="red-loading-card" style="display: none; margin-top: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 14px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                    <div class="panel red-passo">
+                        <h3><span class="red-n">3</span> Envie</h3>
+                        <div id="red-submit-section">
+                            <button id="btn-enviar-redacao" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 15px; font-weight: 700;" onclick="enviarRedacaoParaCorrecao()">🚀 Corrigir com IA</button>
+                        </div>
+                        <div id="red-loading-card" style="display: none; margin-top: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 14px; border: 1px solid rgba(59, 130, 246, 0.3);">
                                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
                                     <span class="analyzing-pulse" style="font-size: 18px;">🔍</span>
                                     <span id="red-loading-status-text" style="font-size: 12px; font-weight: 600; color: #60a5fa;">
-                                        Iniciando análise com Examinador Cesgranrio...
+                                        Enviando o texto para a IA...
                                     </span>
                                 </div>
                                 <div style="background: rgba(255,255,255,0.1); border-radius: 999px; height: 6px; overflow: hidden;">
                                     <div id="red-loading-bar" style="background: linear-gradient(90deg, #3b82f6, #10b981); height: 100%; width: 25%; transition: width 0.4s ease;"></div>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- CHECKLIST DE VIGILÂNCIA DA BANCA -->
-                        <div class="panel" style="padding: 18px; margin-bottom: 0;">
-                            <div style="font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-                                <span>📋 Checklist de Conformidade da Banca</span>
-                            </div>
-
+                        
+                        <p style="font-size: 12.5px; color: var(--text-secondary); margin: 10px 0 0;">A nota é uma estimativa da IA, não é correção oficial da banca. Ela pode errar.</p>
+                        <details class="red-mais"><summary>Conferir antes de enviar</summary>
                             <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12px;">
                                 <div id="chk-linhas" style="display: flex; align-items: center; gap: 8px; color: var(--text-secondary);">
                                     <span id="chk-linhas-icon">⚪</span>
@@ -5560,10 +5403,8 @@
                                 </div>
                             </div>
 
-                            <button class="btn btn-outline" style="width: 100%; font-size: 11px; padding: 6px; margin-top: 14px;" onclick="openCesgranrioRubricModal()">
-                                📖 Ver Grade Completa de 100 Pontos
-                            </button>
-                        </div>
+                            
+                        </details>
                     </div>
                 </div>
             `;
@@ -5596,21 +5437,21 @@
             if (currentTreinoModo === 'introducao') {
                 textarea.value = temaObj.exemploIntroducao || temaObj.exemploModelo.split('\n\n')[0];
                 if (tituloInput) tituloInput.value = 'A atuação policial na era da informação';
-                customAlert("Modelo Nota 100 de INTRODUÇÃO carregado na folha! Clique em 'Enviar para Correção Oficial' para ver a avaliação técnica do Examinador Cesgranrio.");
+                customAlert("Modelo Nota 100 de INTRODUÇÃO carregado na folha! Toque em 'Corrigir com IA' para ver a avaliação.");
             } else if (currentTreinoModo === 'desenvolvimento') {
                 const parts = temaObj.exemploModelo.split('\n\n');
                 textarea.value = (parts.length >= 3 ? `${parts[1]}\n\n${parts[2]}` : temaObj.exemploDesenvolvimento || parts[1]);
                 if (tituloInput) tituloInput.value = 'A atuação policial na era da informação';
-                customAlert("Modelo Nota 100 de DESENVOLVIMENTO (D1 e D2) carregado na folha! Clique em 'Enviar para Correção Oficial' para avaliar.");
+                customAlert("Modelo Nota 100 de DESENVOLVIMENTO (D1 e D2) carregado na folha! Toque em 'Corrigir com IA' para avaliar.");
             } else if (currentTreinoModo === 'conclusao') {
                 const parts = temaObj.exemploModelo.split('\n\n');
                 textarea.value = (parts.length >= 4 ? parts[3] : temaObj.exemploConclusao || parts[parts.length - 1]);
                 if (tituloInput) tituloInput.value = 'A atuação policial na era da informação';
-                customAlert("Modelo Nota 100 de CONCLUSÃO carregado na folha! Clique em 'Enviar para Correção Oficial' para avaliar.");
+                customAlert("Modelo Nota 100 de CONCLUSÃO carregado na folha! Toque em 'Corrigir com IA' para avaliar.");
             } else {
                 textarea.value = temaObj.exemploModelo;
                 if (tituloInput) tituloInput.value = 'A necessária modernização da polícia judiciária no Estado Democrático';
-                customAlert("Redação Completa Modelo Nota 98-100 da POLÍCIA CIVIL carregada na folha! Clique em 'Enviar para Correção Oficial' para validar a nota máxima real.");
+                customAlert("Redação Completa Modelo Nota 98-100 carregada na folha! Toque em 'Corrigir com IA' para validar a nota máxima real.");
             }
 
             updateEssayStats();
@@ -5813,7 +5654,7 @@
                 temaFinal = customInp && customInp.value.trim() ? customInp.value.trim() : 'Tema Livre / Segurança Pública';
             } else {
                 const temaObj = TEMAS_CESGRANRIO.find(t => t.id === temaId);
-                temaFinal = temaObj ? temaObj.titulo : 'Tema Oficial Polícia Civil';
+                temaFinal = temaObj ? temaObj.titulo : 'Tema livre';
             }
 
             const tituloInp = document.getElementById('red-titulo-input');
@@ -5835,8 +5676,8 @@
             // Animação de etapas
             let step = 1;
             const etapas = [
-                { text: `1/4 Conectando ao Examinador Cesgranrio (Modo: ${currentTreinoModo.toUpperCase()})...`, bar: "25%" },
-                { text: "2/4 Analisando Tema, Tese e Estrutura Textual da Polícia Civil...", bar: "50%" },
+                { text: `1/4 Enviando o texto para a IA...`, bar: "25%" },
+                { text: "2/4 Analisando tema, tese e estrutura...", bar: "50%" },
                 { text: "3/4 Auditando Coesão, Operadores Argumentativos e Repertório Legitimado...", bar: "75%" },
                 { text: "4/4 Validando Norma Culta, Sintaxe e Calculando Nota Final Real...", bar: "95%" }
             ];
@@ -5856,7 +5697,7 @@
                     titulo: tituloFinal,
                     texto: texto,
                     banca: 'Cesgranrio',
-                    concurso: 'Polícia Civil',
+                    concurso: (window.ppConcNome && window.ppConcNome()) || 'Concurso público',
                     modo: currentTreinoModo,
                     tempoGastoMinutos: tempoMinutos
                 });
@@ -5886,7 +5727,7 @@
                     titulo: tituloFinal,
                     texto: texto,
                     modo: currentTreinoModo,
-                    concurso: 'Polícia Civil',
+                    concurso: (window.ppConcNome && window.ppConcNome()) || 'Concurso público',
                     tempoGastoSegundos: redacaoTimerSeconds,
                     linhasEstimadas: data.resultado.totalLinhasEstimadas,
                     palavras: data.resultado.totalPalavras,
@@ -5979,7 +5820,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 20px;">
                         <div>
                             <div style="font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                                <span>Laudo Pericial Oficial • Fundação Cesgranrio & Polícia Civil</span>
+                                <span>Correção feita por IA • não é nota oficial</span>
                                 <span class="badge-concurso-tag">${modoDescricao}</span>
                                 <span class="badge-concurso-tag" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);">
                                     ${redacao.origemMotor && redacao.origemMotor.includes('gemini') ? '✨ IA Gemini' : '⚡ Motor Cesgranrio Calibrado'}
@@ -6140,7 +5981,7 @@
                     <!-- REPERTÓRIOS SOCIOCULTURAIS RECOMENDADOS PARA A ÁREA POLICIAL -->
                     ${(res.repertoriosSugeridos && res.repertoriosSugeridos.length > 0) ? `
                         <div class="panel" style="padding: 20px;">
-                            <h3 style="margin-bottom: 12px;">📚 Repertórios Sugeridos para Citar neste Tema da Polícia Civil</h3>
+                            <h3 style="margin-bottom: 12px;">📚 Repertórios para citar neste tema</h3>
                             <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">Utilize estas referências para embasar a fundamentação e atingir nota máxima no critério argumentativo.</p>
                             
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px;">
@@ -6536,7 +6377,7 @@
                 <h3 style="color: var(--color-primary); margin-bottom: 0;">📝 Registro de Simulado</h3>
                 <button class="btn btn-outline btn-icon" onclick="closeSimuladoModal()">✕</button>
             </div>
-            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">Cadastre seu resultado de simulado para alimentar seu radar de aprovação.</p>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">Informe o resultado. As matérias são opcionais.</p>
 
             <div style="display: flex; flex-direction: column; gap: 12px;">
                 <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
@@ -6923,20 +6764,26 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
     if (!p.metaQ) p.metaQ = 300;
     return p;
   }
-  function totalQ(){ var t=0,c=0; (appData.subjects||[]).forEach(function(s){ (s.topics||[]).forEach(function(x){ t+=x.qTotal||0; c+=x.qCorrect||0; }); }); return {t:t,c:c}; }
-  function subj(id){ return (appData.subjects||[]).find(function(s){ return s.id===id; }) || {name:'Livre',color:'#71717a',topics:[]}; }
+  /* assuntos guardados de outros concursos (cópias da migração só contam o que passou do original) */
+  function guardados(){ var p = appData.conc && appData.conc.prog || {}; return Object.keys(p).map(function(k){ return p[k]; }).filter(Boolean); }
+  function qDe(x){ var q = x.cq || [0,0]; return [Math.max(0,(x.qTotal||0)-q[0]), Math.max(0,(x.qCorrect||0)-q[1])]; }
+  function totalQ(){ var t=0,c=0; guardados().forEach(function(x){ var q = qDe(x); t += q[0]; c += q[1]; }); (appData.subjects||[]).forEach(function(s){ (s.topics||[]).forEach(function(x){ var q = qDe(x); t += q[0]; c += q[1]; }); }); return {t:t,c:c}; }
+  /* matéria que está só em outro concurso */
+  function subjFora(id){ var r = null; ((appData.conc||{}).L||[]).some(function(c){ var s = (c.subs||[]).find(function(x){ return x.id===id; }); if (s) r = {id:id, name:s.name, color:s.color, topics:[], conc:c.nome}; return !!r; }); return r; }
+  function subj(id){ return (appData.subjects||[]).find(function(s){ return s.id===id; }) || subjFora(id) || {name:'Livre',color:'#71717a',topics:[]}; }
   function save(){ if (typeof saveData === 'function') saveData(); }
 
   /* ---------- XP, nível e conquistas ---------- */
   function stats(){
     var p=P(), q=totalQ(), min=p.time.reduce(function(a,x){return a+(x.min||0);},0);
     var topics=0, done=0; (appData.subjects||[]).forEach(function(s){ if(s.hidden) return; (s.topics||[]).forEach(function(t){ topics++; if(t.status==='completed'||t.rounds>0) done++; }); });
+    var fechados = done; guardados().forEach(function(t){ if (!t.cq && (t.status==='completed'||t.rounds>0)) fechados++; }); var horas = Math.max(min, Math.round((appData.totalHours||0)*60));
     var corrigidas=(appData.redacoes||[]).length, sims=(appData.simulados||[]).length;
-    var xp = (appData.completedTasksCount||0)*20 + q.t + q.c + Math.floor(min/3) + sims*30 + corrigidas*40 + done*25;
+    var xp = (appData.completedTasksCount||0)*20 + q.t + q.c + Math.floor(min/3) + sims*30 + corrigidas*40 + fechados*25;
     var lvl = 1 + Math.floor(xp/250);
     var name = lvl>=30 ? 'Diamante' : lvl>=15 ? 'Ouro' : lvl>=5 ? 'Prata' : 'Bronze';
     var semana=0, d=new Date(); for(var i=0;i<7;i++){ var k=new Date(d); k.setDate(d.getDate()-i); var key=k.getFullYear()+'-'+String(k.getMonth()+1).padStart(2,'0')+'-'+String(k.getDate()).padStart(2,'0'); semana+=p.qlog[key]||0; }
-    return {xp:xp,lvl:lvl,name:name,into:xp%250,q:q,min:min,topics:topics,done:done,corrigidas:corrigidas,sims:sims,semana:semana,streak:appData.streak||0,tasks:appData.completedTasksCount||0};
+    return {xp:xp,lvl:lvl,name:name,into:xp%250,q:q,min:horas,topics:topics,done:done,corrigidas:corrigidas,sims:sims,semana:semana,streak:appData.streak||0,tasks:appData.completedTasksCount||0};
   }
   function badges(s){
     return [
@@ -6946,7 +6793,7 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
       ['🏋️','1.000 questões resolvidas', s.q.t>=1000],
       ['🎖️','80% de acerto (com 100+ questões)', s.q.t>=100 && pct(s.q.c,s.q.t)>=80],
       ['🔥','Sequência de 7 dias', s.streak>=7],
-      ['⏱️','10h líquidas cronometradas', s.min>=600],
+      ['⏱️','10 horas de estudo', s.min>=600],
       ['📝','Primeiro simulado registrado', s.sims>=1],
       ['✍️','5 redações corrigidas', s.corrigidas>=5],
       ['🏆','Metade do edital fechada', s.topics>0 && s.done/s.topics>=.5]
@@ -7107,10 +6954,13 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
       $('#pp-note-area').addEventListener('input', function(e){ var v=e.target.value; $('#pp-note-status').textContent='salvando…'; clearTimeout(noteTimer); var alvo=noteSub; noteFlush=function(){ if(alvo){ P().notes[alvo]=v; save(); } noteFlush=null; }; noteTimer=setTimeout(function(){ if(noteFlush) noteFlush(); var st=$('#pp-note-status'); if(st) st.textContent='salvo'; renderSidebar(); }, 700); });
       return;
     }
-    var subs = (appData.subjects||[]).filter(function(s){return !s.hidden;});
-    el.innerHTML = head + '<div class="pp-card pp-note-list">' + (subs.length ? subs.map(function(s){ var n=(p.notes[s.id]||'').length;
-      return '<div class="row"><span style="font-size:22px">📓</span><div class="g"><b>'+esc(s.name)+'</b><div class="pp-muted">'+n+' caractere(s)</div></div><button class="pp-btn main" onclick="ppOpenNote(\''+esc(s.id)+'\')">Abrir</button><button class="pp-btn" onclick="ppDownloadNote(\''+esc(s.id)+'\')">⬇️</button></div>'; }).join('')
-      : '<div class="pp-empty">Cadastre disciplinas para criar cadernos.</div>') + '</div>';
+    var vis = {}, S = (appData.subjects||[]).filter(function(s){ return !s.hidden || (p.notes[s.id]||'').trim(); }); S.forEach(function(s){ vis[s.id] = 1; });
+    var F = Object.keys(p.notes).filter(function(k){ return !vis[k] && (p.notes[k]||'').trim(); }).map(function(k){ var s = subjFora(k) || {id:k, name:'Matéria antiga', color:'#71717a', conc:'fora dos seus concursos'}; return s; });
+    function tem(s){ return (p.notes[s.id]||'').trim(); }
+    function lin(s){ var t = tem(s), tr = t.replace(/\s+/g,' ').slice(0,110); return '<div class="pp-cad" data-cad="'+esc((s.name+' '+t).toLowerCase())+'" style="--c:'+esc(s.color)+'"><div class="g"><b>'+esc(s.name)+'</b><span class="pp-muted">'+(s.conc?esc(s.conc)+' · ':'')+(t?esc(tr)+(t.length>110?'…':''):'vazio')+'</span></div><button class="pp-btn'+(t?' main':'')+'" onclick="ppOpenNote(\''+esc(s.id)+'\')">'+(t?'Abrir':'Escrever')+'</button>'+(t?'<button class="pp-btn" title="Baixar em texto" aria-label="Baixar '+esc(s.name)+'" onclick="ppDownloadNote(\''+esc(s.id)+'\')">⬇️</button>':'')+'</div>'; }
+    S = S.filter(tem).concat(S.filter(function(s){ return !tem(s); })); var bus = ($('#pp-cad-q')||{}).value || '';
+    el.innerHTML = head + '<input type="search" id="pp-cad-q" class="pm-in" style="margin-bottom:12px" placeholder="🔎 Procurar nas anotações" aria-label="Procurar nas anotações"><div class="pp-card" id="pp-cad-l">' + (S.length ? S.map(lin).join('') : '<div class="pp-empty">Escolha um concurso em Materiais de Estudo para criar cadernos.</div>') + (F.length ? '<h3 style="margin:18px 0 6px">Outros concursos</h3>'+F.map(lin).join('') : '') + '</div>';
+    var q = $('#pp-cad-q'); q.value = bus; function fil(){ var v = q.value.toLowerCase().trim(); document.querySelectorAll('#pp-cad-l .pp-cad').forEach(function(x){ x.style.display = !v || x.getAttribute('data-cad').indexOf(v) >= 0 ? '' : 'none'; }); } q.addEventListener('input', fil); if (bus) fil();
   }
   window.ppBackNotes = function(){ flushNote(); noteSub=null; renderCadernos(); };
   window.ppDownloadNote = function(id){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([P().notes[id]||''],{type:'text/plain;charset=utf-8'})); a.download='Caderno - '+subj(id).name+'.txt'; a.click(); };
@@ -7118,12 +6968,12 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
   /* ---------- tela: Nível & Conquistas ---------- */
   function renderConquistas(){
     var el = document.getElementById('view-pp-conquistas'); if (!el) return; var s=stats(), p=P(), b=badges(s);
-    el.innerHTML = '<div class="pp-head"><h2>🏆 Nível & Conquistas</h2><p>Seu XP cresce com metas, questões, tempo líquido, simulados e redações.</p></div>' +
-      '<div class="pp-grid pp-g4"><div class="pp-tile"><div class="i">🏅</div><span class="pp-muted">nível</span><b>'+s.lvl+' · '+s.name+'</b></div><div class="pp-tile"><div class="i">⚡</div><span class="pp-muted">XP total</span><b>'+s.xp+'</b></div><div class="pp-tile"><div class="i">🔥</div><span class="pp-muted">sequência</span><b>'+s.streak+' dias</b></div><div class="pp-tile"><div class="i">⏱️</div><span class="pp-muted">horas líquidas</span><b>'+fmtMin(s.min)+'</b></div></div>' +
+    el.innerHTML = '<div class="pp-head"><h2>🏆 Nível & Conquistas</h2><p>Seus pontos (XP) crescem com metas, questões, simulados e redações, em todos os concursos.</p></div>' +
+      '<div class="pp-grid pp-g4"><div class="pp-tile"><div class="i">🏅</div><span class="pp-muted">nível</span><b>'+s.lvl+' · '+s.name+'</b></div><div class="pp-tile"><div class="i">⚡</div><span class="pp-muted">XP total</span><b>'+s.xp+'</b></div><div class="pp-tile"><div class="i">🔥</div><span class="pp-muted">sequência</span><b>'+s.streak+' dias</b></div><div class="pp-tile"><div class="i">⏱️</div><span class="pp-muted">horas estudadas</span><b>'+fmtMin(s.min)+'</b></div></div>' +
       '<div class="pp-grid pp-g2" style="margin-top:16px"><div class="pp-card"><h3>Próximo nível</h3><div class="pp-bar" style="height:12px"><span style="width:'+pct(s.into,250)+'%"></span></div><p class="pp-muted" style="margin-top:8px">'+s.into+' / 250 XP</p>' +
       '<h3 style="margin-top:18px">Meta semanal de questões</h3><p class="pp-muted">Últimos 7 dias: <b style="color:var(--text-primary)">'+s.semana+'</b> de '+p.metaQ+'</p><div class="pp-bar" style="height:12px"><span style="width:'+Math.min(100,pct(s.semana,p.metaQ))+'%;background:var(--pp-rev)"></span></div>' +
       '<div class="pp-actions"><label class="pp-muted">Alvo semanal <input type="number" min="10" step="10" value="'+p.metaQ+'" style="width:110px;margin-left:6px;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-color);border-radius:8px;padding:6px" onchange="ppSetMeta(this.value)"></label></div>' +
-      '<h3 style="margin-top:18px">Como ganhar XP</h3><p class="pp-muted">Meta concluída +20 · questão feita +1 · acerto +1 · 3 min líquidos +1 · simulado +30 · redação corrigida +40 · assunto fechado +25</p></div>' +
+      '<h3 style="margin-top:18px">Como ganhar XP</h3><p class="pp-muted">Meta concluída +20 · questão feita +1 · acerto +1 · 3 min no cronômetro +1 · simulado +30 · redação corrigida +40 · assunto fechado +25</p></div>' +
       '<div class="pp-card"><h3>Conquistas ('+b.filter(function(x){return x[2];}).length+'/'+b.length+')</h3><div style="margin-top:10px">'+b.map(function(x){ return '<div class="pp-badge'+(x[2]?'':' off')+'"><span class="e">'+x[0]+'</span><span style="flex:1">'+x[1]+'</span>'+(x[2]?'<span class="pp-chip ok">✓</span>':'<span class="pp-chip">bloqueada</span>')+'</div>'; }).join('')+'</div></div></div>';
   }
   window.ppSetMeta = function(v){ v=parseInt(v,10); if(v>0){ P().metaQ=v; save(); refresh(); } };
@@ -7131,23 +6981,13 @@ main{width:100%;max-width:1400px;margin:0 auto;box-sizing:border-box}
   /* ---------- tela: Como funciona ---------- */
   function renderAjuda(){
     var el = document.getElementById('view-pp-ajuda'); if (!el || el.dataset.ok) return; el.dataset.ok='1';
-    el.innerHTML = '<div class="pp-head"><h2>📖 Como funciona</h2><p>O método por trás do seu ciclo de estudos.</p></div><div class="pp-card pp-article">' +
-      '<h3>1. Cada assunto passa por fases</h3><p>Todo assunto do edital segue <b>Teoria → Revisão → Questões</b>. Cada fase tem horas próprias (você ajusta em Materiais › Editar › Etapas e horas). Assuntos já estudados podem pular a Teoria em “Rever & Pular Assuntos”.</p>' +
-      '<h3>2. Pontos de prioridade (quem entra primeiro no ciclo)</h3><p>Ao gerar o ciclo, cada assunto pendente recebe uma pontuação. Quanto maior, mais cedo ele aparece nas metas:</p>' +
-      '<div class="pp-formula"><b>Prioridade = Peso da matéria + Tempo parado + Desempenho + Rever</b></div><ul>' +
-      '<li><b>Peso da matéria (1 a 5):</b> a importância no concurso, definida em Materiais › Editar.</li>' +
-      '<li><b>Tempo parado:</b> +0,4 por dia sem ver o assunto (máximo +7). Assunto nunca visto ganha +1,5.</li>' +
-      '<li><b>Desempenho nas questões:</b> abaixo de 40% de acerto +7 · abaixo de 60% +4,5 · abaixo de 80% +2 · acima de 90% −1,5 (cede espaço).</li>' +
-      '<li><b>Marcado para rever:</b> urgente +10 · alta +7 · normal +4.</li></ul>' +
-      '<h3>3. Manutenção inteligente</h3><p>No painel, cada assunto já estudado recebe uma nota de 0 a 100 que combina dias sem contato e % de acerto. Quem acerta mais pode ficar mais tempo sem revisar; quem acerta pouco volta logo (prioridade Baixa, Média, Alta ou Máxima).</p>' +
-      '<h3>4. Assuntos críticos (Raio-X)</h3><p><b>Gravidade = taxa de erro × peso da matéria</b> (+2 se marcado para rever). Os 3 piores aparecem no Raio-X.</p>' +
-      '<h3>Materiais de Estudo</h3><p>Cada guia é um concurso: a PRF já vem pronta e você pode criar outros em “＋ Criar concurso”. Cada um tem seu ciclo e suas metas, e o progresso de um assunto vale para todos. Em “Matérias livres” está tudo que existe no site. Você pode adicionar seus próprios links em qualquer assunto do edital. Ao terminar o estudo de um assunto nas metas, ele fica marcado como estudado nos Materiais.</p>' +
-      '<h3>5. Metas do Dia</h3><p>Toque em Estudar para abrir o material e em Concluir quando acabar. Meta de estudo pergunta se você terminou a teoria, fez só uma parte ou precisa de mais tempo; meta de questões pergunta quantas fez e acertou (alimenta o desempenho); revisão conclui em um toque.</p>' +
-      '<h3>Assistente do ciclo</h3><p>Em Metas do Dia ou no Calendário, o 🧭 Assistente ajuda a colocar o ciclo em dia, mudar horas, terminar em uma data, pausar, tirar o que você já estudou, rever, adiantar, trocar matérias ou recomeçar. Ele mostra como ficaria antes de aplicar e permite desfazer.</p>' +
-      '<h3>Estudar com IA</h3><p>Na página de cada assunto, em Materiais. A IA pode errar: confira na lei e no gabarito. O resultado das questões da IA não entra no seu % de acertos.</p>' +
-      '<h3>6. Atrasos</h3><p>Metas não cumpridas não se perdem: use Replanejar para redistribuí-las nos próximos dias, ou Realinhar com hoje.</p>' +
-      '<h3>7. Nível e conquistas</h3><p>Seu XP soma metas, questões, acertos, tempo cronometrado, simulados, redações e assuntos fechados. A cada 250 XP você sobe de nível.</p>' +
-      '<h3>8. Seus dados</h3><p>Tudo fica salvo no navegador e, com login, sincroniza na nuvem (Firebase) entre PC, tablet e celular. Use Backup para guardar uma cópia em arquivo.</p></div>';
+    el.innerHTML = '<div class="pp-head"><h2>📖 Como funciona</h2><p>Comece por aqui. Leva um minuto.</p></div><div class="pp-card pp-ini"><ol>' +
+      '<li><b>Escolha seu concurso.</b> Em Materiais de Estudo, a PRF já vem pronta. Para outro, toque em “Criar concurso”.<button class="pmb mini" onclick="switchTab(\'pp-materiais\')">Abrir Materiais</button></li>' +
+      '<li><b>Monte seu ciclo.</b> Diga quantas horas você tem por dia e o site distribui os assuntos.<button class="pmb mini" onclick="ppAssistente(\'horas\')">Montar ciclo</button></li>' +
+      '<li><b>Estude as metas do dia.</b> Toque em Estudar, leia o PDF e toque em Concluir.<button class="pmb mini" onclick="switchTab(\'pp-metas\')">Ver metas</button></li>' +
+      '<li><b>Faça questões e registre os acertos.</b> É assim que o site descobre onde você precisa de reforço.<button class="pmb mini" onclick="switchTab(\'questoes\')">Ver desempenho</button></li>' +
+      '<li><b>Entre com sua conta Google.</b> Assim seus dados aparecem no PC, no tablet e no celular.</li></ol></div>' +
+      '<h3 style="margin:22px 2px 10px">Quer entender melhor?</h3><div class="pp-card pp-article pp-duv"><details><summary>Materiais de Estudo</summary><p>Cada guia é um concurso: a PRF já vem pronta e você pode criar outros em “＋ Criar concurso”. Cada um tem seu ciclo e suas metas, e o progresso de um assunto vale para todos. Em “Matérias livres” está tudo que existe no site. Você pode adicionar seus próprios links em qualquer assunto do edital. Ao terminar o estudo de um assunto nas metas, ele fica marcado como estudado nos Materiais.</p></details><details><summary>Metas do Dia</summary><p>Toque em Estudar para abrir o material e em Concluir quando acabar. Meta de estudo pergunta se você terminou a teoria, fez só uma parte ou precisa de mais tempo; meta de questões pergunta quantas fez e acertou (alimenta o desempenho); revisão conclui em um toque.</p></details><details><summary>Assistente do ciclo</summary><p>Em Metas do Dia ou no Calendário, o 🧭 Assistente ajuda a colocar o ciclo em dia, mudar horas, terminar em uma data, pausar, tirar o que você já estudou, rever, adiantar, trocar matérias ou recomeçar. Ele mostra como ficaria antes de aplicar e permite desfazer.</p></details><details><summary>Estudar com IA</summary><p>Na página de cada assunto, em Materiais. A IA pode errar: confira na lei e no gabarito. O resultado das questões da IA não entra no seu % de acertos.</p></details><details><summary>Atrasos</summary><p>Metas não cumpridas não se perdem: use Replanejar para redistribuí-las nos próximos dias, ou Realinhar com hoje.</p></details><details><summary>Cada assunto passa por fases</summary><p>Todo assunto do edital segue <b>Teoria → Revisão → Questões</b>. Cada fase tem horas próprias (você ajusta em Materiais › Editar › Etapas e horas). Assuntos já estudados podem pular a Teoria em “Rever & Pular Assuntos”.</p></details><details><summary>Pontos de prioridade (quem entra primeiro no ciclo)</summary><p>Ao gerar o ciclo, cada assunto pendente recebe uma pontuação. Quanto maior, mais cedo ele aparece nas metas:</p><div class="pp-formula"><b>Prioridade = Peso da matéria + Tempo parado + Desempenho + Rever</b></div><ul><li><b>Peso da matéria (1 a 5):</b> a importância no concurso, definida em Materiais › Editar.</li><li><b>Tempo parado:</b> +0,4 por dia sem ver o assunto (máximo +7). Assunto nunca visto ganha +1,5.</li><li><b>Desempenho nas questões:</b> abaixo de 40% de acerto +7 · abaixo de 60% +4,5 · abaixo de 80% +2 · acima de 90% −1,5 (cede espaço).</li><li><b>Marcado para rever:</b> urgente +10 · alta +7 · normal +4.</li></ul></details><details><summary>Manutenção inteligente</summary><p>No painel, cada assunto já estudado recebe uma nota de 0 a 100 que combina dias sem contato e % de acerto. Quem acerta mais pode ficar mais tempo sem revisar; quem acerta pouco volta logo (prioridade Baixa, Média, Alta ou Máxima).</p></details><details><summary>Assuntos críticos (Raio-X)</summary><p><b>Gravidade = taxa de erro × peso da matéria</b> (+2 se marcado para rever). Os 3 piores aparecem no Raio-X.</p></details><details><summary>Nível e conquistas</summary><p>Seu XP soma metas, questões, acertos, tempo cronometrado, simulados, redações e assuntos fechados. A cada 250 XP você sobe de nível.</p></details><details><summary>Seus dados</summary><p>Tudo fica salvo no navegador e, com login, sincroniza na nuvem (Firebase) entre PC, tablet e celular. Use Backup para guardar uma cópia em arquivo.</p></details></div>';
   }
 
   /* ---------- ganchos nas funções existentes ---------- */
@@ -7417,6 +7257,15 @@ main:has(#view-pp-metas.active) #late-warning-banner{display:none!important} /* 
 .pmb.pdf.main,.pmb.est.main,.pmb.res.main{background:var(--color-primary);border-color:var(--color-primary);color:#04130a}
 .pm-mc input[type=checkbox]:indeterminate{background:var(--color-primary)!important;border-color:var(--color-primary)!important;position:relative}.pm-mc input[type=checkbox]:indeterminate::after{content:'';position:absolute;left:22%;right:22%;top:calc(50% - 1.5px);height:3px;border-radius:2px;background:#fff}
 #view-calendario .task-card>div:first-child{flex-wrap:wrap;gap:6px}
+
+/* ---- redação em passos, simulados, cadernos, ajuda ---- */
+.red-passos{display:grid;gap:14px;max-width:920px}.red-passo{margin:0!important;padding:18px 20px!important}.red-passo h3{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 12px}.red-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--color-primary);color:#04130a;font-size:14px;font-weight:700}
+.red-cont{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--text-secondary);margin-bottom:12px}.red-cont strong{color:var(--text-primary)}.red-cont .btn{padding:4px 9px;font-size:12px;min-height:34px}
+.red-mais{margin-top:12px;border-top:1px solid var(--border-color)}.red-mais>summary,.pp-duv summary{cursor:pointer;min-height:44px;padding:12px 0 6px;font-weight:600;font-size:14px;color:var(--text-secondary)}.red-mais[open]>summary{color:var(--text-primary)}
+.pm-sm{display:flex;align-items:center;gap:8px}.pm-sm .pm-in{width:84px;min-height:42px;padding:8px 10px}
+.pp-cad{display:flex;align-items:center;gap:10px;padding:12px 0 12px 14px;border-left:3px solid var(--c);margin-bottom:8px}.pp-cad .g{flex:1;min-width:0;display:grid;gap:2px}.pp-cad .g span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-ini ol{margin:0;padding-left:22px;display:grid;gap:16px;line-height:1.55}.pp-ini li::marker{color:var(--color-primary);font-weight:700}.pp-ini .pmb{display:flex;width:max-content;margin-top:8px}.pp-duv details+details{border-top:1px solid var(--border-color)}.pp-duv summary{padding:14px 0;color:var(--text-primary)}
+@media (max-width:768px){.red-passo{padding:16px 14px!important}}
 </style>
 <script id="pp-mat-script">
 (function(){
@@ -8311,13 +8160,13 @@ main:has(#view-pp-metas.active) #late-warning-banner{display:none!important} /* 
     var uso = feitas > 0 || S.some(function(s){ return (s.topics||[]).some(mexeu); }), prf = prfNovo(), set = {};
     prf.subs.forEach(function(s){ s.tops.forEach(function(id){ set[id] = 1; }); });
     d.conc = {v:1, ativo:'prf', L:[prf], prog:{}};
-    S.forEach(function(s){ (s.topics||[]).forEach(function(t){ if (!mexeu(t) && !t.hF) return; var it = match(s.name, t.name), id = it && 'ck_'+it.k; if (!id || !set[id] || d.conc.prog[id]) return; d.conc.prog[id] = Object.assign({}, t, {id:id, ck:it.k, name:it.nome}); }); });   /* o que já estudou aparece também na PRF */
+    S.forEach(function(s){ (s.topics||[]).forEach(function(t){ if (!mexeu(t) && !t.hF) return; var it = match(s.name, t.name), id = it && 'ck_'+it.k; if (!id || !set[id] || d.conc.prog[id]) return; d.conc.prog[id] = Object.assign({}, t, {id:id, ck:it.k, name:it.nome, cq:[t.qTotal||0, t.qCorrect||0]}); }); });   /* o que já estudou aparece também na PRF */
     if (S.length && (!ex || uso)) d.conc.L.push({id:'meu', nome:ex ? 'Matérias antigas' : 'Minhas matérias', subs:retrato(S)});
     if (S.length && !ex){ d.conc.ativo = 'meu'; return d; }
     if (S.length && uso){ var meu = d.conc.L[1]; S.forEach(function(s){ s.topics.forEach(function(t){ d.conc.prog[t.id] = t; }); }); if (cy) meu.cycle = d.cycle; }
     d.cycle = cicloVazio(); monta(d, prf.subs); return d;
   };
-  window.ppConcZera = function(){ var c = appData.conc; if (!c) return; Object.keys(c.prog).forEach(function(k){ var t = c.prog[k]; t.qTotal = t.qCorrect = t.rounds = t.currentPhaseIdx = 0; if (t.status === 'completed') t.status = 'pending'; delete t.hF; delete t.teoFeita; }); appData.subjects.forEach(function(s){ (s.topics||[]).forEach(function(t){ delete t.hF; delete t.teoFeita; }); }); c.L.forEach(function(x){ delete x.cycle; }); };
+  window.ppConcZera = function(){ var c = appData.conc; if (!c) return; Object.keys(c.prog).forEach(function(k){ var t = c.prog[k]; t.qTotal = t.qCorrect = t.rounds = t.currentPhaseIdx = 0; if (t.status === 'completed') t.status = 'pending'; delete t.hF; delete t.teoFeita; delete t.cq; }); appData.subjects.forEach(function(s){ (s.topics||[]).forEach(function(t){ delete t.hF; delete t.teoFeita; delete t.cq; }); }); c.L.forEach(function(x){ delete x.cycle; }); };
   function depoisDeTrocar(){ LIG = null; try { localStorage.removeItem(chaveDesf()); } catch(e){} try { currentCalWeekView = window.ppSemanaDe ? ppSemanaDe() : 0; } catch(e){} save(); if (typeof checkOverdueStatus === 'function') checkOverdueStatus(); if (typeof renderAll === 'function') renderAll(); desenha(); }
   function concUsa(id){ var c = appData.conc, a = concAt(), n = c.L.find(function(x){ return x.id === id; }); if (!n || n === a) return;
     guarda(appData, a); a.cycle = appData.cycle; c.ativo = id; monta(appData, n.subs||[]); appData.cycle = n.cycle || cicloVazio(); delete n.cycle; depoisDeTrocar(); aviso('✓ Agora você está em '+n.nome+'. Metas e ciclo são deste concurso'); }
@@ -8410,6 +8259,16 @@ main:has(#view-pp-metas.active) #late-warning-banner{display:none!important} /* 
       TT += T; CC += C; var p = T ? Math.round(C/T*100) : null, k = 's'+s.id;
       h += '<details class="pp-card pm-dq" style="--c:'+esc(s.color||'#71717a')+'" data-dq="'+esc(k)+'"'+(dqAb[k]?' open':'')+'><summary><span class="g"><b>'+esc(s.name)+'</b><span class="pm-sub">'+(T?plural(T,'questão','questões')+' · '+C+' certas':'sem questões ainda')+'</span><span class="pp-bar"><span style="width:'+(p||0)+'%;background:'+(p===null?'transparent':p>=80?'#34d399':p>=60?'#facc15':'#f87171')+'"></span></span></span><span class="v">'+(p===null?'—':'<span class="pm-pc '+cls(p)+'">'+p+'%</span>')+'</span></summary><div class="in">'+(L||'<p class="pm-sub">Nenhum assunto.</p>')+'</div></details>'; });
     var g = TT ? Math.round(CC/TT*100) : null; return '<div class="pp-card pm-dqt"><div><span class="pm-sub">Aproveitamento</span><b>'+(g===null?'—':g+'%')+'</b></div><div><span class="pm-sub">Questões</span><b>'+TT+'</b></div><div><span class="pm-sub">Acertos</span><b>'+CC+'</b></div></div>'+h; };
+
+  /* ---------- simulados por concurso ---------- */
+  window.ppConcNome = function(){ var a = concAt(); return a ? a.nome : ''; };
+  window.ppSimMeta = function(){ var a = concAt(); return (a && a.meta) || (appData.editalMeta && appData.editalMeta.targetExamScore) || 75; };
+  window.ppSimSetMeta = function(v){ v = parseFloat(String(v).replace(',','.')); if (!(v > 0 && v <= 100)) return customAlert('A meta deve ficar entre 1 e 100%.'), renderSimuladosTab(); var a = concAt(); if (a) a.meta = v; save(); renderSimuladosTab(); };
+  window.ppSimTodos = function(v){ window.__simTodos = v; renderSimuladosTab(); };
+  window.ppSimTopo = function(L, outros, nome){ var n = L.length, m = ppSimMeta(), md = n ? L.reduce(function(a,x){ return a+(x.scorePct||0); },0)/n : 0, mx = L.reduce(function(a,x){ return Math.max(a, x.scorePct||0); },0);
+    var meta = '<label class="pm-sub pm-sm">🎯 Minha meta'+(nome?' em '+esc(nome):'')+' <input class="pm-in" type="number" min="1" max="100" step="1" inputmode="decimal" value="'+m+'" onchange="ppSimSetMeta(this.value)"> %</label>';
+    var tr = outros > 0 || window.__simTodos ? '<button type="button" class="pmb mini" onclick="ppSimTodos('+(!window.__simTodos)+')">'+(window.__simTodos?'Ver só '+esc(nome):'Ver todos os concursos')+'</button>' : '';
+    return '<div class="pp-card pm-dqt" style="align-items:center">'+(n?'<div><span class="pm-sub">Média</span><b style="color:'+(md>=m?'#34d399':'#facc15')+'">'+md.toFixed(1).replace('.',',')+'%</b></div><div><span class="pm-sub">Melhor nota</span><b>'+mx.toFixed(1).replace('.',',')+'%</b></div><div><span class="pm-sub">Simulados</span><b>'+n+'</b></div>':'')+meta+tr+'</div>'; };
 
   /* ---------- tela Materiais de Estudo ---------- */
   var nav = {aba:'', mat:null, u:null, q:'', f:'', n:40, mc:0, meta:null}, manter = false, abertos = {}, notaT = null, notaF = null;
